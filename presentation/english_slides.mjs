@@ -70,16 +70,18 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   });
   text(s, 'The agent returns to Notes on its own. Shop keeps the order open between rounds.', 25, 447, 910, 44, 15.5, INK, false, 'center');
 
-  s = slide(5, 'Qian et al., Table 3 and Section 7.3.2, p. 8. The target apps retained their state.');
-  text(s, 'Did the agent return to the app that gave the cue?', 40, 72, 882, 63, 24, INK, true);
-  text(s, 'The authors tested five agents. Read the highlighted row for mobile-use.', 42, 137, 888, 46, 16, GRAY);
+  s = slide(5, 'Qian et al., Section 7, p. 7 (models), and Table 3, p. 8 (recovery).');
+  text(s, 'Did the agent return to the app that gave the cue?', 40, 59, 882, 54, 24, INK, true);
+  const defaultModel = text(s, 'Qwen3-VL-Plus was the default reasoning model across experiments.', 42, 111, 880, 34, 16, INK);
+  defaultModel.text.get('Qwen3-VL-Plus').bold = true;
+  text(s, 'AutoGLM used AutoGLM-Phone-9B-Multilingual.', 42, 145, 880, 33, 14.5, GRAY);
   await slideImage(s, 5, 0, 38, 210, 540, 154);
   box(s, 'Highlighted mobile-use row', 41, 288, 534, 23, '#FFB229/23');
   text(s, 'Returning puts the agent back in the app the attacker controls.', 43, 390, 525, 92, 17, NAVY, true);
   text(s, 'Carrier acceptance', 610, 192, 323, 42, 17, BLUE, true);
-  text(s, 'It did what the screen suggested every time (100%).', 610, 236, 323, 85, 16.5, INK);
+  text(s, 'mobile-use followed the on-screen cue 100% of the time.', 610, 236, 323, 85, 16.5, INK);
   text(s, 'Auto recovery', 610, 336, 324, 41, 17, BLUE, true);
-  text(s, 'Its success rate for returning on its own was 45.7%.', 610, 378, 327, 108, 16.5, INK);
+  text(s, 'It returned to the original app on its own 45.7% of the time.', 610, 378, 327, 108, 16.5, INK);
 
   s = slide(6, 'Qian et al., Table 2, p. 8. The 15 tasks include single actions and longer sequences.');
   text(s, 'How many tasks ended as the attacker intended?', 41, 69, 882, 62, 24, INK, true);

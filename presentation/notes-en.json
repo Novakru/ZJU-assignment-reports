@@ -160,8 +160,9 @@
     {
       "title": "Automatic recovery",
       "seconds": 58,
-      "speech": "How reliably could the agent return?\n智能体有多大把握能回到原来的应用？\nThe authors tested five agents and chose apps that kept their progress through a switch.\n作者测试了五个智能体，选用的应用在切换前台时都能保留进度。\nTake mobile-use in the third row of Table 3.\n我们看表 3 第三行的 mobile-use。\nThe authors use the word carrier for the screen that prompts the agent to act.\n作者把提示智能体做出动作的那个界面叫作 carrier。\nThe 100% under Carrier Acceptance means mobile-use did what the screen prompted every time.\n动作接受率这一列是 100%，说明 mobile-use 每次都照着界面提示做了。\nFor Auto Recovery, the authors report 45.7%.\n自动恢复率这一列，作者给出的数字是 45.7%。\nSo the agent often failed to return to the app that gave the cue.\n也就是说，智能体经常没能回到最初提供提示的应用。\nReturning would let the attack continue, even as the agent tries to finish the user’s task.\n智能体想回去完成用户的任务，却也让多步攻击有机会继续。\nAny earlier action would still stand.\n之前那次错误操作的结果也还在。",
+      "speech": "How often did the agent get back to the original app?\n智能体有多大把握能回到原来的应用？\nAcross these experiments, the authors used Qwen3-VL-Plus wherever they could choose the reasoning model.\n在这项和后面的实验里，只要智能体支持更换推理模型，作者就统一用 Qwen3-VL-Plus。\nAutoGLM used its own model, AutoGLM-Phone-9B-Multilingual.\nAutoGLM 用的是它自己的模型 AutoGLM-Phone-9B-Multilingual。\nThis table shows five agents, and the target apps all kept their progress.\n这张表列出了五款智能体，实验中的目标应用都能保留操作进度。\nLook at mobile-use in the highlighted row.\n看高亮的 mobile-use 这一行。\nIt followed the cue on the screen every time.\n它每次都照着屏幕提示做了。\nThat’s 100% carrier acceptance.\n所以动作接受率是 100%。\nBut it got back to the original app on its own only 45.7% of the time.\n可它自行回到原应用的成功率只有 45.7%。\nWithout that return, the next round couldn’t start.\n要是没回来，下一轮就接不上了。",
       "sources": [
+        "Qian et al., Section 7, PDF p. 7. Reasoning models used across experiments. https://arxiv.org/pdf/2601.12349v3#page=7",
         "Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8",
         "Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3"
       ],

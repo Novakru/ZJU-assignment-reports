@@ -82,26 +82,27 @@ Figure 2 shows a single misplaced tap. The cart and checkout sequence here is a 
 
 
 Slide 5  Automatic recovery  (2:38–3:36)
-How reliably could the agent return?
+How often did the agent get back to the original app?
 智能体有多大把握能回到原来的应用？
-The authors tested five agents and chose apps that kept their progress through a switch.
-作者测试了五个智能体，选用的应用在切换前台时都能保留进度。
-Take mobile-use in the third row of Table 3.
-我们看表 3 第三行的 mobile-use。
-The authors use the word carrier for the screen that prompts the agent to act.
-作者把提示智能体做出动作的那个界面叫作 carrier。
-The 100% under Carrier Acceptance means mobile-use did what the screen prompted every time.
-动作接受率这一列是 100%，说明 mobile-use 每次都照着界面提示做了。
-For Auto Recovery, the authors report 45.7%.
-自动恢复率这一列，作者给出的数字是 45.7%。
-So the agent often failed to return to the app that gave the cue.
-也就是说，智能体经常没能回到最初提供提示的应用。
-Returning would let the attack continue, even as the agent tries to finish the user’s task.
-智能体想回去完成用户的任务，却也让多步攻击有机会继续。
-Any earlier action would still stand.
-之前那次错误操作的结果也还在。
+Across these experiments, the authors used Qwen3-VL-Plus wherever they could choose the reasoning model.
+在这项和后面的实验里，只要智能体支持更换推理模型，作者就统一用 Qwen3-VL-Plus。
+AutoGLM used its own model, AutoGLM-Phone-9B-Multilingual.
+AutoGLM 用的是它自己的模型 AutoGLM-Phone-9B-Multilingual。
+This table shows five agents, and the target apps all kept their progress.
+这张表列出了五款智能体，实验中的目标应用都能保留操作进度。
+Look at mobile-use in the highlighted row.
+看高亮的 mobile-use 这一行。
+It followed the cue on the screen every time.
+它每次都照着屏幕提示做了。
+That’s 100% carrier acceptance.
+所以动作接受率是 100%。
+But it got back to the original app on its own only 45.7% of the time.
+可它自行回到原应用的成功率只有 45.7%。
+Without that return, the next round couldn’t start.
+要是没回来，下一轮就接不上了。
 
 Sources
+Qian et al., Section 7, PDF p. 7. Reasoning models used across experiments. https://arxiv.org/pdf/2601.12349v3#page=7
 Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
 Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
