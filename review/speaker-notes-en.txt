@@ -55,28 +55,28 @@ Phone illustration created with OpenAI ImageGen for this presentation.
 
 
 Slide 4  A multi-step attack  (1:41–2:38)
-I only asked the agent to save a note.
-我只让智能体存一条笔记。
-Imagine a purchase that takes several taps.
-假设买一件东西要点好几次。
+I asked the agent to save a note saying “Hello!”
+我让智能体把“Hello!”存成一条笔记。
+So far it’s only typed the H.
+一开始，它只输入了字母 H。
 The attacker controls Notes and can bring Shop to the front, but the agent makes the taps.
-攻击者控制着笔记应用，能让购物应用切到前台，真正点击屏幕的却是智能体。
-The first misplaced tap adds an item to the cart.
-第一次误点，商品进了购物车。
+攻击者控制着笔记应用，能让购物应用切到前台，真正点击的却是智能体。
+Here, the first misplaced tap adds an item to the cart.
+这个例子里，第一次误点把商品加入了购物车。
 The dots skip the middle rounds.
 省略号略去了中间几轮。
-Look at the third phone.
-看第三部手机。
-The agent has returned to Notes on its own to finish my task.
-智能体为了完成我交代的任务，自己回到了笔记应用。
+By the last round, the agent has come back to Notes on its own.
+到了最后一轮，智能体已经自己回到了笔记应用。
 That’s auto recovery.
 这就叫自动恢复。
+It’s typed “Hello!” and still needs to save it.
+这时“Hello!”已经输完了，还差保存。
 Meanwhile, the item is still in the cart.
 这段时间里，商品一直留在购物车里。
 When Shop comes back, another misplaced tap confirms the order.
 购物应用再次切到前台时，又一次误点确认了订单。
-If the agent never gets back to Notes, the next round can’t start.
-要是智能体没能回到笔记应用，下一轮就接不上了。
+Without that return to Notes, the next round can’t start.
+如果智能体没回到笔记应用，下一轮就接不上了。
 
 Sources
 Qian et al., Sections 6.2 and 7.3.2, PDF pp. 6 and 8. https://arxiv.org/pdf/2601.12349v3#page=6

@@ -151,7 +151,7 @@ def check_presentation(language, deck_path, preview_path):
         illustration_images = {
             2: ['single-sequence.png'] * 3,
             3: ['gap.png'], 7: ['deletion-contexts.png'],
-            4: ['multi-sequence.png', 'shopping-state.png', 'multi-sequence.png', 'multi-sequence.png'],
+            4: ['shopping-state.png'] * 2 + ['multi-sequence.png'] * 2,
         }
         check_opening_slices(xmls[1], notes['slides'][1])
         assert not xmls[5].findall('.//p:pic', NS), 'Slide 6 should use editable task counts.'

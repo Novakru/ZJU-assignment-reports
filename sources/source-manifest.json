@@ -190,14 +190,14 @@
       "language": "en",
       "file": "assets/illustrations/multi-sequence.png",
       "source": "OpenAI ImageGen illustration based on E005, Figure 2 and Section 7.3.2.",
-      "use": "Native crops show the original note, a return to the note, and the final order."
+      "use": "Final round. The note now reads Hello! and the shopping app shows a confirmed order."
     },
     {
       "slide": 4,
       "language": "en",
       "file": "assets/illustrations/shopping-state.png",
       "source": "OpenAI ImageGen illustration for a teaching example based on E005, Sections 6.2 and 7.3.2.",
-      "use": "One item in the cart illustrates progress retained between rounds."
+      "use": "First round. The note contains only H and the shopping cart holds one item."
     },
     {
       "slide": 7,
