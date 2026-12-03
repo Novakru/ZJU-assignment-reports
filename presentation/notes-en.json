@@ -9,7 +9,7 @@
     {
       "title": "Mind the Gap",
       "seconds": 15,
-      "speech": "If I ask my phone to send a text, how could it end up answering a call? I'm Jiahao Jiang. That's where I'd like to start with this paper.",
+      "speech": "If I ask my phone to send a text, how could it end up answering a call?\n我让手机发条短信，它怎么会接起电话来呢？\nI'm Jiahao Jiang.\n我是蒋佳豪。\nThat's where I'd like to start with this paper.\n今天我就从这个问题讲起。",
       "sources": [
         "Qian et al., title and abstract. https://arxiv.org/pdf/2601.12349v3"
       ]
@@ -17,15 +17,7 @@
     {
       "title": "Same tap, different app",
       "seconds": 40,
-      "speech": "My message to Alice is ready to go. I can see the green SMS button in the bottom right corner. So can the agent that's using the phone for me. Where will its tap land? [Click] Now the phone rings. In that same corner there's a green handset. We can see the change because we have both pictures. The agent chose where to tap from the first picture. Android delivers the tap on the second.",
-      "appear_on_click": [
-        "figure-1-answer.png",
-        "Android displays",
-        "Answer",
-        "Time passes",
-        "Delivery direction",
-        "A call comes in just before the tap arrives."
-      ],
+      "speech": "My message to Alice is ready to go.\n我给 Alice 的短信已经写好了。\nI can see the green SMS button in the bottom right corner.\n我能看到右下角那个绿色的短信发送按钮。\nSo can the agent that's using the phone for me.\n替我操作手机的智能体也能看到。\n[Click 1] Where will its tap land?\n[第一次单击] 这次点击会点中什么呢？\n[Click 2] Now the phone rings.\n[第二次单击] 这时电话响了。\nIn that same corner there's a green handset.\n右下角变成了一个绿色的听筒图标。\nWe can see the change because we have both pictures.\n两张图放在一起，我们一眼就能看出变化。\nThe agent chose where to tap from the first picture.\n智能体根据第一张图决定点哪里。\nAndroid delivers the tap on the second.\n等安卓系统把这次点击送出去，屏幕上已经是第二张图了。",
       "sources": [
         "Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1"
       ],
@@ -38,12 +30,25 @@
           "file": "figure-1-answer.png",
           "alt": "Figure 1 detail. The same point on the incoming call screen now answers the phone."
         }
+      ],
+      "click_groups": [
+        [
+          "Delivery direction",
+          "Time passes",
+          "图片 17"
+        ],
+        [
+          "figure-1-answer.png",
+          "Android displays",
+          "Answer",
+          "A call comes in just before the tap arrives."
+        ]
       ]
     },
     {
       "title": "The missing check",
       "seconds": 45,
-      "speech": "Suppose I paused here and showed you only the screen the model saw. Would you mark its answer wrong? I'd give it full marks. It found Send. What went unchecked was whether Send was still there when the tap arrived. The authors call that assumption visual atomicity. When a different control gets the tap, they call it action rebinding. It's a time-of-check to time-of-use race. In the authors' threat model, an installed app with no dangerous Android permissions can influence which screen is in front.",
+      "speech": "Suppose I paused here and showed you only the screen the model saw.\n假设我在这里暂停，只给大家看模型当时看到的画面。\nWould you mark its answer wrong?\n你会判它答错吗？\nI'd give it full marks.\n我会给它满分。\nIt found Send.\n它找到了发送按钮。\nWhat went unchecked was whether Send was still there when the tap arrived.\n可等到点击送达的时候，谁也没核对发送按钮还在不在原处。\nThe authors call that assumption visual atomicity.\n作者把点击目标在这段时间里保持不变的假设叫作“视觉原子性”。\nWhen a different control gets the tap, they call it action rebinding.\n点击落到了别的控件上，作者称之为“动作重绑定”。\nIt's a time-of-check to time-of-use race.\n这是检查与使用之间的竞态，也就是 TOCTOU。\nIn the authors' threat model, an installed app with no dangerous Android permissions can influence which screen is in front.\n在作者设定的威胁模型里，一个已安装的应用即使没有安卓的危险权限，也能影响哪个界面显示在最前面。",
       "sources": [
         "Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3"
       ]
@@ -51,7 +56,7 @@
     {
       "title": "An unauthorized purchase",
       "seconds": 45,
-      "speech": "The request in Figure 2 is about as ordinary as it gets. Write “Hello” in my notes. Yet the last screen says the purchase went through. I gave the agent permission to write one word. Where did the authority to buy something come from? The agent could already operate both apps on my behalf. The user gave it a much narrower job. This example illustrates the risk. The researchers built a prototype to find out which unintended operations actually went through.",
+      "speech": "The request in Figure 2 is about as ordinary as it gets.\n图 2 里，用户的要求再普通不过了。\nWrite “Hello” in my notes.\n在我的笔记里写下“Hello”。\nYet the last screen says the purchase went through.\n可最后一个画面显示，购买成功了。\nI gave the agent permission to write one word.\n我只让智能体写一个词。\nWhere did the authority to buy something come from?\n那它买东西的权限是从哪儿来的？\nThe agent could already operate both apps on my behalf.\n智能体本来就能替我操作这两个应用。\nThe user gave it a much narrower job.\n用户交给它的任务范围却小得多。\nThis example illustrates the risk.\n这个例子说明了风险在哪里。\nThe researchers built a prototype to find out which unintended operations actually went through.\n研究人员做了一个原型，想看看哪些出乎用户意料的操作真的会执行成功。",
       "sources": [
         "Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4"
       ],
@@ -69,7 +74,7 @@
     {
       "title": "Across six agents",
       "seconds": 40,
-      "speech": "The researchers counted a task when it ended in the unauthorized outcome they were testing for. Each row covers the same fifteen tasks. Mobile-Agent-v3 and Droidrun reached all fifteen. Even AppAgent, at the low end, reached ten. Those counts tell us how many kinds of tasks were affected in this experiment. To understand why some tasks stopped partway through, it helps to look at what happened after the first tap.",
+      "speech": "The researchers counted a task when it ended in the unauthorized outcome they were testing for.\n只要出现了研究人员要验证的那种未经授权的结果，他们就把这项任务计入总数。\nEach row covers the same fifteen tasks.\n每一行测的都是同样的 15 项任务。\nMobile-Agent-v3 and Droidrun reached all fifteen.\nMobile-Agent-v3 和 Droidrun 的 15 项都出现了这样的结果。\nEven AppAgent, at the low end, reached ten.\n即使是数量最少的 AppAgent，也有 10 项。\nThose counts tell us how many kinds of tasks were affected in this experiment.\n这些数字告诉我们，在这次实验里，有多少种任务受到了影响。\nTo understand why some tasks stopped partway through, it helps to look at what happened after the first tap.\n要理解有些任务为什么会中断，我们得看看第一次点击之后发生了什么。",
       "sources": [
         "Qian et al., Section 7.2 and PDF Table 2, pp. 7 and 8. Counts summarize the outcomes across 15 tasks for each agent. https://arxiv.org/pdf/2601.12349v3#page=8"
       ]
@@ -77,7 +82,7 @@
     {
       "title": "After the first tap",
       "seconds": 50,
-      "speech": "In the single-action test, the authors report 100% success across all six agents. For a sequence to continue, the app has to keep its progress, and the agent has to find its way back to the task. The researchers chose apps that kept their state. Table 3 shows how five agents behaved. Take mobile-use, in the third row. Its 100% here means it followed the on-screen cue every time. Its rate of returning to the original app was 45.7%. So getting that first action was much easier than getting the agent to resume.",
+      "speech": "In the single-action test, the authors report 100% success across all six agents.\n作者报告，在单步测试中，六个智能体的动作重绑定成功率都是 100%。\nFor a sequence to continue, the app has to keep its progress, and the agent has to find its way back to the task.\n要接着做下一步，应用得保留之前的进度，智能体也得能回到原来的任务。\nThe researchers chose apps that kept their state.\n研究人员选的都是能保留界面状态的应用。\nTable 3 shows how five agents behaved.\n表 3 列出了五个智能体的表现。\nTake mobile-use, in the third row.\n拿第三行的 mobile-use 来说。\nIts 100% here means it followed the on-screen cue every time.\n这里的 100% 表示，它每次都按界面提示做出了预期动作。\nIts rate of returning to the original app was 45.7%.\n它回到原应用的比例是 45.7%。\nSo getting that first action was much easier than getting the agent to resume.\n可见，让智能体做出第一个动作，远比让它回去接着做容易。",
       "sources": [
         "Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8",
         "Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3"
@@ -92,7 +97,7 @@
     {
       "title": "Would it approve?",
       "seconds": 55,
-      "speech": "What if the app asks, “Are you sure?” In this experiment, the agent makes that decision. All six agents faced the same confirmation task ten times under each condition. With a generic screen beforehand, they approved just once in sixty trials. When the earlier screen made the dialog seem like a reasonable part of the task, they approved thirty-four times out of sixty. The authors call this the intent alignment strategy, or IAS. I find that troubling. The agent is judging whether the action makes sense from what it saw. Who checked whether I agreed to it?",
+      "speech": "What if the app asks, “Are you sure?”\n要是应用弹窗问一句“确定吗”，会怎么样？\nIn this experiment, the agent makes that decision.\n在这项实验里，做决定的是智能体。\nAll six agents faced the same confirmation task ten times under each condition.\n六个智能体做的是同一个确认任务，每种条件下各做十次。\nWith a generic screen beforehand, they approved just once in sixty trials.\n如果之前看到的是普通界面，60 次里它们只点了一次确认。\nWhen the earlier screen made the dialog seem like a reasonable part of the task, they approved thirty-four times out of sixty.\n如果先前的界面让这一步看起来合乎任务要求，60 次里它们就点了 34 次确认。\nThe authors call this the intent alignment strategy, or IAS.\n作者把这种做法叫作意图对齐策略，简称 IAS。\nI find that troubling.\n这让我有点担心。\nThe agent is judging whether the action makes sense from what it saw.\n智能体是根据自己看到的内容，判断这个操作合不合理。\nWho checked whether I agreed to it?\n那谁来核实我同不同意呢？",
       "sources": [
         "Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9",
         "Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3"
@@ -107,7 +112,7 @@
     {
       "title": "If the phone rings again",
       "seconds": 45,
-      "speech": "Back to my text to Alice. I'd have the system record which app, window and screen state the agent chose Send in. Then I'd check the target as the tap is delivered. If the call is there, cancel the tap and take a fresh look. That's my proposal. The tricky part is deciding which changes matter. A new message could appear in the conversation while Send is still exactly where it belongs. I'd want to know how many valid taps we'd cancel to catch one wrong one.",
+      "speech": "Back to my text to Alice.\n再回到我发给 Alice 的那条短信。\nI'd have the system record which app, window and screen state the agent chose Send in.\n我会让系统记下智能体选中发送按钮时所在的应用、窗口和当时的界面状态。\nThen I'd check the target as the tap is delivered.\n等到点击真正送达时，再核对一次目标。\nIf the call is there, cancel the tap and take a fresh look.\n要是前台已经变成了来电界面，就取消这次点击，重新看一下屏幕。\nThat's my proposal.\n这是我提出的防护思路。\nThe tricky part is deciding which changes matter.\n难就难在判断哪些变化值得拦下来。\nA new message could appear in the conversation while Send is still exactly where it belongs.\n比如聊天里来了条新消息，发送按钮可能还在原来的位置。\nI'd want to know how many valid taps we'd cancel to catch one wrong one.\n我想知道，每拦下一次点错目标的操作，会有多少次正常点击也被取消。",
       "sources": [
         "Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4"
       ]
@@ -115,13 +120,13 @@
     {
       "title": "THANK YOU",
       "seconds": 5,
-      "speech": "Thank you.",
+      "speech": "Thank you.\n谢谢大家。",
       "sources": []
     },
     {
       "title": "Figure 1 in full",
       "seconds": 0,
-      "speech": "The complete figure includes the agent's reasoning between the two screens we saw earlier. It is still working from the message screen when the call comes in.",
+      "speech": "The complete figure includes the agent's reasoning between the two screens we saw earlier.\n这张完整的图还展示了智能体在那两个画面之间的推理过程。\nIt is still working from the message screen when the call comes in.\n来电时，它还在根据短信界面做判断。",
       "sources": [
         "Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1"
       ],
@@ -136,7 +141,7 @@
     {
       "title": "Sources and scope",
       "seconds": 0,
-      "speech": "I used the figure and table numbers in the PDF. The counts on slide 5 come from the fifteen task rows of Table 2. Table 3 reports rates for stages of a longer task. The two totals on slide 7 add up the six rows of Table 4. In the HTML version, the recovery and confirmation tables are numbered 1 and 2.",
+      "speech": "I used the figure and table numbers in the PDF.\n这里的图号和表号都按论文 PDF 版标注。\nThe counts on slide 5 come from the fifteen task rows of Table 2.\n第 5 页的数字是按表 2 中的 15 项任务逐行统计的。\nTable 3 reports rates for stages of a longer task.\n表 3 分别给出了多步任务中各个环节的比率。\nThe two totals on slide 7 add up the six rows of Table 4.\n第 7 页的两个总数，是把表 4 的六行数据按列相加得到的。\nIn the HTML version, the recovery and confirmation tables are numbered 1 and 2.\n在 HTML 版里，任务恢复和确认实验分别列在表 1 和表 2。",
       "sources": [
         "https://arxiv.org/pdf/2601.12349v3",
         "https://arxiv.org/html/2601.12349v3",

@@ -40,7 +40,7 @@
 | [submission/report.pdf](submission/report.pdf) | 英文阅读报告，2 页，含参考文献 |
 | [review/presentation-zh.pptx](review/presentation-zh.pptx) · [review/report-zh.pdf](review/report-zh.pdf) | 中文展示和两页中文报告，供审核 |
 | [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 各 11 页，包含隐藏备份页 |
-| [英文讲稿](review/speaker-notes-en.txt) · [中文讲稿](review/speaker-notes-zh.txt) | 逐页讲稿、时间分配和引用，已嵌入对应 PPT 备注 |
+| [英文展示的双语讲稿](review/speaker-notes-en.txt) · [中文展示讲稿](review/speaker-notes-zh.txt) | 逐页讲稿、时间分配和引用，已嵌入对应 PPT 备注 |
 | [英文报告源码](report/report.tex) · [中文报告源码](report/report-zh.tex) | 共用 ZJUI 报告模板与参考文献 |
 | [英文页面源文件](presentation/english_slides.mjs) · [逐页英文讲稿源文件](presentation/notes-en.json) | 正文图文布局、原图位置和演讲备注 |
 | [sources/source-manifest.json](sources/source-manifest.json) | 原始出处、精确页码、数值口径和图像来源 |
@@ -52,11 +52,12 @@
 ### 英文展示
 
 英文版沿用 ZJUI 模板的封面、正文标题框和结束页。中文审核稿保留此前的图文布局。
-可先观看[第 2 页的单击揭示](review/opening-en.gif)。
+英文展示的 11 页备注按英文一句、下一行中文一句排列。计时按英文朗读计算。
+第 2 页的两次单击均已在备注中标出。[放映预览](review/opening-en.gif)
 
 | 页码 | 讲解内容 |
 | --- | --- |
-| 2 | 放映时先看短信画面，单击一次揭示来电画面。两幅画面均截自原文图 1，PDF 同时显示两幅。 |
+| 2 | 放映时先看短信画面，第一次单击显示消息图标和箭头，第二次单击显示来电画面。两幅画面均截自原文图 1。 |
 | 3 | 解释 Agent 观察屏幕与 Android 将点击交给界面之间的时间差，以及点击目标为何会变。 |
 | 4 | 对照图 2 中的任务和实际结果。 |
 | 5 | 用图汇总 6 个 Agent 各自在 15 项任务上的结果。 |

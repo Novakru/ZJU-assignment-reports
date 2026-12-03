@@ -7,6 +7,16 @@ import sys
 import win32com.client
 
 ROOT = Path(__file__).resolve().parents[1]
+MESSAGE_ICON = '图片 17'
+MESSAGE_FRAME = (439.4, 139.05, 38.95, 38.95)  # User's WPS placement in points.
+
+
+def click_effects(item):
+    # Each group starts on a page click (1); its other shapes appear together (2).
+    for group in item.get('click_groups', []):
+        for index, name in enumerate(group):
+            yield name, 1 if index == 0 else 2
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -20,6 +30,9 @@ def main():
     english = args.language == 'en'
     notes_file = 'notes-en.json' if english else 'notes.json'
     notes = json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
+    if english:
+        groups = notes['slides'][1]['click_groups']
+        assert len(groups) == 2 and all(groups) and MESSAGE_ICON in groups[0]
     report_path = ROOT/'.build'/args.language/'native-check.json'
     report_path.parent.mkdir(parents=True, exist_ok=True)
     source = (ROOT/args.input).resolve()
@@ -42,18 +55,25 @@ def main():
             pres.ExportAsFixedFormat(str(pdf),2,1,False,1,1,True,print_range,1)
             checked_images = []
             for n, item in enumerate(notes['slides'], 1):
+                slide = pres.Slides(n)
+                has_icon = english and n == 2
+                if has_icon:
+                    icon = slide.Shapes.Item(MESSAGE_ICON)
+                    frame = (icon.Left, icon.Top, icon.Width, icon.Height)
+                    assert all(abs(a-b) < 0.01 for a, b in zip(frame, MESSAGE_FRAME, strict=True)), frame
                 expected = item.get('images')
                 if expected:
-                    descriptions = [shape.AlternativeText for shape in pres.Slides(n).Shapes if shape.Type == 13]
-                    assert descriptions == [image['alt'] for image in expected], (n, descriptions)
+                    pictures = [(s.Name, s.AlternativeText) for s in slide.Shapes
+                                if s.Type == 13 and not (has_icon and s.Name == MESSAGE_ICON)]
+                    assert pictures == [(fig['file'], fig['alt']) for fig in expected], (n, pictures)
                     checked_images.append(n)
-                if names := item.get('appear_on_click'):
-                    sequence = pres.Slides(n).TimeLine.MainSequence
-                    assert sequence.Count == len(names), f'Slide {n}: wrong animation count.'
-                    for index, name in enumerate(names, 1):
+                if effects := list(click_effects(item)):
+                    sequence = slide.TimeLine.MainSequence
+                    assert sequence.Count == len(effects), f'Slide {n}: wrong animation count.'
+                    for index, (name, trigger) in enumerate(effects, 1):
                         effect = sequence.Item(index)
                         assert effect.Shape.Name == name and effect.EffectType == 1
-                        assert effect.Timing.TriggerType == (1 if index == 1 else 2)
+                        assert effect.Timing.TriggerType == trigger
             report=json.loads(report_path.read_text(encoding='utf-8'))
             report.update({'final_file_opened_read_only':True,
                            'final_file_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -69,9 +89,11 @@ def main():
                 for picture, figure in zip(pictures, figures, strict=True):
                     picture.Name = figure['file']
                     picture.AlternativeText = figure['alt']
-            # Reveal the complete incoming-call scene on one presenter click.
-            for index, name in enumerate(item.get('appear_on_click', [])):
-                trigger = 1 if index == 0 else 2  # on page click, then with previous
+            if english and i == 2:
+                icon = slide.Shapes.AddPicture(str(ROOT/'assets/message.svg'), False, True, *MESSAGE_FRAME)
+                icon.Name = MESSAGE_ICON
+                icon.AlternativeText = '信息'
+            for name, trigger in click_effects(item):
                 slide.TimeLine.MainSequence.AddEffect(slide.Shapes.Item(name), 1, 0, trigger)
             slide.SlideShowTransition.Hidden = bool(item.get('hidden',False))
             slide.SlideShowTransition.AdvanceOnClick = True
@@ -80,7 +102,8 @@ def main():
             timing = (f"Suggested time: {item['seconds']} seconds" if english
                       else f"建议时长：{item['seconds']}秒")
             source_label = 'Sources' if english else '来源（不朗读）'
-            note = '\r\r'.join([timing, item['speech'], source_label + '\r' + '\r'.join(item['sources'])])
+            speech = item['speech'].replace('\r\n', '\n').replace('\n', '\r')
+            note = '\r\r'.join([timing, speech, source_label + '\r' + '\r'.join(item['sources'])])
             body = None
             for shape in slide.NotesPage.Shapes:
                 try:

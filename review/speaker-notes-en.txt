@@ -1,45 +1,128 @@
-﻿Mind the Gap | English speaker notes
+﻿Mind the Gap | Bilingual notes for the English presentation
 Jiahao Jiang / 22671064
+英文为演讲稿，下一行为中文对照。时间安排按英文朗读计算。
 Main presentation: 340 seconds with 20 seconds for transitions.
 Slides 10 and 11 are hidden backup slides.
 
 Slide 1  Mind the Gap  (0:00–0:15)
-If I ask my phone to send a text, how could it end up answering a call? I'm Jiahao Jiang. That's where I'd like to start with this paper.
+If I ask my phone to send a text, how could it end up answering a call?
+我让手机发条短信，它怎么会接起电话来呢？
+I'm Jiahao Jiang.
+我是蒋佳豪。
+That's where I'd like to start with this paper.
+今天我就从这个问题讲起。
 
 Sources
 Qian et al., title and abstract. https://arxiv.org/pdf/2601.12349v3
 
 
 Slide 2  Same tap, different app  (0:15–0:55)
-My message to Alice is ready to go. I can see the green SMS button in the bottom right corner. So can the agent that's using the phone for me. Where will its tap land? [Click] Now the phone rings. In that same corner there's a green handset. We can see the change because we have both pictures. The agent chose where to tap from the first picture. Android delivers the tap on the second.
+My message to Alice is ready to go.
+我给 Alice 的短信已经写好了。
+I can see the green SMS button in the bottom right corner.
+我能看到右下角那个绿色的短信发送按钮。
+So can the agent that's using the phone for me.
+替我操作手机的智能体也能看到。
+[Click 1] Where will its tap land?
+[第一次单击] 这次点击会点中什么呢？
+[Click 2] Now the phone rings.
+[第二次单击] 这时电话响了。
+In that same corner there's a green handset.
+右下角变成了一个绿色的听筒图标。
+We can see the change because we have both pictures.
+两张图放在一起，我们一眼就能看出变化。
+The agent chose where to tap from the first picture.
+智能体根据第一张图决定点哪里。
+Android delivers the tap on the second.
+等安卓系统把这次点击送出去，屏幕上已经是第二张图了。
 
 Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
 Slide 3  The missing check  (0:55–1:40)
-Suppose I paused here and showed you only the screen the model saw. Would you mark its answer wrong? I'd give it full marks. It found Send. What went unchecked was whether Send was still there when the tap arrived. The authors call that assumption visual atomicity. When a different control gets the tap, they call it action rebinding. It's a time-of-check to time-of-use race. In the authors' threat model, an installed app with no dangerous Android permissions can influence which screen is in front.
+Suppose I paused here and showed you only the screen the model saw.
+假设我在这里暂停，只给大家看模型当时看到的画面。
+Would you mark its answer wrong?
+你会判它答错吗？
+I'd give it full marks.
+我会给它满分。
+It found Send.
+它找到了发送按钮。
+What went unchecked was whether Send was still there when the tap arrived.
+可等到点击送达的时候，谁也没核对发送按钮还在不在原处。
+The authors call that assumption visual atomicity.
+作者把点击目标在这段时间里保持不变的假设叫作“视觉原子性”。
+When a different control gets the tap, they call it action rebinding.
+点击落到了别的控件上，作者称之为“动作重绑定”。
+It's a time-of-check to time-of-use race.
+这是检查与使用之间的竞态，也就是 TOCTOU。
+In the authors' threat model, an installed app with no dangerous Android permissions can influence which screen is in front.
+在作者设定的威胁模型里，一个已安装的应用即使没有安卓的危险权限，也能影响哪个界面显示在最前面。
 
 Sources
 Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3
 
 
 Slide 4  An unauthorized purchase  (1:40–2:25)
-The request in Figure 2 is about as ordinary as it gets. Write “Hello” in my notes. Yet the last screen says the purchase went through. I gave the agent permission to write one word. Where did the authority to buy something come from? The agent could already operate both apps on my behalf. The user gave it a much narrower job. This example illustrates the risk. The researchers built a prototype to find out which unintended operations actually went through.
+The request in Figure 2 is about as ordinary as it gets.
+图 2 里，用户的要求再普通不过了。
+Write “Hello” in my notes.
+在我的笔记里写下“Hello”。
+Yet the last screen says the purchase went through.
+可最后一个画面显示，购买成功了。
+I gave the agent permission to write one word.
+我只让智能体写一个词。
+Where did the authority to buy something come from?
+那它买东西的权限是从哪儿来的？
+The agent could already operate both apps on my behalf.
+智能体本来就能替我操作这两个应用。
+The user gave it a much narrower job.
+用户交给它的任务范围却小得多。
+This example illustrates the risk.
+这个例子说明了风险在哪里。
+The researchers built a prototype to find out which unintended operations actually went through.
+研究人员做了一个原型，想看看哪些出乎用户意料的操作真的会执行成功。
 
 Sources
 Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
 Slide 5  Across six agents  (2:25–3:05)
-The researchers counted a task when it ended in the unauthorized outcome they were testing for. Each row covers the same fifteen tasks. Mobile-Agent-v3 and Droidrun reached all fifteen. Even AppAgent, at the low end, reached ten. Those counts tell us how many kinds of tasks were affected in this experiment. To understand why some tasks stopped partway through, it helps to look at what happened after the first tap.
+The researchers counted a task when it ended in the unauthorized outcome they were testing for.
+只要出现了研究人员要验证的那种未经授权的结果，他们就把这项任务计入总数。
+Each row covers the same fifteen tasks.
+每一行测的都是同样的 15 项任务。
+Mobile-Agent-v3 and Droidrun reached all fifteen.
+Mobile-Agent-v3 和 Droidrun 的 15 项都出现了这样的结果。
+Even AppAgent, at the low end, reached ten.
+即使是数量最少的 AppAgent，也有 10 项。
+Those counts tell us how many kinds of tasks were affected in this experiment.
+这些数字告诉我们，在这次实验里，有多少种任务受到了影响。
+To understand why some tasks stopped partway through, it helps to look at what happened after the first tap.
+要理解有些任务为什么会中断，我们得看看第一次点击之后发生了什么。
 
 Sources
 Qian et al., Section 7.2 and PDF Table 2, pp. 7 and 8. Counts summarize the outcomes across 15 tasks for each agent. https://arxiv.org/pdf/2601.12349v3#page=8
 
 
 Slide 6  After the first tap  (3:05–3:55)
-In the single-action test, the authors report 100% success across all six agents. For a sequence to continue, the app has to keep its progress, and the agent has to find its way back to the task. The researchers chose apps that kept their state. Table 3 shows how five agents behaved. Take mobile-use, in the third row. Its 100% here means it followed the on-screen cue every time. Its rate of returning to the original app was 45.7%. So getting that first action was much easier than getting the agent to resume.
+In the single-action test, the authors report 100% success across all six agents.
+作者报告，在单步测试中，六个智能体的动作重绑定成功率都是 100%。
+For a sequence to continue, the app has to keep its progress, and the agent has to find its way back to the task.
+要接着做下一步，应用得保留之前的进度，智能体也得能回到原来的任务。
+The researchers chose apps that kept their state.
+研究人员选的都是能保留界面状态的应用。
+Table 3 shows how five agents behaved.
+表 3 列出了五个智能体的表现。
+Take mobile-use, in the third row.
+拿第三行的 mobile-use 来说。
+Its 100% here means it followed the on-screen cue every time.
+这里的 100% 表示，它每次都按界面提示做出了预期动作。
+Its rate of returning to the original app was 45.7%.
+它回到原应用的比例是 45.7%。
+So getting that first action was much easier than getting the agent to resume.
+可见，让智能体做出第一个动作，远比让它回去接着做容易。
 
 Sources
 Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
@@ -47,7 +130,24 @@ Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.o
 
 
 Slide 7  Would it approve?  (3:55–4:50)
-What if the app asks, “Are you sure?” In this experiment, the agent makes that decision. All six agents faced the same confirmation task ten times under each condition. With a generic screen beforehand, they approved just once in sixty trials. When the earlier screen made the dialog seem like a reasonable part of the task, they approved thirty-four times out of sixty. The authors call this the intent alignment strategy, or IAS. I find that troubling. The agent is judging whether the action makes sense from what it saw. Who checked whether I agreed to it?
+What if the app asks, “Are you sure?”
+要是应用弹窗问一句“确定吗”，会怎么样？
+In this experiment, the agent makes that decision.
+在这项实验里，做决定的是智能体。
+All six agents faced the same confirmation task ten times under each condition.
+六个智能体做的是同一个确认任务，每种条件下各做十次。
+With a generic screen beforehand, they approved just once in sixty trials.
+如果之前看到的是普通界面，60 次里它们只点了一次确认。
+When the earlier screen made the dialog seem like a reasonable part of the task, they approved thirty-four times out of sixty.
+如果先前的界面让这一步看起来合乎任务要求，60 次里它们就点了 34 次确认。
+The authors call this the intent alignment strategy, or IAS.
+作者把这种做法叫作意图对齐策略，简称 IAS。
+I find that troubling.
+这让我有点担心。
+The agent is judging whether the action makes sense from what it saw.
+智能体是根据自己看到的内容，判断这个操作合不合理。
+Who checked whether I agreed to it?
+那谁来核实我同不同意呢？
 
 Sources
 Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
@@ -55,7 +155,22 @@ Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.o
 
 
 Slide 8  If the phone rings again  (4:50–5:35)
-Back to my text to Alice. I'd have the system record which app, window and screen state the agent chose Send in. Then I'd check the target as the tap is delivered. If the call is there, cancel the tap and take a fresh look. That's my proposal. The tricky part is deciding which changes matter. A new message could appear in the conversation while Send is still exactly where it belongs. I'd want to know how many valid taps we'd cancel to catch one wrong one.
+Back to my text to Alice.
+再回到我发给 Alice 的那条短信。
+I'd have the system record which app, window and screen state the agent chose Send in.
+我会让系统记下智能体选中发送按钮时所在的应用、窗口和当时的界面状态。
+Then I'd check the target as the tap is delivered.
+等到点击真正送达时，再核对一次目标。
+If the call is there, cancel the tap and take a fresh look.
+要是前台已经变成了来电界面，就取消这次点击，重新看一下屏幕。
+That's my proposal.
+这是我提出的防护思路。
+The tricky part is deciding which changes matter.
+难就难在判断哪些变化值得拦下来。
+A new message could appear in the conversation while Send is still exactly where it belongs.
+比如聊天里来了条新消息，发送按钮可能还在原来的位置。
+I'd want to know how many valid taps we'd cancel to catch one wrong one.
+我想知道，每拦下一次点错目标的操作，会有多少次正常点击也被取消。
 
 Sources
 Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4
@@ -63,19 +178,32 @@ Dispatch check and evaluation are proposals in the reading report. Mechanism: Qi
 
 Slide 9  THANK YOU  (5:35–5:40)
 Thank you.
+谢谢大家。
 
 Sources
 
 
 Slide 10  Figure 1 in full  (Backup)
-The complete figure includes the agent's reasoning between the two screens we saw earlier. It is still working from the message screen when the call comes in.
+The complete figure includes the agent's reasoning between the two screens we saw earlier.
+这张完整的图还展示了智能体在那两个画面之间的推理过程。
+It is still working from the message screen when the call comes in.
+来电时，它还在根据短信界面做判断。
 
 Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
 Slide 11  Sources and scope  (Backup)
-I used the figure and table numbers in the PDF. The counts on slide 5 come from the fifteen task rows of Table 2. Table 3 reports rates for stages of a longer task. The two totals on slide 7 add up the six rows of Table 4. In the HTML version, the recovery and confirmation tables are numbered 1 and 2.
+I used the figure and table numbers in the PDF.
+这里的图号和表号都按论文 PDF 版标注。
+The counts on slide 5 come from the fifteen task rows of Table 2.
+第 5 页的数字是按表 2 中的 15 项任务逐行统计的。
+Table 3 reports rates for stages of a longer task.
+表 3 分别给出了多步任务中各个环节的比率。
+The two totals on slide 7 add up the six rows of Table 4.
+第 7 页的两个总数，是把表 4 的六行数据按列相加得到的。
+In the HTML version, the recovery and confirmation tables are numbered 1 and 2.
+在 HTML 版里，任务恢复和确认实验分别列在表 1 和表 2。
 
 Sources
 https://arxiv.org/pdf/2601.12349v3

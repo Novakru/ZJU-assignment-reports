@@ -120,6 +120,10 @@ def check_presentation(language, deck_path, preview_path):
         if not expected:
             continue
         pictures = slide.findall('.//p:pic', NS)
+        if language == 'en' and page == 2:
+            # The message icon belongs to the first reveal, not Figure 1.
+            icon, = [pic for pic in pictures if pic.find('p:nvPicPr/p:cNvPr', NS).get('name') == '图片 17']
+            pictures.remove(icon)
         assert len(pictures) == len(expected), page
         for picture, figure in zip(pictures, expected, strict=True):
             prop = picture.find('./p:nvPicPr/p:cNvPr', NS)
@@ -143,10 +147,21 @@ def check_presentation(language, deck_path, preview_path):
             assert not re.search(r'[\u3400-\u9fff]', ' '.join(part.xpath('.//a:t/text()', namespaces=NS)))
     notes_parts=[n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)]
     assert len(notes_parts)==11
-    notes_text='\n'.join(''.join(E.fromstring(z.read(n)).itertext()) for n in notes_parts)
-    assert '2601.12349v3' in notes_text, 'Speaker notes missing the source manuscript.'
-    for item in notes['slides']:
-        assert item['speech'] in notes_text,'Speaker notes were not embedded intact.'
+    for page, (slide_part, item) in enumerate(zip(slide_parts, notes['slides'], strict=True), 1):
+        directory, name = posixpath.split(slide_part)
+        links = E.fromstring(z.read(posixpath.join(directory, '_rels', name + '.rels')))
+        rel, = [entry for entry in links if entry.get('Type').endswith('/notesSlide')]
+        note = E.fromstring(z.read(related_part(z, slide_part, rel.get('Id'))))
+        body, = note.xpath('.//p:sp[p:nvSpPr/p:nvPr/p:ph[@type="body"]]/p:txBody', namespaces=NS)
+        paragraphs = [''.join(p.xpath('.//a:t/text()', namespaces=NS)) for p in body.findall('a:p', NS)]
+        embedded = '\n'.join(paragraphs)
+        assert item['speech'] in embedded, f'Slide {page}: missing or misplaced speaker notes.'
+        assert all(source in embedded for source in item['sources']), f'Slide {page}: missing source.'
+        if language == 'en':
+            lines = item['speech'].splitlines()
+            assert lines and len(lines) % 2 == 0, f'Slide {page}: incomplete translation.'
+            for en, zh in zip(lines[::2], lines[1::2], strict=True):
+                assert en and not re.search(r'[\u3400-\u9fff]', en) and re.search(r'[\u3400-\u9fff]', zh), page
     preview=fitz.open(ROOT/preview_path)
     assert len(preview)==11
     native=json.loads((ROOT/'.build'/language/'native-check.json').read_text(encoding='utf-8'))
