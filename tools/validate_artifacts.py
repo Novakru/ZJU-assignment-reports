@@ -89,11 +89,40 @@ def check_english_titles(slides, notes, presentation, closing_page):
         assert fonts == target_fonts, f'Slide {number}: title size or weight differs from template.'
 
 
+def check_opening_slices(slide, item):
+    names = ['Observation phone', 'Planned tap', 'Call and outcome']
+    assert [fig['name'] for fig in item['images']] == names
+    reveals = [[name for name in group if name in names] for group in item['click_groups']]
+    assert reveals == [['Planned tap'], ['Call and outcome']], 'Slide 2 must reveal the plan before the call.'
+    pictures = slide.findall('.//p:pic', NS)
+    frames = []
+    for pic in pictures:
+        xf = pic.find('p:spPr/a:xfrm', NS)
+        off, ext = xf.find('a:off', NS), xf.find('a:ext', NS)
+        frames.append((int(off.get('x')), int(off.get('y')), int(ext.get('cx')), int(ext.get('cy'))))
+    left, top, _, height = frames[0]
+    width = frames[-1][0] + frames[-1][2] - left
+    previous = 0
+    for fig, pic, (x, y, w, h) in zip(item['images'], pictures, frames, strict=True):
+        lo, hi = [round(edge * 100000) for edge in fig['crop']]
+        assert previous == lo < hi <= 100000, fig['name']
+        previous = hi
+        rect = pic.find('p:blipFill/a:srcRect', NS)
+        assert rect is not None, fig['name']
+        for side, margin in [('l', lo), ('r', 100000 - hi), ('t', 0), ('b', 0)]:
+            assert abs(int(rect.get(side, 0)) - margin) <= 1, fig['name']
+        # Native Office can round coordinates by 0.01 pt (127 EMU).
+        assert abs(y - top) <= 127 and abs(h - height) <= 127, fig['name']
+        assert abs(x - left - width * lo / 100000) <= 127, fig['name']
+        assert abs(x + w - left - width * hi / 100000) <= 127, fig['name']
+    assert previous == 100000, 'Slide 2 should show the complete illustration after two clicks.'
+
+
 def check_presentation(language, deck_path, preview_path):
     notes_file = 'notes-en.json' if language == 'en' else 'notes.json'
     notes=json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
     main_count = 8 if language == 'en' else 9
-    hidden = [main_count + 1, main_count + 2]
+    hidden = [9, 10, 11] if language == 'en' else [10, 11]
     total = main_count + len(hidden)
     assert sum(s['seconds'] for s in notes['slides'][:main_count]) == 340
     assert all(s['seconds'] == 0 for s in notes['slides'][main_count:])
@@ -111,21 +140,19 @@ def check_presentation(language, deck_path, preview_path):
     paper_assets = {item['file']: item for item in manifest['presentation_paper_assets']}
     illustrations = {item['file']: item for item in manifest['presentation_illustrations']}
     illustration_images = {}
-    figure1, figure2, table3 = (9, 10, 5) if language == 'en' else (2, 4, 6)
+    figure1, figure2, table3, table4 = (9, 10, 5, 11) if language == 'en' else (2, 4, 6, 7)
     paper_images = {
         figure1: ['figure-1.png'],
         figure2: ['figure-2-task.png', 'figure-2-outcome.png'],
         table3: ['table-3.png'],
-        7: ['table-4.png'],
+        table4: ['table-4.png'],
     }
     if language == 'en':
         illustration_images = {
-            2: ['message.png', 'planning.png', 'call.png'],
-            3: ['gap.png'], 4: ['return.png'], 7: ['deletion.png'],
+            2: ['single-sequence.png'] * 3,
+            3: ['gap.png'], 4: ['multi-sequence.png'], 7: ['deletion-contexts.png'],
         }
-        groups = notes['slides'][1]['click_groups']
-        reveals = [[name for name in group if name in illustration_images[2]] for group in groups]
-        assert reveals == [['planning.png'], ['call.png']], 'Slide 2 must reveal the plan before the call.'
+        check_opening_slices(xmls[1], notes['slides'][1])
         assert not xmls[5].findall('.//p:pic', NS), 'Slide 6 should use editable task counts.'
     for page, (item, part, slide) in enumerate(zip(notes['slides'], slide_parts, xmls, strict=True), 1):
         expected = item.get('images', [])
@@ -139,7 +166,7 @@ def check_presentation(language, deck_path, preview_path):
         assert len(pictures) == len(expected), page
         for picture, figure in zip(pictures, expected, strict=True):
             prop = picture.find('./p:nvPicPr/p:cNvPr', NS)
-            assert prop.get('name') == figure['file'] and prop.get('descr') == figure['alt'], page
+            assert prop.get('name') == figure.get('name', figure['file']) and prop.get('descr') == figure['alt'], page
             relation = picture.find('.//a:blip', NS).get('{' + NS['r'] + '}embed')
             part_name = related_part(z, part, relation)
             folder = figure.get('folder', 'paper')
@@ -152,7 +179,7 @@ def check_presentation(language, deck_path, preview_path):
                 assert digest == entry['sha256'], asset
             assert hashlib.sha256(z.read(part_name)).hexdigest() == digest, asset
         images_verified.append(page)
-    for table_page in [table3, 7]:
+    for table_page in [table3, table4]:
         assert xmls[table_page - 1].find('.//c:chart', NS) is None, table_page
     text='\n'.join(''.join(s.itertext()) for s in xmls)
     for value in ['22671064','100%','45.7%','1/60','34/60']:
@@ -203,7 +230,7 @@ def main():
                **check_presentation('zh','review/presentation-zh.pptx','review/presentation-preview.pdf')},
     }
     (ROOT/'.build/course-check.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
-    print('Course checks passed for both languages. Two-page reports, 8+2 English slides, 9+2 Chinese slides, 340-second talks.')
+    print('Course checks passed for both languages. Two-page reports, 8+3 English slides, 9+2 Chinese slides, 340-second talks.')
 
 if __name__=='__main__':
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')

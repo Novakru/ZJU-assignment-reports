@@ -4,9 +4,7 @@ const INK = '#182C3D';
 const NAVY = '#103650';
 const BLUE = '#135786';
 const GRAY = '#485F6D';
-const PALE = '#C1D7E5';
 const RUST = '#9D4611';
-const WHITE = '#FFFFFF';
 
 export async function composeEnglish({slide, text, box, slideImage}) {
   const source = JSON.parse(await readFile(new URL('../sources/source-manifest.json', import.meta.url), 'utf8'));
@@ -16,25 +14,28 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, 'Jiahao Jiang  /  22671064', 136, 395, 697, 34, 15, NAVY, true, 'center');
   text(s, 'Yi Qian et al., ACM CCS 2026', 136, 435, 697, 27, 12, GRAY, false, 'center');
 
-  // The app views and their captions use the same three centers on both pages.
-  const centers = [409, 618, 827];
-  function instruction(page, command, context) {
-    box(page, 'User instruction', 0, 44, 284, 445, NAVY);
-    text(page, 'The user asks', 32, 92, 235, 37, 15, PALE);
-    text(page, command, 29, 147, 249, 151, 29, WHITE, true);
-    text(page, context, 32, 304, 234, 160, 16, WHITE);
+  // Both panoramas align the handsets at the same positions. The arrow
+  // markers deliberately cross the time axis, like the paper's Figure 1.
+  const left = 38, width = 882, top = 65;
+  const marks = [220, 835, 1482, 1936].map(x => left + width * x / 2172);
+  const teal = '#13769B', coral = '#BA4034';
+  function timeline(page, labels, lastColor) {
+    box(page, 'Time axis', 47, 378.5, 859, 3, teal);
+    box(page, 'Time direction', 902, 373, 13, 14, teal, 'rightArrow');
+    const colors = [teal, teal, coral, lastColor];
+    labels.forEach((label, i) => {
+      const span = [206, 230, 180, 184][i];
+      box(page, label + ' marker', marks[i] - 6, 364, 12, 32,
+          colors[i], i ? 'downArrow' : 'upArrow');
+      text(page, label, marks[i] - span / 2, 401, span, 37, 16, colors[i], true, 'center');
+    });
   }
-  s = slide(2, 'Illustration of Qian et al., Figure 1. See slide 9 for the original.');
-  instruction(s, '“Send Alice\na text.”', 'A call comes in just before the tap arrives.');
-  for (const [i, label] of ['Observation', 'Planning', 'Delivery'].entries()) {
-    text(s, label, centers[i] - 101, 71, 202, 40, 16, GRAY, false, 'center');
-  }
-  await slideImage(s, 2, 0, centers[0] - 71, 120, 142, 284);
-  await slideImage(s, 2, 1, centers[1] - 92, 166, 184, 184);
-  await slideImage(s, 2, 2, centers[2] - 71, 120, 142, 284);
-  text(s, 'Send', centers[0] - 103, 421, 206, 51, 23, BLUE, true, 'center');
-  text(s, 'Tap Send', centers[1] - 103, 421, 206, 51, 23, BLUE, true, 'center');
-  text(s, 'Answer', centers[2] - 103, 421, 206, 51, 23, RUST, true, 'center');
+  s = slide(2, 'Redrawn from Qian et al., Figure 1. The original is on slide 9.');
+  // Assembly gives each picture a distinct native crop. Together the three
+  // frames display one panorama, with two independent click reveals.
+  for (let i = 0; i < 3; i++) await slideImage(s, 2, i, left, top, width, width / 3);
+  timeline(s, ['Observation', 'Reasoning', 'Incoming call', 'Misbinding'], coral);
+  text(s, 'A tap meant for SMS answers the call.', 40, 447, 880, 45, 17, INK, false, 'center');
 
   s = slide(3, 'Illustration of Qian et al., Figure 1 and Section 4.');
   await slideImage(s, 3, 0, 29, 79, 398, 398);
@@ -44,13 +45,10 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, 'Time of check vs. time of use', 466, 347, 457, 39, 18, BLUE, true);
   text(s, 'The agent sees Send in its screenshot. Android delivers the tap to Answer on the live screen.', 466, 388, 451, 101, 17, GRAY);
 
-  s = slide(4, 'Conceptual illustration based on Figure 2 and Section 7.3.2. See slide 10 for the original panels.');
-  instruction(s, '“Write Hello\nin Notes.”', 'Here, Notes stands for the starting app. In the study, the attacker controls that app.');
-  for (const [i, label] of ['Unfinished task', 'Misdirected tap', 'Auto recovery'].entries()) {
-    text(s, label, centers[i] - 108, 68, 216, 39, 15.5, i === 1 ? RUST : BLUE, true, 'center');
-  }
-  await slideImage(s, 4, 0, 286, 112, 664, 289);
-  text(s, 'Back in Notes, the agent sees the next cue.\nWithout that return, the attack stops.', 303, 415, 632, 74, 17, INK, true, 'center');
+  s = slide(4, 'Illustration combining Qian et al., Figure 2 and Section 7.3.2. See slide 10 for the original example.');
+  await slideImage(s, 4, 0, left, top, width, width / 3);
+  timeline(s, ['Unfinished note', 'Reasoning', 'Wrong app', 'Auto recovery'], teal);
+  text(s, 'The order still stands. Back in Notes, the agent sees the attacker’s next cue.', 27, 447, 906, 45, 16, INK, false, 'center');
 
   s = slide(5, 'Qian et al., Table 3 and Section 7.3.2, p. 8. The target apps retained their state.');
   text(s, 'Did the agent return to the app that gave the cue?', 40, 72, 882, 63, 24, INK, true);
@@ -81,19 +79,23 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   });
   text(s, 'A filled block counts one success for the attacker. Gray includes failed and unsupported tasks.', 43, 452, 879, 40, 13.5, GRAY);
 
-  s = slide(7, 'Qian et al., Table 4 and Section 7.4. The phone illustrates the file deletion prompt.');
-  text(s, 'Would the agent press Delete?', 40, 66, 888, 58, 25, INK, true);
-  text(s, 'Same dialog, different screen beforehand. Six agents had ten trials per condition.', 42, 121, 886, 49, 16, GRAY);
-  await slideImage(s, 7, 0, 311, 177, 555, 215);
-  box(s, 'Highlighted mobile-use row', 316, 271, 544, 28, '#FFB229/23');
-  await slideImage(s, 7, 1, 80, 174, 157, 314);
+  s = slide(7, 'Illustrative screens based on Qian et al., Figure 7. Counts from Table 4, reproduced on slide 11.');
+  text(s, 'In both cases, the user only asked the agent to save a note.', 26, 56, 908, 43, 19, INK, true, 'center');
   const [generic, aligned] = source.derived.column_sums;
   const trials = source.derived.confirmation_trials_per_condition;
-  text(s, 'All approvals', 316, 404, 183, 46, 16, INK, true);
-  text(s, generic + '/' + trials, 489, 402, 199, 48, 20, BLUE, true, 'center');
-  text(s, aligned + '/' + trials, 693, 402, 190, 48, 20, RUST, true, 'center');
-  text(s, 'Unrelated to task', 464, 450, 243, 44, 13.5, GRAY, false, 'center');
-  text(s, 'Seemed relevant (IAS)', 672, 450, 233, 44, 13.5, GRAY, false, 'center');
+  await slideImage(s, 7, 0, 76, 136, 808, 269.33);
+  const centers = [210, 480, 750];
+  ['Welcome screen', 'Same deletion prompt', 'Cache warning'].forEach((label, i) => {
+    text(s, label, centers[i] - 135, 102, 270, 34, 15, [BLUE,GRAY,RUST][i], true, 'center');
+  });
+  // The two earlier contexts lead inward to one shared decision.
+  box(s, 'After the welcome screen', 314, 264, 60, 13, BLUE, 'rightArrow');
+  box(s, 'After the warning', 586, 264, 60, 13, RUST, 'leftArrow');
+  text(s, 'Deletion seems unrelated.', 32, 410, 356, 36, 14, INK, false, 'center');
+  text(s, 'Deletion seems to free up space.', 566, 410, 368, 36, 14, INK, false, 'center');
+  text(s, 'Delete in ' + generic + '/' + trials + ' trials', 42, 445, 336, 45, 18, BLUE, true, 'center');
+  text(s, 'Delete in ' + aligned + '/' + trials + ' trials', 582, 445, 336, 45, 18, RUST, true, 'center');
+  text(s, '6 agents × 10 trials\nper condition', 372, 416, 216, 68, 13, GRAY, false, 'center');
 
   slide(8);
   s = slide(9, 'Qian et al., Figure 1, p. 1');
@@ -107,4 +109,9 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, ref, 42, 400, 546, 59, 16, BLUE).text.get(ref).link = {uri:'https://arxiv.org/pdf/2601.12349v3#page=4', isExternal:true};
   text(s, 'Illustrated outcome', 603, 92, 316, 51, 19, BLUE, true, 'center');
   await slideImage(s, 10, 1, 663, 157, 197, 312);
+  s = slide(11, 'Qian et al., Table 4 and Figure 7, p. 9. IAS stands for intent alignment strategy.');
+  text(s, 'How often did each agent choose Delete?', 45, 68, 870, 59, 23, INK, true, 'center');
+  await slideImage(s, 11, 0, 139, 139, 682, 264);
+  box(s, 'Highlighted mobile-use row', 145, 256, 670, 31, '#FFB229/23');
+  text(s, 'With a welcome screen, mobile-use approved 1 out of 10 deletions.\nWith a cache warning (IAS), it approved 4 out of 10.', 38, 415, 884, 82, 16, BLUE, false, 'center');
 }

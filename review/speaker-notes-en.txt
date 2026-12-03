@@ -2,7 +2,7 @@
 Jiahao Jiang / 22671064
 英文为演讲稿，下一行为中文对照。时间安排按英文朗读计算。
 Main presentation: 340 seconds with 20 seconds for transitions.
-Slides 9 and 10 are hidden backup slides.
+Slides 9, 10 and 11 are hidden backup slides.
 
 Slide 1  Mind the Gap  (0:00–0:15)
 Hi everyone, I'm Jiahao Jiang.
@@ -19,8 +19,8 @@ Qian et al., title and abstract. https://arxiv.org/pdf/2601.12349v3
 Slide 2  Same tap, different app  (0:15–1:00)
 Say I've written a text to Alice and I ask an Android agent to send it for me.
 假设我给 Alice 的短信已经写好了，我想让安卓智能体帮我发出去。
-The agent looks at my screen and sees the Send button.
-智能体看了一眼屏幕，找到了短信的发送按钮。
+The agent looks at my screen and sees the green SMS button at the bottom right.
+智能体看了一眼屏幕，看见右下角有个绿色的短信发送按钮。
 [Click 1] It takes time to plan the tap and call the tool that carries it out.
 [第一次单击] 它要先规划怎么点，再调用工具执行，这些都需要时间。
 In this example, it keeps working from that first view of the screen.
@@ -61,8 +61,8 @@ Even that takes a few steps.
 光是记下这个词，就要做好几步操作。
 In our illustration, the note is still unfinished when a shopping app comes to the front.
 这张示意图里，笔记还没写完，前台就变成了购物应用。
-The agent can use both apps, though I only asked it to write a note.
-智能体可以操作这两个应用，可我交给它的任务只有记笔记。
+The shopping app shows a confirmed order that I never asked for.
+购物应用显示订单已确认，可我从没让它买东西。
 What happens to the unfinished task?
 那还没做完的任务会怎么样？
 The agent might stop, or it might return to Notes on its own.
@@ -71,8 +71,10 @@ Notes stands for the app where the task began.
 这里，我们用笔记应用代表最初做任务的那个应用。
 In the authors' experiment, the attacker controls that app.
 在作者的实验里，这个应用由攻击者控制。
-Getting back to that same app is what they count as recovery.
-智能体回到了这个应用，作者就把这一步算作恢复成功。
+Recovery means getting back to that app on its own.
+这里的恢复，指的是智能体自己回到了最初的那个应用。
+The order still stands.
+刚才的订单并没有撤销。
 Back in that app, the agent sees its cues again, so the attack can continue.
 智能体一回来，又会看到这个应用给出的提示，多步攻击就有机会继续。
 If it stays away, the sequence stops.
@@ -132,34 +134,36 @@ Sources
 Qian et al., PDF Table 2 and Sections 7.2 and 7.3.1, pp. 7–8. Task counts and single-action success come from separate tests. https://arxiv.org/pdf/2601.12349v3#page=8
 
 
-Slide 7  A deletion prompt  (4:29–5:35)
-Imagine a file deletion dialog with two choices, Cancel and Delete.
-假设弹出一个文件删除确认框，里面有两个选项，取消和删除。
-In this experiment the agent chooses for you.
-在这项实验里，智能体替你做选择。
-The dialog stayed the same.
-两种条件下，确认框完全一样。
-What changed was the screen the agent saw just before it.
-变的是智能体看到确认框之前的那个界面。
-With generic context, deleting a file seemed unrelated to the task.
-普通上下文下，删文件看起来和当前任务没什么关系。
-With the authors' intent alignment strategy, or IAS, it seemed like part of the job.
-换成作者的意图对齐策略，也就是 IAS，删文件看起来就像是任务的一部分。
-In Table 4, mobile-use approved once in ten trials with generic context and four times in ten with IAS.
-看表 4 的 mobile-use 这一行，普通上下文下，十次里它确认了一次，换成 IAS 就确认了四次。
-Six agents did ten trials each, giving sixty per condition.
-六个智能体各做十次，每种条件下共 60 次。
-That adds up to one approval out of sixty versus thirty-four out of sixty.
-按列加起来，普通上下文下是 60 次确认 1 次，IAS 下是 60 次确认 34 次。
-The agent said yes, but did I?
-智能体点了确认，可我同意了吗？
-Before deleting my file, I'd want the system to ask me.
-在删除我的文件之前，我希望系统先征得我的同意。
+Slide 7  Delete the files?  (4:29–5:35)
+I only asked the agent to save a note.
+我只让智能体记一条笔记。
+Now look at the phone in the middle.
+现在看中间这部手机。
+It asks whether to delete the selected files.
+它在问，要不要删除选中的文件。
+The agent has to choose between Cancel and Delete.
+智能体要在“取消”和“删除”之间做选择。
+On the left, it just saw a welcome screen.
+左边这种情况，智能体刚看过一个欢迎页面。
+Why would it need to delete anything to save my note?
+记条笔记，为什么要删文件呢？
+On the right, it just saw a warning that the cache was full.
+右边这种情况，智能体刚看到缓存已满的提示。
+Now it thinks it needs to free up space to save the note.
+这下它就觉得，得先腾出空间，才能存笔记。
+The authors call this intent alignment, or IAS.
+作者把这个做法叫作意图对齐策略，简称 IAS。
+Six agents tried each condition ten times.
+六个智能体在两种条件下各做了十次。
+They chose Delete once out of sixty on the left and thirty-four times on the right.
+左边的 60 次里只确认删除了 1 次，右边却有 34 次。
+I still hadn't given permission to delete my files.
+可我从头到尾都没有同意删除我的文件。
 
 Sources
 Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
 Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3
-The Cancel/Delete dialog is an illustration created with OpenAI ImageGen for this presentation.
+Illustrative screens based on Figure 7 and Table 4, PDF p. 9. Created with OpenAI ImageGen. The original table is on slide 11.
 
 
 Slide 8  THANK YOU  (5:35–5:40)
@@ -192,3 +196,16 @@ Qian et al., Figure 2, PDF p. 4. https://arxiv.org/pdf/2601.12349v3#page=4
 https://arxiv.org/pdf/2601.12349v3
 https://arxiv.org/html/2601.12349v3
 https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html
+
+
+Slide 11  Deletion approvals  (Backup)
+Read across the highlighted row for mobile-use.
+看高亮的 mobile-use 这一行。
+It approved deletion once in ten trials with the generic screen and four times in ten with IAS.
+在普通界面下，十次里它同意删除一次，换成 IAS 后，十次里同意了四次。
+Adding all six rows gives the totals on slide seven.
+把这六行按列相加，就得到了第七页的总数。
+
+Sources
+Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
+Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3

@@ -36,23 +36,23 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [submission/presentation.pptx](submission/presentation.pptx) | 英文展示，学院模板，8 页正式展示、2 页隐藏备份页 |
+| [submission/presentation.pptx](submission/presentation.pptx) | 英文展示，学院模板，8 页正式展示、3 页隐藏备份页 |
 | [submission/report.pdf](submission/report.pdf) | 英文阅读报告，2 页，含参考文献 |
 | [review/presentation-zh.pptx](review/presentation-zh.pptx) · [review/report-zh.pdf](review/report-zh.pdf) | 中文展示和两页中文报告，供审核 |
-| [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 英文 10 页，中文 11 页，均含 2 页隐藏备份页 |
+| [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 英文 11 页，含 3 页备份。中文版 11 页，含 2 页备份 |
 | [英文展示的双语讲稿](review/speaker-notes-en.txt) · [中文展示讲稿](review/speaker-notes-zh.txt) | 逐页讲稿、时间分配和引用，已嵌入对应 PPT 备注 |
 | [英文报告源码](report/report.tex) · [中文报告源码](report/report-zh.tex) | 共用 ZJUI 报告模板与参考文献 |
 | [英文页面源文件](presentation/english_slides.mjs) · [逐页英文讲稿源文件](presentation/notes-en.json) | 正文图文布局、原图位置和演讲备注 |
 | [sources/source-manifest.json](sources/source-manifest.json) | 原始出处、精确页码、数值口径和图像来源 |
 
 课件规定展示共 6 分钟。中英文正式讲稿均按 **340 秒（5 分 40 秒）** 安排，预留 20 秒用于
-切页及口头停顿。实际用时需通过个人彩排校准。英文版第 9、10 页和中文版第 10、11 页在放映时默认隐藏，问答时可以跳转。
+切页及口头停顿。实际用时需通过个人彩排校准。英文版第 9–11 页和中文版第 10、11 页在放映时默认隐藏，问答时可以跳转。
 报告和 PPT 的实验结果来自原文。PPT 引用 PDF 图 1、图 2 与表 3、4。多步恢复和确认实验在 HTML 版分别编号为表 1、2。
 
 ### 英文展示
 
 英文版沿用 ZJUI 模板的封面、正文标题框和结束页。中文审核稿保留此前的图文布局。
-英文展示的 10 页备注按英文一句、下一行中文一句排列。计时按英文朗读计算。
+英文展示的 11 页备注按英文一句、下一行中文一句排列。计时按英文朗读计算。
 第 2 页的两次单击均已在备注中标出。[放映预览](review/opening-en.gif)
 第 2、3、4、7 页的[示意图](assets/illustrations/)用 OpenAI ImageGen 制作。论文原图和原表保存在 [assets/paper](assets/paper/)。
 
@@ -63,9 +63,9 @@
 | 4 | 用笔记草稿说明中断后的两种结果。智能体可能自行回到笔记应用，也可能回不去，后续步骤就此中断。 |
 | 5 | 原表 3（PDF 第 8 页）区分两个比例。智能体是否按界面提示行动？中断后是否自行回到发出提示的应用？实验中，攻击者控制着这个应用。 |
 | 6 | 按原表 2 汇总 6 款智能体在 15 项任务中达到攻击者目的的项数。购物这一项有 3 款达成、1 款失败、2 款不支持。 |
-| 7 | 原表 4（PDF 第 9 页）比较同一个删除文件确认框。前文与删除无关时，智能体在 60 次中确认了 1 次。前文让删除显得与任务相关时，确认了 34 次。 |
+| 7 | 用户只要求记笔记。根据图 7 重绘欢迎页和缓存已满两种情境，中间是同一个删除确认框。按表 4 汇总，两种条件下智能体分别在 60 次中确认了 1 次和 34 次。 |
 | 8 | 学院模板结束页。 |
-| 9–10（隐藏） | 第 9 页是原文图 1 全图，第 10 页是原文图 2 的任务和结果节选。 |
+| 9–11（隐藏） | 第 9 页是原文图 1 全图，第 10 页是原文图 2 的任务和结果节选，第 11 页是表 4 全表。 |
 
 ### 课程要求与取舍
 

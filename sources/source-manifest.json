@@ -174,23 +174,9 @@
     {
       "slide": 2,
       "language": "en",
-      "file": "assets/illustrations/message.png",
+      "file": "assets/illustrations/single-sequence.png",
       "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
-      "use": "Opening view of the text message to Alice."
-    },
-    {
-      "slide": 2,
-      "language": "en",
-      "file": "assets/illustrations/planning.png",
-      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
-      "use": "First click shows the agent deciding where to tap on the message screen."
-    },
-    {
-      "slide": 2,
-      "language": "en",
-      "file": "assets/illustrations/call.png",
-      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
-      "use": "Second click shows the incoming call when the tap arrives."
+      "use": "Four scenes from the Alice example, revealed in three native picture crops."
     },
     {
       "slide": 3,
@@ -202,16 +188,16 @@
     {
       "slide": 4,
       "language": "en",
-      "file": "assets/illustrations/return.png",
-      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Section 7.3.2 and PDF Table 3.",
-      "use": "Use a note draft to illustrate what a return to the starting app looks like after an interruption."
+      "file": "assets/illustrations/multi-sequence.png",
+      "source": "OpenAI ImageGen illustration based on E005, Figure 2 and Section 7.3.2.",
+      "use": "Combine an illustrative unintended order with a return to an unfinished note."
     },
     {
       "slide": 7,
       "language": "en",
-      "file": "assets/illustrations/deletion.png",
+      "file": "assets/illustrations/deletion-contexts.png",
       "source": "OpenAI ImageGen illustration made for this talk, based on E005, Section 7.4 and PDF Table 4.",
-      "use": "Illustrate the shared file deletion prompt with simplified wording. Neither option is selected."
+      "use": "Illustrate the two preceding screens in Figure 7 around the same file deletion dialog."
     }
   ],
   "presentation_paper_assets": [
@@ -284,7 +270,8 @@
       "slide_zh": 6
     },
     {
-      "slide": 7,
+      "slide": 11,
+      "slide_zh": 7,
       "source": "E005",
       "pdf_page": 9,
       "pdf_label": "Table 4",

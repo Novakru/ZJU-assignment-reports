@@ -58,7 +58,7 @@ def main():
                 if expected:
                     pictures = [(s.Name, s.AlternativeText) for s in slide.Shapes
                                 if s.Type == 13]
-                    assert pictures == [(fig['file'], fig['alt']) for fig in expected], (n, pictures)
+                    assert pictures == [(fig.get('name', fig['file']), fig['alt']) for fig in expected], (n, pictures)
                     checked_images.append(n)
                 if effects := list(click_effects(item)):
                     sequence = slide.TimeLine.MainSequence
@@ -80,7 +80,7 @@ def main():
                 pictures = [shape for shape in slide.Shapes if shape.Type == 13]
                 assert len(pictures) == len(figures), f'Unexpected picture count on slide {i}.'
                 for picture, figure in zip(pictures, figures, strict=True):
-                    picture.Name = figure['file']
+                    picture.Name = figure.get('name', figure['file'])
                     picture.AlternativeText = figure['alt']
             for name, trigger in click_effects(item):
                 slide.TimeLine.MainSequence.AddEffect(slide.Shapes.Item(name), 1, 0, trigger)

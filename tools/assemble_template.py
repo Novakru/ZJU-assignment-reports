@@ -35,6 +35,33 @@ def resolve(part, target):
     return (target.lstrip('/') if target.startswith('/') else
             posixpath.normpath(posixpath.join(posixpath.dirname(part), target)))
 
+def slice_picture(picture, edges):
+    """Reveal a horizontal slice of a full-frame picture without moving its pixels."""
+    left, right = edges
+    if not 0 <= left < right <= 1:
+        raise ValueError(f'Invalid horizontal crop: {edges}')
+    # DrawingML records margins in thousandths of a percent. Use these
+    # same rounded boundaries for both adjacent frames to prevent seams.
+    lo, hi = round(left * 100000), round(right * 100000)
+    fill = picture.find('p:blipFill', NS)
+    rect = fill.find('a:srcRect', NS)
+    if rect is None:
+        rect = ET.Element('{'+NS['a']+'}srcRect')
+        fill.find('a:blip', NS).addnext(rect)
+    rect.attrib.clear()
+    rect.set('l', str(lo))
+    rect.set('r', str(100000 - hi))
+    transform = picture.find('p:spPr/a:xfrm', NS)
+    offset = transform.find('a:off', NS)
+    extent = transform.find('a:ext', NS)
+    width = int(extent.get('cx'))
+    start = round(width * lo / 100000)
+    stop = round(width * hi / 100000)
+    if stop <= start:
+        raise ValueError(f'Crop is too narrow: {edges}')
+    offset.set('x', str(int(offset.get('x')) + start))
+    extent.set('cx', str(stop - start))
+
 def assemble(language):
     build_dir = ROOT / '.build' / language
     with zipfile.ZipFile(ROOT/'assets/zjui-template.pptx') as z:
@@ -157,6 +184,13 @@ def assemble(language):
                     new_rel.set('Target',posixpath.relpath(target,'ppt/slides'))
                 rs.append(new_rel)
         authored = xml(content[source_part]).find('p:cSld/p:spTree', NS)
+        figures = data['slides'][index - 1].get('images', [])
+        if figures:
+            for pic, fig in zip(authored.findall('p:pic', NS), figures, strict=True):
+                if 'name' in fig:
+                    pic.find('p:nvPicPr/p:cNvPr', NS).set('name', fig['name'])
+                if 'crop' in fig:
+                    slice_picture(pic, fig['crop'])
         for shape in authored:
             if ET.QName(shape).localname in {'nvGrpSpPr','grpSpPr'}:
                 continue
