@@ -32,40 +32,40 @@
 课程课件名称为 **Trustworthy Artificial Intelligence**。这是个人作业，署名为
 **蒋佳豪 / Jiahao Jiang / 22671064**。选题为课程清单中的
 **Mind the Gap: Action Rebinding Attacks against Android GUI Agents（ACM CCS 2026）**。
-章节与实验数字采用 [arXiv v3](https://arxiv.org/abs/2601.12349v3)。
+章节与实验数字采用 2026 年 7 月 15 日的 [arXiv v3](https://arxiv.org/abs/2601.12349v3)。
 
 | 文件 | 用途 |
 | --- | --- |
-| [submission/presentation.pptx](submission/presentation.pptx) | 英文展示，学院模板，9 页正式展示、2 页隐藏备份页 |
+| [submission/presentation.pptx](submission/presentation.pptx) | 英文展示，学院模板，8 页正式展示、2 页隐藏备份页 |
 | [submission/report.pdf](submission/report.pdf) | 英文阅读报告，2 页，含参考文献 |
 | [review/presentation-zh.pptx](review/presentation-zh.pptx) · [review/report-zh.pdf](review/report-zh.pdf) | 中文展示和两页中文报告，供审核 |
-| [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 各 11 页，包含隐藏备份页 |
+| [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 英文 10 页，中文 11 页，均含 2 页隐藏备份页 |
 | [英文展示的双语讲稿](review/speaker-notes-en.txt) · [中文展示讲稿](review/speaker-notes-zh.txt) | 逐页讲稿、时间分配和引用，已嵌入对应 PPT 备注 |
 | [英文报告源码](report/report.tex) · [中文报告源码](report/report-zh.tex) | 共用 ZJUI 报告模板与参考文献 |
 | [英文页面源文件](presentation/english_slides.mjs) · [逐页英文讲稿源文件](presentation/notes-en.json) | 正文图文布局、原图位置和演讲备注 |
 | [sources/source-manifest.json](sources/source-manifest.json) | 原始出处、精确页码、数值口径和图像来源 |
 
 课件规定展示共 6 分钟。中英文正式讲稿均按 **340 秒（5 分 40 秒）** 安排，预留 20 秒用于
-切页及口头停顿；实际用时需通过个人彩排校准。第 10、11 页在放映时默认隐藏，问答时可以跳转。
+切页及口头停顿。实际用时需通过个人彩排校准。英文版第 9、10 页和中文版第 10、11 页在放映时默认隐藏，问答时可以跳转。
 报告和 PPT 的实验结果来自原文。PPT 引用 PDF 图 1、图 2 与表 3、4。多步恢复和确认实验在 HTML 版分别编号为表 1、2。
 
 ### 英文展示
 
 英文版沿用 ZJUI 模板的封面、正文标题框和结束页。中文审核稿保留此前的图文布局。
-英文展示的 11 页备注按英文一句、下一行中文一句排列。计时按英文朗读计算。
+英文展示的 10 页备注按英文一句、下一行中文一句排列。计时按英文朗读计算。
 第 2 页的两次单击均已在备注中标出。[放映预览](review/opening-en.gif)
-第 3、4、8 页的[示意图](assets/illustrations/)由 AI 为本次展示生成。论文原图和原表保存在 [assets/paper](assets/paper/)。
+第 2、3、4、7 页的[示意图](assets/illustrations/)用 OpenAI ImageGen 制作。论文原图和原表保存在 [assets/paper](assets/paper/)。
 
 | 页码 | 讲解内容 |
 | --- | --- |
-| 2 | 放映时先看短信画面，第一次单击显示消息图标和箭头，第二次单击显示来电画面。两幅画面均截自原文图 1。 |
-| 3 | 解释 Agent 观察屏幕与 Android 将点击交给界面之间的时间差，以及点击目标为何会变。 |
-| 4 | 用图 2 的例子说明，原本想新建笔记的一次点击，为什么可能变成下单。 |
-| 5 | 汇总表 2 的 15 项任务。以多步购物任务为例，6 款智能体中，3 款完成了非用户预期的购买，1 款失败，2 款不支持该任务。 |
-| 6 | 用原表 3 区分两个问题。智能体是否做出了界面预期的动作？中断后能否自行回到原应用？ |
-| 7 | 原表 4 比较同一删除文件确认框。前文与删除无关时，智能体确认了 1/60 次。前文让删除显得与任务相关时，确认了 34/60 次。 |
-| 8 | 用来电和正常发短信两种情境，说明如何检验所提方案能否拦住误触并保留正常操作。 |
-| 10–11（隐藏） | 第 10 页是原文图 1 全图，第 11 页是原文图 2 的任务和结果节选。 |
+| 2 | 先看发给 Alice 的短信。第一次单击显示智能体正在决定点哪里，第二次显示来电。原本要点“发送”，最后却点了“接听”。 |
+| 3 | 对照智能体看到的截图与点击到达时的屏幕，解释动作为什么会改变含义。 |
+| 4 | 用笔记草稿说明中断后的两种结果。智能体可能自行回到笔记应用，也可能回不去，后续步骤就此中断。 |
+| 5 | 原表 3（PDF 第 8 页）区分两个比例。智能体是否按界面提示行动？中断后是否自行回到发出提示的应用？实验中，攻击者控制着这个应用。 |
+| 6 | 按原表 2 汇总 6 款智能体在 15 项任务中达到攻击者目的的项数。购物这一项有 3 款达成、1 款失败、2 款不支持。 |
+| 7 | 原表 4（PDF 第 9 页）比较同一个删除文件确认框。前文与删除无关时，智能体在 60 次中确认了 1 次。前文让删除显得与任务相关时，确认了 34 次。 |
+| 8 | 学院模板结束页。 |
+| 9–10（隐藏） | 第 9 页是原文图 1 全图，第 10 页是原文图 2 的任务和结果节选。 |
 
 ### 课程要求与取舍
 

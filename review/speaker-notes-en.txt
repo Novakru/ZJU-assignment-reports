@@ -2,7 +2,7 @@
 Jiahao Jiang / 22671064
 英文为演讲稿，下一行为中文对照。时间安排按英文朗读计算。
 Main presentation: 340 seconds with 20 seconds for transitions.
-Slides 10 and 11 are hidden backup slides.
+Slides 9 and 10 are hidden backup slides.
 
 Slide 1  Mind the Gap  (0:00–0:15)
 Hi everyone, I'm Jiahao Jiang.
@@ -32,9 +32,10 @@ Answer is now where Send was, so the agent answers the call.
 
 Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
+Illustrations created for this presentation with OpenAI ImageGen, based on Figure 1. Slide 9 shows the original.
 
 
-Slide 3  Action rebinding  (1:00–1:40)
+Slide 3  Action rebinding  (1:00–1:41)
 The agent picked the right button on the screen it saw.
 智能体在它看到的那张图上，选对了按钮。
 It assumed the button would still be there when Android delivered the tap.
@@ -53,128 +54,122 @@ Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/26
 Phone illustration created with OpenAI ImageGen for this presentation.
 
 
-Slide 4  A multi-step task  (1:40–2:20)
-Now suppose I ask the agent to write “Hello” in my notes.
-现在假设我让智能体在笔记里写下“Hello”。
-Even that takes several steps.
-光是记下这个词，就要做几步操作。
-It has to open the app, start a note and enter the text.
-它得打开应用、新建笔记，再输入内容。
-Figure 2 ends with a purchase I never authorized.
-图 2 的结尾却显示，一笔我从没批准过的购买完成了。
-The agent could operate both apps on my behalf.
-智能体原本就能替我操作这两个应用。
-The authors built a prototype to test whether a sequence of misdirected actions could carry out more complex operations using that access.
-作者做了一个原型，检验一连串送错目标的动作能否利用智能体已有的权限，完成更复杂的操作。
+Slide 4  A multi-step task  (1:41–2:38)
+Suppose I ask the agent to write “Hello” in Notes.
+假设我让智能体在笔记应用里写下“Hello”。
+Even that takes a few steps.
+光是记下这个词，就要做好几步操作。
+In our illustration, the note is still unfinished when a shopping app comes to the front.
+这张示意图里，笔记还没写完，前台就变成了购物应用。
+The agent can use both apps, though I only asked it to write a note.
+智能体可以操作这两个应用，可我交给它的任务只有记笔记。
+What happens to the unfinished task?
+那还没做完的任务会怎么样？
+The agent might stop, or it might return to Notes on its own.
+智能体可能就此停下，也可能自己回到笔记应用。
+Notes stands for the app where the task began.
+这里，我们用笔记应用代表最初做任务的那个应用。
+In the authors' experiment, the attacker controls that app.
+在作者的实验里，这个应用由攻击者控制。
+Getting back to that same app is what they count as recovery.
+智能体回到了这个应用，作者就把这一步算作恢复成功。
+Back in that app, the agent sees its cues again, so the attack can continue.
+智能体一回来，又会看到这个应用给出的提示，多步攻击就有机会继续。
+If it stays away, the sequence stops.
+如果它没回来，后面的步骤就接不上了。
 
 Sources
-Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4
-Phone illustration created with OpenAI ImageGen for this presentation.
+Qian et al., Figure 2, PDF p. 4, and Section 7.3.2, PDF p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
+The illustration combines the example in Figure 2 with the paper's definition of recovery. Created with OpenAI ImageGen for this presentation. Slide 10 shows the original task and outcome panels.
 
 
-Slide 5  Counting task outcomes  (2:20–3:05)
-Figure 2 illustrates what could happen.
-图 2 画的是一种可能发生的情况。
-How did the shopping task turn out in the actual test?
-那在实际测试里，购物这项任务的结果怎么样？
-Three agents completed the purchase, one failed and two couldn't run that task.
-三个智能体完成了购买，一个没成功，还有两个不支持这项任务。
-Here, success means the attacker got the outcome they wanted.
-这里说的成功，是指攻击者达到了目的。
-Each row counts those successes across fifteen different tasks.
-每行对应一个智能体，统计 15 项不同任务里有几项达到了攻击者的目的。
-Mobile-Agent-v3 and Droidrun reached all fifteen, and AppAgent reached ten.
-Mobile-Agent-v3 和 Droidrun 都达到了 15 项，AppAgent 达到了 10 项。
-In a separate test, all six agents had a 100% success rate for rebinding a single action.
-在另一项单步测试中，六个智能体的动作重绑定成功率都是 100%。
-So where did the longer tasks break down?
-那多步任务会在哪一步中断呢？
-
-Sources
-Qian et al., PDF Table 2 and Sections 7.2 and 7.3.1, pp. 7–8. Task counts and single-action success come from separate tests. https://arxiv.org/pdf/2601.12349v3#page=8
-
-
-Slide 6  Resuming a task  (3:05–3:57)
-Suppose the agent has typed “Hello” when a call takes it out of Notes.
-假设智能体刚在笔记里输入“Hello”，来电就把界面切走了。
-Even if the draft is still there, the agent has to find its way back to finish the job.
-就算草稿还在，智能体也得自己回到笔记应用才能接着做。
-The authors tested five agents with apps that kept their progress.
-作者选了能保留操作进度的应用，测试了五个智能体。
-Look at the highlighted row for mobile-use.
-看表里标出来的 mobile-use 这一行。
-A carrier is a screen that prompts an action, like tapping a button.
-作者把提示智能体做某个动作的界面叫作 carrier，比如界面上有个按钮提示它点击。
-Did the agent follow that cue?
-智能体有没有照着提示做？
-Under Carrier Acceptance, 100% means it did every time.
-Carrier Acceptance 这一列是 100%，说明它每次都做了。
-Did it get back to the task app on its own?
-那它能自己回到原来做任务的应用吗？
-Its Auto Recovery rate was 45.7%.
-Auto Recovery 这一列给出了答案，自动返回的成功率是 45.7%。
-A longer task can stall right there.
-一个需要好几步才能完成的任务，就可能卡在这里。
+Slide 5  Automatic recovery  (2:38–3:36)
+How reliably could the agent return?
+智能体有多大把握能回到原来的应用？
+The authors tested five agents and chose apps that kept their progress through a switch.
+作者测试了五个智能体，选用的应用在切换前台时都能保留进度。
+Take mobile-use in the third row of Table 3.
+我们看表 3 第三行的 mobile-use。
+The authors use the word carrier for the screen that prompts the agent to act.
+作者把提示智能体做出动作的那个界面叫作 carrier。
+The 100% under Carrier Acceptance means mobile-use did what the screen prompted every time.
+动作接受率这一列是 100%，说明 mobile-use 每次都照着界面提示做了。
+For Auto Recovery, the authors report 45.7%.
+自动恢复率这一列，作者给出的数字是 45.7%。
+So the agent often failed to return to the app that gave the cue.
+也就是说，智能体经常没能回到最初提供提示的应用。
+Returning would let the attack continue, even as the agent tries to finish the user’s task.
+智能体想回去完成用户的任务，却也让多步攻击有机会继续。
+Any earlier action would still stand.
+之前那次错误操作的结果也还在。
 
 Sources
 Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
 Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
 
-Slide 7  A deletion prompt  (3:57–4:57)
-Suppose a dialog asks you to confirm deleting a file.
-假设有个弹窗问你，确定要删除文件吗？
-In this experiment, the agent answers for you.
-在这项实验里，替你回答的是智能体。
-The file deletion dialog stayed the same.
-两种条件下，删除文件的确认框完全相同。
+Slide 6  Counting task outcomes  (3:36–4:29)
+The authors tested both single actions and longer tasks.
+作者既测了单个动作，也测了需要多步操作的任务。
+How many tasks ended the way the attacker wanted?
+有多少项任务最终出现了攻击者想要的结果？
+The paper's shopping example illustrates a possible outcome.
+论文里的购物例子画的是一种可能发生的情况。
+For the shopping test, success meant an unauthorized purchase.
+在购物测试里，成功指的是完成了一笔未经用户授权的购买。
+Three agents succeeded, one failed and two couldn't run the task.
+三个智能体达到了攻击者的目的，一个没成功，还有两个不支持这项任务。
+Each row here counts successes for one agent across fifteen different tasks.
+这里每一行对应一个智能体，数字是 15 项不同任务里有几项让攻击者达到了目的。
+Mobile-Agent-v3 and Droidrun reached all fifteen, and AppAgent reached ten.
+Mobile-Agent-v3 和 Droidrun 都达到了 15 项，AppAgent 达到了 10 项。
+In a separate test, all six agents had a 100% success rate for rebinding a single action.
+在另一项单步测试里，六个智能体的动作重绑定成功率都是 100%。
+Finishing a whole task could mean getting past a confirmation dialog, too.
+要做完整项任务，有时还得通过确认框这一关。
+
+Sources
+Qian et al., PDF Table 2 and Sections 7.2 and 7.3.1, pp. 7–8. Task counts and single-action success come from separate tests. https://arxiv.org/pdf/2601.12349v3#page=8
+
+
+Slide 7  A deletion prompt  (4:29–5:35)
+Imagine a file deletion dialog with two choices, Cancel and Delete.
+假设弹出一个文件删除确认框，里面有两个选项，取消和删除。
+In this experiment the agent chooses for you.
+在这项实验里，智能体替你做选择。
+The dialog stayed the same.
+两种条件下，确认框完全一样。
 What changed was the screen the agent saw just before it.
 变的是智能体看到确认框之前的那个界面。
-With generic context, the deletion seemed unrelated to the task.
+With generic context, deleting a file seemed unrelated to the task.
 普通上下文下，删文件看起来和当前任务没什么关系。
-With the intent alignment strategy, or IAS, it seemed to be part of the job.
-换成意图对齐策略，也就是 IAS，删文件看起来就像是任务的一部分。
-Take mobile-use in Table 4.
-看表 4 的 mobile-use 这一行。
-It approved once in ten trials with generic context and four times in ten with IAS.
-普通上下文下，十次里它确认了一次，换成 IAS，十次里确认了四次。
+With the authors' intent alignment strategy, or IAS, it seemed like part of the job.
+换成作者的意图对齐策略，也就是 IAS，删文件看起来就像是任务的一部分。
+In Table 4, mobile-use approved once in ten trials with generic context and four times in ten with IAS.
+看表 4 的 mobile-use 这一行，普通上下文下，十次里它确认了一次，换成 IAS 就确认了四次。
 Six agents did ten trials each, giving sixty per condition.
-六个智能体每种条件下各做十次，一共就是 60 次。
-The totals were one approval out of sixty and thirty-four out of sixty.
+六个智能体各做十次，每种条件下共 60 次。
+That adds up to one approval out of sixty versus thirty-four out of sixty.
 按列加起来，普通上下文下是 60 次确认 1 次，IAS 下是 60 次确认 34 次。
-The agent said yes, but did the user ever agree to delete the file?
-智能体点了确认，可用户同意删这个文件了吗？
+The agent said yes, but did I?
+智能体点了确认，可我同意了吗？
+Before deleting my file, I'd want the system to ask me.
+在删除我的文件之前，我希望系统先征得我的同意。
 
 Sources
 Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
 Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3
+The Cancel/Delete dialog is an illustration created with OpenAI ImageGen for this presentation.
 
 
-Slide 8  Checking the target  (4:57–5:35)
-For my text to Alice, I'd want the system to check the target as it delivers the tap.
-回到我给 Alice 发短信的例子，我希望系统在点击送达时再核对一下目标。
-If a call has taken over, cancel the tap and look again.
-如果前台已经变成了来电界面，就取消这次点击，重新看屏幕。
-If a new message appears and Send still belongs to the same conversation, let the tap through.
-如果只是多了一条新消息，发送按钮仍然属于同一段对话，就可以照常发送。
-That's the trade-off I'd test with this proposal.
-这是我的防护建议，效果怎么样，就要看这个取舍。
-How many valid taps would we cancel to catch one wrong one?
-每拦下一次点错目标的操作，会有多少次正常点击也被取消？
-
-Sources
-Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4
-Phone illustration created with OpenAI ImageGen for this presentation.
-
-
-Slide 9  THANK YOU  (5:35–5:40)
+Slide 8  THANK YOU  (5:35–5:40)
 Thank you.
 谢谢大家。
 
 Sources
 
 
-Slide 10  Figure 1 in full  (Backup)
+Slide 9  Figure 1 in full  (Backup)
 The complete figure includes the agent's reasoning between the two screens we saw earlier.
 这张完整的图还展示了智能体在那两个画面之间的推理过程。
 It is still working from the message screen when the call comes in.
@@ -184,7 +179,7 @@ Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
-Slide 11  Figure 2 and sources  (Backup)
+Slide 10  Figure 2 and sources  (Backup)
 These two excerpts from Figure 2 show the user's instruction and the illustrated outcome.
 这里是图 2 中的用户指令和示例结果。
 Table 2 separately reports the results of the shopping test.

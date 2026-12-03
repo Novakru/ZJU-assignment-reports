@@ -67,7 +67,7 @@ def title_metrics(shape, presentation):
     return geometry + insets, styles
 
 
-def check_english_titles(slides, notes, presentation):
+def check_english_titles(slides, notes, presentation, closing_page):
     with zipfile.ZipFile(ROOT/'assets/zjui-template.pptx') as template:
         reference_pres = E.fromstring(template.read('ppt/presentation.xml'))
         expected = {}
@@ -76,7 +76,8 @@ def check_english_titles(slides, notes, presentation):
             shape, = source.xpath('.//p:sp[p:nvSpPr/p:cNvPr[@name=$name]]', name=name, namespaces=NS)
             expected[number] = title_metrics(shape, reference_pres)
     for number, (slide, item) in enumerate(zip(slides, notes, strict=True), 1):
-        if number == 9:  # Unmodified closing artwork from source slide 10.
+        if number == closing_page:  # Unmodified closing artwork from source slide 10.
+            assert item['title'] == 'THANK YOU'
             continue
         matches = [shape for shape in slide.findall('.//p:sp', NS)
                    if ''.join(shape.xpath('p:txBody//a:t/text()', namespaces=NS)) == item['title']]
@@ -91,32 +92,41 @@ def check_english_titles(slides, notes, presentation):
 def check_presentation(language, deck_path, preview_path):
     notes_file = 'notes-en.json' if language == 'en' else 'notes.json'
     notes=json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
-    assert sum(s['seconds'] for s in notes['slides'])==340
+    main_count = 8 if language == 'en' else 9
+    hidden = [main_count + 1, main_count + 2]
+    total = main_count + len(hidden)
+    assert sum(s['seconds'] for s in notes['slides'][:main_count]) == 340
+    assert all(s['seconds'] == 0 for s in notes['slides'][main_count:])
     deck = ROOT/deck_path
     z=zipfile.ZipFile(deck)
     pres=E.fromstring(z.read('ppt/presentation.xml'))
     ids=pres.find('p:sldIdLst',NS)
-    assert len(ids)==11
+    assert len(ids) == len(notes['slides']) == total
     rels={r.get('Id'):r.get('Target') for r in E.fromstring(z.read('ppt/_rels/presentation.xml.rels'))}
     slide_parts=[posixpath.normpath(posixpath.join('ppt',rels[s.get('{'+NS['r']+'}id')])) for s in ids]
     xmls=[E.fromstring(z.read(n)) for n in slide_parts]
-    assert [i for i,s in enumerate(xmls,1) if s.get('show')=='0']==[10,11]
+    assert [i for i,s in enumerate(xmls,1) if s.get('show')=='0'] == hidden
     images_verified = []
     manifest = json.loads((ROOT/'sources/source-manifest.json').read_text(encoding='utf-8'))
     paper_assets = {item['file']: item for item in manifest['presentation_paper_assets']}
     illustrations = {item['file']: item for item in manifest['presentation_illustrations']}
     illustration_images = {}
+    figure1, figure2, table3 = (9, 10, 5) if language == 'en' else (2, 4, 6)
     paper_images = {
-        2: ['figure-1.png'],
-        4: ['figure-2-task.png', 'figure-2-outcome.png'],
-        6: ['table-3.png'],
+        figure1: ['figure-1.png'],
+        figure2: ['figure-2-task.png', 'figure-2-outcome.png'],
+        table3: ['table-3.png'],
         7: ['table-4.png'],
     }
     if language == 'en':
-        paper_images[2] = ['figure-1-message.png', 'figure-1-answer.png']
-        paper_images[10] = ['figure-1.png']
-        paper_images[11] = paper_images.pop(4)
-        illustration_images = {3: ['gap.png'], 4: ['note.png'], 8: ['check.png']}
+        illustration_images = {
+            2: ['message.png', 'planning.png', 'call.png'],
+            3: ['gap.png'], 4: ['return.png'], 7: ['deletion.png'],
+        }
+        groups = notes['slides'][1]['click_groups']
+        reveals = [[name for name in group if name in illustration_images[2]] for group in groups]
+        assert reveals == [['planning.png'], ['call.png']], 'Slide 2 must reveal the plan before the call.'
+        assert not xmls[5].findall('.//p:pic', NS), 'Slide 6 should use editable task counts.'
     for page, (item, part, slide) in enumerate(zip(notes['slides'], slide_parts, xmls, strict=True), 1):
         expected = item.get('images', [])
         required = [('paper', name) for name in paper_images.get(page, [])]
@@ -126,10 +136,6 @@ def check_presentation(language, deck_path, preview_path):
         if not expected:
             continue
         pictures = slide.findall('.//p:pic', NS)
-        if language == 'en' and page == 2:
-            # The message icon belongs to the first reveal, not Figure 1.
-            icon, = [pic for pic in pictures if pic.find('p:nvPicPr/p:cNvPr', NS).get('name') == '图片 17']
-            pictures.remove(icon)
         assert len(pictures) == len(expected), page
         for picture, figure in zip(pictures, expected, strict=True):
             prop = picture.find('./p:nvPicPr/p:cNvPr', NS)
@@ -146,18 +152,18 @@ def check_presentation(language, deck_path, preview_path):
                 assert digest == entry['sha256'], asset
             assert hashlib.sha256(z.read(part_name)).hexdigest() == digest, asset
         images_verified.append(page)
-    for table_page in [6, 7]:
+    for table_page in [table3, 7]:
         assert xmls[table_page - 1].find('.//c:chart', NS) is None, table_page
     text='\n'.join(''.join(s.itertext()) for s in xmls)
     for value in ['22671064','100%','45.7%','1/60','34/60']:
         assert value in text,f'PPT missing {value}'
     assert notes['slides'][0]['title'] in text
     if language == 'en':
-        check_english_titles(xmls, notes['slides'], pres)
+        check_english_titles(xmls, notes['slides'], pres, main_count)
         for part in xmls[1:]:
             assert not re.search(r'[\u3400-\u9fff]', ' '.join(part.xpath('.//a:t/text()', namespaces=NS)))
     notes_parts=[n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)]
-    assert len(notes_parts)==11
+    assert len(notes_parts) == total
     for page, (slide_part, item) in enumerate(zip(slide_parts, notes['slides'], strict=True), 1):
         directory, name = posixpath.split(slide_part)
         links = E.fromstring(z.read(posixpath.join(directory, '_rels', name + '.rels')))
@@ -174,13 +180,13 @@ def check_presentation(language, deck_path, preview_path):
             for en, zh in zip(lines[::2], lines[1::2], strict=True):
                 assert en and not re.search(r'[\u3400-\u9fff]', en) and re.search(r'[\u3400-\u9fff]', zh), page
     preview=fitz.open(ROOT/preview_path)
-    assert len(preview)==11
+    assert len(preview) == total
     native=json.loads((ROOT/'.build'/language/'native-check.json').read_text(encoding='utf-8'))
     assert native['opened'] and native['final_file_opened_read_only'] and not native['text_fit_findings']
     assert native['paper_image_slides'] == images_verified
     assert native['final_file_sha256'] == hashlib.sha256(deck.read_bytes()).hexdigest()
     return {
-        'total_slides':len(ids),'main_slides':9,'hidden_backup_slides':[10,11],
+        'total_slides':len(ids),'main_slides':main_count,'hidden_backup_slides':hidden,
         'planned_main_seconds':340,'buffer_seconds':20,
         'paper_image_slides':sorted(paper_images),
         'illustration_slides':sorted(illustration_images),
@@ -197,7 +203,7 @@ def main():
                **check_presentation('zh','review/presentation-zh.pptx','review/presentation-preview.pdf')},
     }
     (ROOT/'.build/course-check.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
-    print('Course checks passed for both languages: 2 pages, 9+2 slides, and 340-second speaker notes.')
+    print('Course checks passed for both languages. Two-page reports, 8+2 English slides, 9+2 Chinese slides, 340-second talks.')
 
 if __name__=='__main__':
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')

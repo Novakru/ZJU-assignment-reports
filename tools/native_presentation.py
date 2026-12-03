@@ -7,8 +7,6 @@ import sys
 import win32com.client
 
 ROOT = Path(__file__).resolve().parents[1]
-MESSAGE_ICON = '图片 17'
-MESSAGE_FRAME = (439.4, 139.05, 38.95, 38.95)  # User's WPS placement in points.
 
 
 def click_effects(item):
@@ -32,7 +30,7 @@ def main():
     notes = json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
     if english:
         groups = notes['slides'][1]['click_groups']
-        assert len(groups) == 2 and all(groups) and MESSAGE_ICON in groups[0]
+        assert len(groups) == 2 and all(groups)
     report_path = ROOT/'.build'/args.language/'native-check.json'
     report_path.parent.mkdir(parents=True, exist_ok=True)
     source = (ROOT/args.input).resolve()
@@ -56,15 +54,10 @@ def main():
             checked_images = []
             for n, item in enumerate(notes['slides'], 1):
                 slide = pres.Slides(n)
-                has_icon = english and n == 2
-                if has_icon:
-                    icon = slide.Shapes.Item(MESSAGE_ICON)
-                    frame = (icon.Left, icon.Top, icon.Width, icon.Height)
-                    assert all(abs(a-b) < 0.01 for a, b in zip(frame, MESSAGE_FRAME, strict=True)), frame
                 expected = item.get('images')
                 if expected:
                     pictures = [(s.Name, s.AlternativeText) for s in slide.Shapes
-                                if s.Type == 13 and not (has_icon and s.Name == MESSAGE_ICON)]
+                                if s.Type == 13]
                     assert pictures == [(fig['file'], fig['alt']) for fig in expected], (n, pictures)
                     checked_images.append(n)
                 if effects := list(click_effects(item)):
@@ -89,10 +82,6 @@ def main():
                 for picture, figure in zip(pictures, figures, strict=True):
                     picture.Name = figure['file']
                     picture.AlternativeText = figure['alt']
-            if english and i == 2:
-                icon = slide.Shapes.AddPicture(str(ROOT/'assets/message.svg'), False, True, *MESSAGE_FRAME)
-                icon.Name = MESSAGE_ICON
-                icon.AlternativeText = '信息'
             for name, trigger in click_effects(item):
                 slide.TimeLine.MainSequence.AddEffect(slide.Shapes.Item(name), 1, 0, trigger)
             slide.SlideShowTransition.Hidden = bool(item.get('hidden',False))
@@ -117,7 +106,7 @@ def main():
             body.TextFrame.TextRange.Text = note
             # Native text bounds provide a useful fit check, separate from the
             # structural OOXML validator. The supplied cover/closing are retained.
-            if i not in {1,9}:
+            if i not in {1, notes['main_slide_count']}:
                 for shape in slide.Shapes:
                     if shape.HasTextFrame and shape.TextFrame.HasText:
                         measured = shape.TextFrame2.TextRange

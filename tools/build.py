@@ -65,7 +65,7 @@ def write_speaker_notes(language):
     lines = (['Mind the Gap | Bilingual notes for the English presentation', 'Jiahao Jiang / 22671064',
               '英文为演讲稿，下一行为中文对照。时间安排按英文朗读计算。',
               f'Main presentation: {total} seconds with {360-total} seconds for transitions.',
-              'Slides 10 and 11 are hidden backup slides.', ''] if english else
+              'Slides 9 and 10 are hidden backup slides.', ''] if english else
              ['Mind the Gap 中文展示讲稿', '蒋佳豪 / Jiahao Jiang / 22671064',
               f'正式部分 {total} 秒，预留 {360-total} 秒切页。',
               '第 10、11 页为隐藏备份页。', ''])

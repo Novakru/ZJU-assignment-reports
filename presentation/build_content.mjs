@@ -48,10 +48,10 @@ function slide(n, reference = '', url = null) {
   page.speakerNotes.text = [entry.speech, ...entry.sources].join('\n\n');
   if (language === 'en') {
     if (reference) text(page, reference, 36, 505, 831, 24, 10, GRAY);
-    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, GRAY, false, 'right');
+    if (n !== 1 && n !== notes.main_slide_count) text(page, String(n), 885, 505, 31, 24, 10, GRAY, false, 'right');
     return page;
   }
-  if (n !== 1 && n !== 9) {
+  if (n !== 1 && n !== notes.main_slide_count) {
     text(page, entry.title, 31, 4, 720, 37, 18, '#FFFFFF', true);
     box(page, 'Footer rule', 44, 493, 872, 1, RULE);
     const source = text(page, reference, 44, 503, 840, 22, 9, GRAY);

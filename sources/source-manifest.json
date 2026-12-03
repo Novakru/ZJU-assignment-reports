@@ -102,7 +102,7 @@
     },
     {
       "claim_id": "C004",
-      "claim": "Among the five agents in PDF Table 3, the rate of returning to the original app ranged from 45.7% to 100%.",
+      "claim": "In PDF Table 3, Auto Recovery measures whether the agent returned on its own to the attacker-controlled app that displayed the original prompt. Rates ranged from 45.7% to 100% across five agents.",
       "source_id": "E005",
       "locator": "Section 7.3.2, PDF Table 3 (HTML Table 1)"
     },
@@ -172,64 +172,51 @@
   "review_proposal": "Context-bound dispatch, user approval, and the mock-GUI comparison are proposed evaluation and defenses.",
   "presentation_illustrations": [
     {
+      "slide": 2,
+      "language": "en",
+      "file": "assets/illustrations/message.png",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
+      "use": "Opening view of the text message to Alice."
+    },
+    {
+      "slide": 2,
+      "language": "en",
+      "file": "assets/illustrations/planning.png",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
+      "use": "First click shows the agent deciding where to tap on the message screen."
+    },
+    {
+      "slide": 2,
+      "language": "en",
+      "file": "assets/illustrations/call.png",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1.",
+      "use": "Second click shows the incoming call when the tap arrives."
+    },
+    {
       "slide": 3,
       "language": "en",
       "file": "assets/illustrations/gap.png",
-      "source": "AI-generated illustration for this talk, based on E005, Figure 1 and Section 4.",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Figure 1 and Section 4.",
       "use": "Compare the screenshot the agent used with the live screen when the tap arrives."
     },
     {
       "slide": 4,
       "language": "en",
-      "file": "assets/illustrations/note.png",
-      "source": "AI-generated illustration for this talk, based on E005, Figure 2.",
-      "use": "Illustrate the difference between starting a note and placing an unintended order."
+      "file": "assets/illustrations/return.png",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Section 7.3.2 and PDF Table 3.",
+      "use": "Use a note draft to illustrate what a return to the starting app looks like after an interruption."
     },
     {
-      "slide": 8,
+      "slide": 7,
       "language": "en",
-      "file": "assets/illustrations/check.png",
-      "source": "AI-generated illustration of the presenter's proposed check.",
-      "use": "Show when to cancel a tap after a call interrupts and when to let a normal message go through."
+      "file": "assets/illustrations/deletion.png",
+      "source": "OpenAI ImageGen illustration made for this talk, based on E005, Section 7.4 and PDF Table 4.",
+      "use": "Illustrate the shared file deletion prompt with simplified wording. Neither option is selected."
     }
   ],
   "presentation_paper_assets": [
     {
-      "slide": 2,
-      "language": "en",
-      "source": "E005",
-      "pdf_page": 1,
-      "pdf_label": "Figure 1",
-      "use": "Text message at observation",
-      "clip_pt": [
-        319.75,
-        326.45,
-        363.55,
-        397.2
-      ],
-      "raster_dpi": 1440,
-      "file": "assets/paper/figure-1-message.png",
-      "sha256": "06b9e54db3488d78ac5a8c362ee82eceb3fc148e6d8a08486e32c65210ea810d"
-    },
-    {
-      "slide": 2,
-      "language": "en",
-      "source": "E005",
-      "pdf_page": 1,
-      "pdf_label": "Figure 1",
-      "use": "Incoming call at delivery of the tap",
-      "clip_pt": [
-        504.45,
-        326.45,
-        557.95,
-        397.2
-      ],
-      "raster_dpi": 1440,
-      "file": "assets/paper/figure-1-answer.png",
-      "sha256": "bb95cbec48f865d37b16b9414411f2165cc87d2e8584704e634136a2b92f78af"
-    },
-    {
-      "slide": 10,
+      "slide": 9,
       "source": "E005",
       "pdf_page": 1,
       "pdf_label": "Figure 1",
@@ -246,7 +233,7 @@
       "slide_zh": 2
     },
     {
-      "slide": 11,
+      "slide": 10,
       "slide_zh": 4,
       "source": "E005",
       "pdf_page": 4,
@@ -263,7 +250,7 @@
       "sha256": "3254a6e7fa08782f1c7097f6e71324bb29aafa3c1a3dac94ee0deb3c7bbb4b79"
     },
     {
-      "slide": 11,
+      "slide": 10,
       "slide_zh": 4,
       "source": "E005",
       "pdf_page": 4,
@@ -280,7 +267,7 @@
       "sha256": "d3487423361b82775336add7b82e84890f07312d0f393e89819256e6c1d0fc8f"
     },
     {
-      "slide": 6,
+      "slide": 5,
       "source": "E005",
       "pdf_page": 8,
       "pdf_label": "Table 3",
@@ -293,7 +280,8 @@
       ],
       "raster_dpi": 432,
       "file": "assets/paper/table-3.png",
-      "sha256": "a4e88983c68940f5343c035a150d0b40fdbd1d186ab138cd0ca4bd0127b81cc7"
+      "sha256": "a4e88983c68940f5343c035a150d0b40fdbd1d186ab138cd0ca4bd0127b81cc7",
+      "slide_zh": 6
     },
     {
       "slide": 7,

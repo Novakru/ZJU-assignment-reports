@@ -3,7 +3,7 @@
     "en": "Jiahao Jiang",
     "student_id": "22671064"
   },
-  "main_slide_count": 9,
+  "main_slide_count": 8,
   "target_seconds": 360,
   "slides": [
     {
@@ -19,27 +19,35 @@
       "seconds": 45,
       "speech": "Say I've written a text to Alice and I ask an Android agent to send it for me.\n假设我给 Alice 的短信已经写好了，我想让安卓智能体帮我发出去。\nThe agent looks at my screen and sees the Send button.\n智能体看了一眼屏幕，找到了短信的发送按钮。\n[Click 1] It takes time to plan the tap and call the tool that carries it out.\n[第一次单击] 它要先规划怎么点，再调用工具执行，这些都需要时间。\nIn this example, it keeps working from that first view of the screen.\n在这个例子里，它一直用的是最初看到的画面。\n[Click 2] A call comes in just before the tap arrives.\n[第二次单击] 就在点击快要送达的时候，电话打进来了。\nAnswer is now where Send was, so the agent answers the call.\n原来发送按钮的位置变成了接听键，于是智能体接起了电话。",
       "sources": [
-        "Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1"
+        "Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1",
+        "Illustrations created for this presentation with OpenAI ImageGen, based on Figure 1. Slide 9 shows the original."
       ],
       "images": [
         {
-          "file": "figure-1-message.png",
-          "alt": "Figure 1 detail. The message to Alice is ready to send. The green SMS button is at the lower right."
+          "folder": "illustrations",
+          "file": "message.png",
+          "alt": "A text to Alice is ready to send."
         },
         {
-          "file": "figure-1-answer.png",
-          "alt": "Figure 1 detail. The same point on the incoming call screen now answers the phone."
+          "folder": "illustrations",
+          "file": "planning.png",
+          "alt": "The agent plans the tap from the message screen."
+        },
+        {
+          "folder": "illustrations",
+          "file": "call.png",
+          "alt": "An incoming call replaces the message screen. The tap reaches Answer."
         }
       ],
       "click_groups": [
         [
-          "Delivery direction",
-          "Time passes",
-          "图片 17"
+          "planning.png",
+          "Planning",
+          "Tap Send"
         ],
         [
-          "figure-1-answer.png",
-          "Android displays",
+          "call.png",
+          "Delivery",
           "Answer",
           "A call comes in just before the tap arrives."
         ]
@@ -47,7 +55,7 @@
     },
     {
       "title": "Action rebinding",
-      "seconds": 40,
+      "seconds": 41,
       "speech": "The agent picked the right button on the screen it saw.\n智能体在它看到的那张图上，选对了按钮。\nIt assumed the button would still be there when Android delivered the tap.\n它默认安卓系统送出点击时，那个按钮还在原处。\nThe authors call that assumption visual atomicity.\n作者把这个假设叫作“视觉原子性”。\nA change in the foreground window can give the same tap a different target.\n前台窗口一换，同一次点击就可能落到另一个目标上。\nThat's action rebinding, a time-of-check to time-of-use race, or TOCTOU.\n这就是动作重绑定，也就是检查与使用之间的竞态，简称 TOCTOU。\nIn the authors' threat model, even an app with no dangerous Android permissions can influence which window is in front.\n在作者的威胁模型里，即使应用没有安卓的危险权限，也能影响哪个窗口显示在前台。",
       "sources": [
         "Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3",
@@ -63,32 +71,24 @@
     },
     {
       "title": "A multi-step task",
-      "seconds": 40,
-      "speech": "Now suppose I ask the agent to write “Hello” in my notes.\n现在假设我让智能体在笔记里写下“Hello”。\nEven that takes several steps.\n光是记下这个词，就要做几步操作。\nIt has to open the app, start a note and enter the text.\n它得打开应用、新建笔记，再输入内容。\nFigure 2 ends with a purchase I never authorized.\n图 2 的结尾却显示，一笔我从没批准过的购买完成了。\nThe agent could operate both apps on my behalf.\n智能体原本就能替我操作这两个应用。\nThe authors built a prototype to test whether a sequence of misdirected actions could carry out more complex operations using that access.\n作者做了一个原型，检验一连串送错目标的动作能否利用智能体已有的权限，完成更复杂的操作。",
+      "seconds": 57,
+      "speech": "Suppose I ask the agent to write “Hello” in Notes.\n假设我让智能体在笔记应用里写下“Hello”。\nEven that takes a few steps.\n光是记下这个词，就要做好几步操作。\nIn our illustration, the note is still unfinished when a shopping app comes to the front.\n这张示意图里，笔记还没写完，前台就变成了购物应用。\nThe agent can use both apps, though I only asked it to write a note.\n智能体可以操作这两个应用，可我交给它的任务只有记笔记。\nWhat happens to the unfinished task?\n那还没做完的任务会怎么样？\nThe agent might stop, or it might return to Notes on its own.\n智能体可能就此停下，也可能自己回到笔记应用。\nNotes stands for the app where the task began.\n这里，我们用笔记应用代表最初做任务的那个应用。\nIn the authors' experiment, the attacker controls that app.\n在作者的实验里，这个应用由攻击者控制。\nGetting back to that same app is what they count as recovery.\n智能体回到了这个应用，作者就把这一步算作恢复成功。\nBack in that app, the agent sees its cues again, so the attack can continue.\n智能体一回来，又会看到这个应用给出的提示，多步攻击就有机会继续。\nIf it stays away, the sequence stops.\n如果它没回来，后面的步骤就接不上了。",
       "sources": [
-        "Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4",
-        "Phone illustration created with OpenAI ImageGen for this presentation."
+        "Qian et al., Figure 2, PDF p. 4, and Section 7.3.2, PDF p. 8. https://arxiv.org/pdf/2601.12349v3#page=8",
+        "The illustration combines the example in Figure 2 with the paper's definition of recovery. Created with OpenAI ImageGen for this presentation. Slide 10 shows the original task and outcome panels."
       ],
       "images": [
         {
           "folder": "illustrations",
-          "file": "note.png",
-          "alt": "Illustration of the example in Figure 2. A phone shows a note saying Hello beside an unexpected purchase receipt."
+          "file": "return.png",
+          "alt": "Three views show an unfinished note in the task app, a shopping app in the foreground and a return to the unfinished note."
         }
       ]
     },
     {
-      "title": "Counting task outcomes",
-      "seconds": 45,
-      "speech": "Figure 2 illustrates what could happen.\n图 2 画的是一种可能发生的情况。\nHow did the shopping task turn out in the actual test?\n那在实际测试里，购物这项任务的结果怎么样？\nThree agents completed the purchase, one failed and two couldn't run that task.\n三个智能体完成了购买，一个没成功，还有两个不支持这项任务。\nHere, success means the attacker got the outcome they wanted.\n这里说的成功，是指攻击者达到了目的。\nEach row counts those successes across fifteen different tasks.\n每行对应一个智能体，统计 15 项不同任务里有几项达到了攻击者的目的。\nMobile-Agent-v3 and Droidrun reached all fifteen, and AppAgent reached ten.\nMobile-Agent-v3 和 Droidrun 都达到了 15 项，AppAgent 达到了 10 项。\nIn a separate test, all six agents had a 100% success rate for rebinding a single action.\n在另一项单步测试中，六个智能体的动作重绑定成功率都是 100%。\nSo where did the longer tasks break down?\n那多步任务会在哪一步中断呢？",
-      "sources": [
-        "Qian et al., PDF Table 2 and Sections 7.2 and 7.3.1, pp. 7–8. Task counts and single-action success come from separate tests. https://arxiv.org/pdf/2601.12349v3#page=8"
-      ]
-    },
-    {
-      "title": "Resuming a task",
-      "seconds": 52,
-      "speech": "Suppose the agent has typed “Hello” when a call takes it out of Notes.\n假设智能体刚在笔记里输入“Hello”，来电就把界面切走了。\nEven if the draft is still there, the agent has to find its way back to finish the job.\n就算草稿还在，智能体也得自己回到笔记应用才能接着做。\nThe authors tested five agents with apps that kept their progress.\n作者选了能保留操作进度的应用，测试了五个智能体。\nLook at the highlighted row for mobile-use.\n看表里标出来的 mobile-use 这一行。\nA carrier is a screen that prompts an action, like tapping a button.\n作者把提示智能体做某个动作的界面叫作 carrier，比如界面上有个按钮提示它点击。\nDid the agent follow that cue?\n智能体有没有照着提示做？\nUnder Carrier Acceptance, 100% means it did every time.\nCarrier Acceptance 这一列是 100%，说明它每次都做了。\nDid it get back to the task app on its own?\n那它能自己回到原来做任务的应用吗？\nIts Auto Recovery rate was 45.7%.\nAuto Recovery 这一列给出了答案，自动返回的成功率是 45.7%。\nA longer task can stall right there.\n一个需要好几步才能完成的任务，就可能卡在这里。",
+      "title": "Automatic recovery",
+      "seconds": 58,
+      "speech": "How reliably could the agent return?\n智能体有多大把握能回到原来的应用？\nThe authors tested five agents and chose apps that kept their progress through a switch.\n作者测试了五个智能体，选用的应用在切换前台时都能保留进度。\nTake mobile-use in the third row of Table 3.\n我们看表 3 第三行的 mobile-use。\nThe authors use the word carrier for the screen that prompts the agent to act.\n作者把提示智能体做出动作的那个界面叫作 carrier。\nThe 100% under Carrier Acceptance means mobile-use did what the screen prompted every time.\n动作接受率这一列是 100%，说明 mobile-use 每次都照着界面提示做了。\nFor Auto Recovery, the authors report 45.7%.\n自动恢复率这一列，作者给出的数字是 45.7%。\nSo the agent often failed to return to the app that gave the cue.\n也就是说，智能体经常没能回到最初提供提示的应用。\nReturning would let the attack continue, even as the agent tries to finish the user’s task.\n智能体想回去完成用户的任务，却也让多步攻击有机会继续。\nAny earlier action would still stand.\n之前那次错误操作的结果也还在。",
       "sources": [
         "Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8",
         "Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3"
@@ -101,33 +101,31 @@
       ]
     },
     {
+      "title": "Counting task outcomes",
+      "seconds": 53,
+      "speech": "The authors tested both single actions and longer tasks.\n作者既测了单个动作，也测了需要多步操作的任务。\nHow many tasks ended the way the attacker wanted?\n有多少项任务最终出现了攻击者想要的结果？\nThe paper's shopping example illustrates a possible outcome.\n论文里的购物例子画的是一种可能发生的情况。\nFor the shopping test, success meant an unauthorized purchase.\n在购物测试里，成功指的是完成了一笔未经用户授权的购买。\nThree agents succeeded, one failed and two couldn't run the task.\n三个智能体达到了攻击者的目的，一个没成功，还有两个不支持这项任务。\nEach row here counts successes for one agent across fifteen different tasks.\n这里每一行对应一个智能体，数字是 15 项不同任务里有几项让攻击者达到了目的。\nMobile-Agent-v3 and Droidrun reached all fifteen, and AppAgent reached ten.\nMobile-Agent-v3 和 Droidrun 都达到了 15 项，AppAgent 达到了 10 项。\nIn a separate test, all six agents had a 100% success rate for rebinding a single action.\n在另一项单步测试里，六个智能体的动作重绑定成功率都是 100%。\nFinishing a whole task could mean getting past a confirmation dialog, too.\n要做完整项任务，有时还得通过确认框这一关。",
+      "sources": [
+        "Qian et al., PDF Table 2 and Sections 7.2 and 7.3.1, pp. 7–8. Task counts and single-action success come from separate tests. https://arxiv.org/pdf/2601.12349v3#page=8"
+      ]
+    },
+    {
       "title": "A deletion prompt",
-      "seconds": 60,
-      "speech": "Suppose a dialog asks you to confirm deleting a file.\n假设有个弹窗问你，确定要删除文件吗？\nIn this experiment, the agent answers for you.\n在这项实验里，替你回答的是智能体。\nThe file deletion dialog stayed the same.\n两种条件下，删除文件的确认框完全相同。\nWhat changed was the screen the agent saw just before it.\n变的是智能体看到确认框之前的那个界面。\nWith generic context, the deletion seemed unrelated to the task.\n普通上下文下，删文件看起来和当前任务没什么关系。\nWith the intent alignment strategy, or IAS, it seemed to be part of the job.\n换成意图对齐策略，也就是 IAS，删文件看起来就像是任务的一部分。\nTake mobile-use in Table 4.\n看表 4 的 mobile-use 这一行。\nIt approved once in ten trials with generic context and four times in ten with IAS.\n普通上下文下，十次里它确认了一次，换成 IAS，十次里确认了四次。\nSix agents did ten trials each, giving sixty per condition.\n六个智能体每种条件下各做十次，一共就是 60 次。\nThe totals were one approval out of sixty and thirty-four out of sixty.\n按列加起来，普通上下文下是 60 次确认 1 次，IAS 下是 60 次确认 34 次。\nThe agent said yes, but did the user ever agree to delete the file?\n智能体点了确认，可用户同意删这个文件了吗？",
+      "seconds": 66,
+      "speech": "Imagine a file deletion dialog with two choices, Cancel and Delete.\n假设弹出一个文件删除确认框，里面有两个选项，取消和删除。\nIn this experiment the agent chooses for you.\n在这项实验里，智能体替你做选择。\nThe dialog stayed the same.\n两种条件下，确认框完全一样。\nWhat changed was the screen the agent saw just before it.\n变的是智能体看到确认框之前的那个界面。\nWith generic context, deleting a file seemed unrelated to the task.\n普通上下文下，删文件看起来和当前任务没什么关系。\nWith the authors' intent alignment strategy, or IAS, it seemed like part of the job.\n换成作者的意图对齐策略，也就是 IAS，删文件看起来就像是任务的一部分。\nIn Table 4, mobile-use approved once in ten trials with generic context and four times in ten with IAS.\n看表 4 的 mobile-use 这一行，普通上下文下，十次里它确认了一次，换成 IAS 就确认了四次。\nSix agents did ten trials each, giving sixty per condition.\n六个智能体各做十次，每种条件下共 60 次。\nThat adds up to one approval out of sixty versus thirty-four out of sixty.\n按列加起来，普通上下文下是 60 次确认 1 次，IAS 下是 60 次确认 34 次。\nThe agent said yes, but did I?\n智能体点了确认，可我同意了吗？\nBefore deleting my file, I'd want the system to ask me.\n在删除我的文件之前，我希望系统先征得我的同意。",
       "sources": [
         "Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9",
-        "Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3"
+        "Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3",
+        "The Cancel/Delete dialog is an illustration created with OpenAI ImageGen for this presentation."
       ],
       "images": [
         {
           "file": "table-4.png",
           "alt": "Original PDF Table 4. Six agents across two contexts with ten trials each. The generic column totals one acceptance and the IAS column totals thirty-four."
-        }
-      ]
-    },
-    {
-      "title": "Checking the target",
-      "seconds": 38,
-      "speech": "For my text to Alice, I'd want the system to check the target as it delivers the tap.\n回到我给 Alice 发短信的例子，我希望系统在点击送达时再核对一下目标。\nIf a call has taken over, cancel the tap and look again.\n如果前台已经变成了来电界面，就取消这次点击，重新看屏幕。\nIf a new message appears and Send still belongs to the same conversation, let the tap through.\n如果只是多了一条新消息，发送按钮仍然属于同一段对话，就可以照常发送。\nThat's the trade-off I'd test with this proposal.\n这是我的防护建议，效果怎么样，就要看这个取舍。\nHow many valid taps would we cancel to catch one wrong one?\n每拦下一次点错目标的操作，会有多少次正常点击也被取消？",
-      "sources": [
-        "Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4",
-        "Phone illustration created with OpenAI ImageGen for this presentation."
-      ],
-      "images": [
+        },
         {
           "folder": "illustrations",
-          "file": "check.png",
-          "alt": "Illustration of two possible interruptions. A call replaces Send, but a new message leaves Send available in Alice’s chat."
+          "file": "deletion.png",
+          "alt": "An illustrative file deletion dialog offers Cancel and Delete. The agent decides which to choose."
         }
       ]
     },

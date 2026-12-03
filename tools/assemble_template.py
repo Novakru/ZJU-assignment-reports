@@ -95,7 +95,9 @@ def assemble(language):
         slide_list.remove(node)
     notes_file = 'notes-en.json' if language == 'en' else 'notes.json'
     data = json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
-    template_indices = [1,3,3,3,3,3,3,3,10,3,3]
+    template_indices = [3] * len(data['slides'])
+    template_indices[0] = 1
+    template_indices[data['main_slide_count']-1] = 10
     for index, template_index in enumerate(template_indices, 1):
         source_part = f'ppt/slides/slide{index}.xml'
         base_part = f'ppt/slides/slide{template_index}.xml'
