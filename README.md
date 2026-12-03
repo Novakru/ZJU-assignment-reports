@@ -42,7 +42,7 @@
 | [英文预览](review/presentation-preview-en.pdf) · [中文预览](review/presentation-preview.pdf) | 各 11 页，包含隐藏备份页 |
 | [英文讲稿](review/speaker-notes-en.txt) · [中文讲稿](review/speaker-notes-zh.txt) | 逐页讲稿、时间分配和引用，已嵌入对应 PPT 备注 |
 | [英文报告源码](report/report.tex) · [中文报告源码](report/report-zh.tex) | 共用 ZJUI 报告模板与参考文献 |
-| [presentation/build_content.mjs](presentation/build_content.mjs) | 可编辑 PPT 内容的生成源文件 |
+| [英文页面源文件](presentation/english_slides.mjs) · [逐页英文讲稿源文件](presentation/notes-en.json) | 正文图文布局、原图位置和演讲备注 |
 | [sources/source-manifest.json](sources/source-manifest.json) | 原始出处、精确页码、数值口径和图像来源 |
 
 课件规定展示共 6 分钟。中英文正式讲稿均按 **340 秒（5 分 40 秒）** 安排，预留 20 秒用于
@@ -64,7 +64,13 @@ PPT 使用同级给定的 `ZJUI学院PPT模板.pptx`，保留学院封面、正�
 
 ### 构建
 
-当前机器可直接运行：
+本次英文展示可单独重建并检查。
+
+```powershell
+python tools/build.py --english-presentation
+```
+
+全部作业文件通过以下命令重建。
 
 ```powershell
 python tools/build.py
@@ -84,6 +90,7 @@ python tools/build_report.py
 `.build/`、逐页图片和下载的原文为本地构建资料，不纳入版本控制。
 第 2 页使用作者的图 1，第 4 页节选图 2 的任务和结果。第 6、7 页使用 PDF 原表，切图坐标与出处见来源清单。
 第 3 页时间线按图 1 与论文第 4 节整理，第 8 页是阅读报告提出的防护与评估建议。
+英文版直接使用课程模板正文页的原生标题框。演讲按来电打断短信的例子展开，分别讲解任务结果、自动恢复率和确认次数。
 
 ### 工具与来源说明
 
@@ -94,3 +101,5 @@ python tools/build_report.py
 and Aubrey M. Brueckner. *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*.
 2026. [doi:10.48550/arXiv.2609.00065](https://doi.org/10.48550/arXiv.2609.00065)。
 该引用记录写作辅助流程来源。
+
+本次英文展示的原模板编辑和结构检查参考 [Anthropic pptx](https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/pptx)。六分钟短讲的开场、读表和收尾参考 [K-Dense scientific-slides](https://github.com/K-Dense-AI/scientific-agent-skills/tree/4c84072e38c381581b8217a314211d24cc20a4d3/skills/scientific-slides)。

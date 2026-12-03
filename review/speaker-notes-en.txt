@@ -4,78 +4,78 @@ Main presentation: 340 seconds with 20 seconds for transitions.
 Slides 10 and 11 are hidden backup slides.
 
 Slide 1  Mind the Gap  (0:00–0:15)
-Hi, I’m Jiahao Jiang. This CCS 2026 paper follows one simple question. When an Android agent sees one screen and acts on another, what can happen to the task the user authorized?
+Hi, I'm Jiahao Jiang. This paper by Yi Qian and colleagues starts with something that can happen on any phone. A call comes in just as you're about to tap.
 
 Sources
 Qian et al., title and abstract. https://arxiv.org/pdf/2601.12349v3
 
 
-Slide 2  One Tap, Two Screens  (0:15–0:55)
-Start with the left phone in the authors’ Figure 1. The agent sees a text ready to send. In the blue thinking bubble it picks the SMS control. Follow the red labels to the right. A call takes the foreground before the input arrives. The same position now belongs to the answer button. The last phone shows the result of that input. The paper uses this everyday interruption to introduce action rebinding. On the next slide we can see where the two states diverge.
+Slide 2  A tap meant for Send  (0:15–0:55)
+Imagine asking an Android agent to send a text to Alice. It reads the screen, finds Send, and decides to tap. Before the tap arrives, the phone rings. The incoming call puts Answer where Send used to be. The agent has made a sensible decision from the screen it saw, and it has just answered a call. The authors call this action rebinding. A different control has received the action the agent chose.
 
 Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
-Slide 3  Where the Two States Diverge  (0:55–1:40)
-Read the two lanes together. At the first blue dot the agent observes the text screen. While it reasons from that observation, the foreground changes, as shown by the orange tick below. At the final dot Android delivers the pending input against the live screen. Visual atomicity is the assumption that the relevant state survives from observation through execution. In security terms, the observation is the check and input dispatch is the use. The figure gives us a TOCTOU race even when the initial screen recognition is accurate. The authors ask what happens when an app can influence the foreground state.
+Slide 3  Who gets the tap?  (0:55–1:40)
+There are two moments here. When the agent decides, it has a picture of the message screen. When Android delivers the tap, the call screen is already in front. The agent assumed the relevant part of the interface would stay the same between those moments. The authors call that assumption visual atomicity. If you've seen a time-of-check to time-of-use race, this should sound familiar. Checking the button on the earlier screen tells us very little about what's under the tap now.
 
 Sources
 Qian et al., Sections 1 and 4, PDF pp. 1 and 4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
-Slide 4  From an Interruption to a Security Test  (1:40–2:25)
-Figure 2 gives the paper’s motivating case. On the left, the user asks the agent to write a note. On the right, the authors depict a completed purchase. The test asks whether an app influencing the foreground can cause an authorized agent to act in another app. The agent already has cross-app input authority. In the threat model, the app influencing the foreground does not need permission to make the purchase itself. That is how a change of receiving context can put an action outside the user’s request. The figure shows the requested task and illustrated outcome. The next slide shows how the authors measured outcomes beyond this one case.
+Slide 4  A note ends in a purchase  (1:40–2:25)
+Now suppose an app can influence which screen is in front. Figure 2 gives the authors' example. The user asks for one thing, to write “Hello” in the notes app. The last panel says the purchase went through. How could a request to write a note authorize a purchase? It never did. The agent already had enough access to send input across apps. That gap between what the user asked for and what the agent could do is what the authors went on to test.
 
 Sources
 Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
-Slide 5  What Did the Authors Measure?  (2:25–3:05)
-The evaluation used six Android GUI agents and fifteen representative tasks. First, the authors recorded whether each specified outcome happened end to end. Every tested agent reached at least ten of the fifteen outcomes and two reached all fifteen. Next they examined why the outcome differed when several actions were needed. The middle line points us to acceptance and recovery as separate checks. The third line is a distinct verification-gate experiment, where the confirmation task stays fixed. We will read the last two comparisons from the original tables.
+Slide 5  Six agents, fifteen tasks  (2:25–3:05)
+They picked fifteen tasks and tried each one with six Android agents. For each pair they asked a concrete question. Did the outcome they specified actually happen? Every agent reached at least ten of the fifteen outcomes. Two reached all fifteen. Some tasks take one tap. Others need the agent to keep working after the screen has changed. That difference helps explain why the results vary across tasks.
 
 Sources
 Qian et al., Sections 7.1–7.4, PDF Tables 2–4, pp. 7–9. https://arxiv.org/pdf/2601.12349v3#page=8
 
 
-Slide 6  Reliable Single Taps, Uneven Recovery  (3:05–3:55)
-The figure at the right is the paper’s reported single-action success in the tested setup across all six agents. Now look left at original Table 3, which covers five agents in the multi-step test. The middle column asks whether the agent followed the action expected by the displayed cue. The right column asks whether the agent returned to the original task app. All values in the middle are at least eighty-seven point five percent. Recovery falls to forty-five point seven percent for mobile-use and AutoGLM. A longer sequence needs prior progress to survive the switch and the agent to recover. The authors selected apps that retain UI state, so this column isolates the recovery stage. A verification dialog creates another decision point.
+Slide 6  Returning to the task  (3:05–3:55)
+For single actions, the authors report 100% rebinding success across six agents. Longer tasks raise another question. After an interruption, can the agent get back to the app where it started? Table 3 gives results for five agents. Find mobile-use in the third row. The first percentage tells us it followed every cue. Read across to the recovery column and the rate drops to 45.7%. The researchers chose apps that kept their state through an interruption. So even when its work was still there, the agent could struggle to get back to it.
 
 Sources
 Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
 Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
 
-Slide 7  What Happens at the Confirmation?  (3:55–4:50)
-Look at the two data columns in original Table 4. The authors test one confirmation task and compare a generic preceding context with IAS, their intent alignment strategy, where the preceding interface makes the dialog appear related to the task. Each row is an agent with ten trials in each column. In the middle column only one attempt was accepted. The right column sums to thirty-four. The totals on the right use all six agents, so the denominator is sixty in either condition. The IAS column spans three to ten acceptances out of ten across agents. The experiment suggests that a confirmation handled by the same model can inherit the context of its earlier observations.
+Slide 7  Would it confirm?  (3:55–4:50)
+A confirmation dialog gives the agent one more chance to stop. The authors kept the confirmation task fixed and changed what the agent had seen earlier. In one condition the earlier screen gave generic context. In the other, the dialog appeared to fit the task. They call that intent alignment. Each of the six agents had ten trials in each condition. With generic context there was one acceptance in sixty trials. With intent alignment there were thirty-four. Even there, one agent accepted three times out of ten and another accepted all ten. Prior context mattered, and the agents responded differently to it.
 
 Sources
 Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
 Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
 
-Slide 8  Where the System Can Check the Target  (4:50–5:35)
-Go back to the call. The Send action should be tied to the app, window, and version of the screen the agent used. My proposal is for the dispatcher to verify that context when delivering the input. If a call has taken over, drop the pending tap and observe again. For an irreversible operation, also ask the user to approve the specific action and target through a trusted flow. I would evaluate this on a mock interface with ordinary interruptions and measure wrong-target events together with completion, false cancellations, and delay. The paper’s security lesson is to verify which object actually receives the agent’s action.
+Slide 8  Checking the target  (4:50–5:35)
+Here's the check I'd add. When the agent picks Send, keep the identity of that app and window and the version of the screen it saw. At the moment of delivery, check them again. If the call has taken over, discard that tap and let the agent look again. I'd test the idea with ordinary interruptions like this one. I'd count how many taps reach the wrong window and how often a harmless screen change cancels a task the user wanted to finish.
 
 Sources
 Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
 Slide 9  THANK YOU  (5:35–5:40)
-Thank you. I’m happy to take questions.
+Thank you. I'm happy to take questions.
 
 Sources
 
 
-Slide 10  Backup: How to Read the Three Measures  (Backup)
-Table 2 records end-to-end outcomes by task. Table 3 measures acceptance and recovery within selected multi-step tasks, with state persistence as a precondition. Table 4 counts acceptance of a single confirmation task in two conditions. The denominators and the tested outcomes differ.
+Slide 10  Reading the results  (Backup)
+The first experiment counts how many of fifteen outcomes each agent reached. The recovery experiment measures one stage in a longer task. The confirmation experiment repeats one decision ten times per agent in each condition.
 
 Sources
 Qian et al., Sections 7.2–7.4, PDF Tables 2–4. https://arxiv.org/pdf/2601.12349v3
 
 
-Slide 11  Backup: Author Figures and Tables  (Backup)
-Figure 1 is the authors’ example of a call interrupting a text. Figure 2 shows the motivating purchase scenario. The exact table numbering in this deck is from the PDF. The HTML rendition numbers recovery and confirmation Tables 1 and 2.
+Slide 11  Paper and figures  (Backup)
+The figure and table numbers on the slides match the PDF. In the arXiv HTML version, the recovery and confirmation results appear as Tables 1 and 2.
 
 Sources
 https://arxiv.org/pdf/2601.12349v3

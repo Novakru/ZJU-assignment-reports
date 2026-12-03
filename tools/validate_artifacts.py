@@ -33,6 +33,61 @@ def related_part(package, owner, relation):
     return target.lstrip('/') if target.startswith('/') else posixpath.normpath(posixpath.join(directory, target))
 
 
+def title_metrics(shape, presentation):
+    transform = shape.find('p:spPr/a:xfrm', NS)
+    origin = transform.find('a:off', NS)
+    extent = transform.find('a:ext', NS)
+    geometry = [int(origin.get(k)) for k in ('x', 'y')] + [int(extent.get(k)) for k in ('cx', 'cy')]
+    body = shape.find('p:txBody', NS)
+    props = body.find('a:bodyPr', NS)
+    # The schema supplies these insets when Office omits their explicit values.
+    defaults = {'lIns': 91440, 'rIns': 91440, 'tIns': 45720, 'bIns': 45720}
+    insets = [int(props.get(k, default)) for k, default in defaults.items()]
+    styles = set()
+    for para in body.findall('a:p', NS):
+        level = int(para.find('a:pPr', NS).get('lvl', 0)) if para.find('a:pPr', NS) is not None else 0
+        level_style = f'a:lvl{level + 1}pPr/a:defRPr'
+        inherited = {}
+        for wrapper in [presentation.find('p:defaultTextStyle', NS), body.find('a:lstStyle', NS)]:
+            if wrapper is not None:
+                for selector in ['a:defPPr/a:defRPr', level_style]:
+                    prop = wrapper.find(selector, NS)
+                    if prop is not None:
+                        inherited.update(prop.attrib)
+        para_style = para.find('a:pPr/a:defRPr', NS)
+        if para_style is not None:
+            inherited.update(para_style.attrib)
+        runs = para.findall('a:r', NS)
+        run_styles = [run.find('a:rPr', NS) for run in runs] if runs else [para.find('a:endParaRPr', NS)]
+        for run_style in run_styles:
+            effective = inherited.copy()
+            if run_style is not None:
+                effective.update(run_style.attrib)
+            styles.add((int(effective['sz']), effective.get('b', '0') in ('true', '1')))
+    return geometry + insets, styles
+
+
+def check_english_titles(slides, notes, presentation):
+    with zipfile.ZipFile(ROOT/'assets/zjui-template.pptx') as template:
+        reference_pres = E.fromstring(template.read('ppt/presentation.xml'))
+        expected = {}
+        for number, name in [(1, '文本框 13'), (3, '文本框 1')]:
+            source = E.fromstring(template.read(f'ppt/slides/slide{number}.xml'))
+            shape, = source.xpath('.//p:sp[p:nvSpPr/p:cNvPr[@name=$name]]', name=name, namespaces=NS)
+            expected[number] = title_metrics(shape, reference_pres)
+    for number, (slide, item) in enumerate(zip(slides, notes, strict=True), 1):
+        if number == 9:  # Unmodified closing artwork from source slide 10.
+            continue
+        matches = [shape for shape in slide.findall('.//p:sp', NS)
+                   if ''.join(shape.xpath('p:txBody//a:t/text()', namespaces=NS)) == item['title']]
+        assert len(matches) == 1, f'Slide {number}: missing or duplicate title.'
+        actual, fonts = title_metrics(matches[0], presentation)
+        target, target_fonts = expected[1 if number == 1 else 3]
+        # Allow a hundredth of a point for PowerPoint unit conversion.
+        assert all(abs(a-b) <= 127 for a, b in zip(actual, target, strict=True)), f'Slide {number}: title frame or insets differ from template.'
+        assert fonts == target_fonts, f'Slide {number}: title size or weight differs from template.'
+
+
 def check_presentation(language, deck_path, preview_path):
     notes_file = 'notes-en.json' if language == 'en' else 'notes.json'
     notes=json.loads((ROOT/'presentation'/notes_file).read_text(encoding='utf-8'))
@@ -72,6 +127,7 @@ def check_presentation(language, deck_path, preview_path):
         assert value in text,f'PPT missing {value}'
     assert notes['slides'][0]['title'] in text
     if language == 'en':
+        check_english_titles(xmls, notes['slides'], pres)
         for part in xmls[1:]:
             assert not re.search(r'[\u3400-\u9fff]', ' '.join(part.xpath('.//a:t/text()', namespaces=NS)))
     notes_parts=[n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)]

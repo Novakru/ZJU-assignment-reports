@@ -1,4 +1,5 @@
-"""Rebuild and validate all coursework deliverables in the local repository."""
+"""Rebuild coursework deliverables, or just the English presentation."""
+import argparse
 from datetime import datetime
 import json
 import os
@@ -103,10 +104,20 @@ def build_presentation(language, env, node, temporary):
     write_speaker_notes(language)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--english-presentation', action='store_true',
+                        help='Build and verify the English slides, notes, and preview.')
+    args = parser.parse_args()
     env,node=runtime_environment()
     stamp=datetime.now().strftime('%Y%m%d-%H%M%S')
     temporary=ROOT/'.build/validated'/stamp
     temporary.mkdir(parents=True,exist_ok=False)
+    if args.english_presentation:
+        from validate_artifacts import check_presentation
+        build_presentation('en', env, node, temporary/'en')
+        check_presentation('en', 'submission/presentation.pptx', 'review/presentation-preview-en.pdf')
+        print('Built and verified the English presentation, preview, and speaker notes.')
+        return
     run([sys.executable,'tools/build_report.py'],env,'report')
     for language in ['en', 'zh']:
         build_presentation(language, env, node, temporary/language)

@@ -21,7 +21,7 @@ const GRAY = '#526273';
 const RULE = '#CBD8E3';
 const PALE_BLUE = '#EAF2F9';
 const PALE_ORANGE = '#FCEDDC';
-const FONT = '微软雅黑';
+const FONT = language === 'en' ? 'Arial' : '微软雅黑';
 const PDF = 'https://arxiv.org/pdf/2601.12349v3';
 
 function box(slide, name, x, y, width, height, fill = 'none', geometry = 'rect') {
@@ -46,6 +46,11 @@ function slide(n, reference = '', url = null) {
   const page = p.slides.add();
   page.hidden = !!entry.hidden;
   page.speakerNotes.text = [entry.speech, ...entry.sources].join('\n\n');
+  if (language === 'en') {
+    if (reference) text(page, reference, 36, 505, 831, 24, 10, GRAY);
+    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, GRAY, false, 'right');
+    return page;
+  }
   if (n !== 1 && n !== 9) {
     text(page, entry.title, 31, 4, 720, 37, 18, '#FFFFFF', true);
     box(page, 'Footer rule', 44, 493, 872, 1, RULE);
@@ -72,6 +77,7 @@ function takeaway(s, value) {
   text(s, value, 58, 442, 841, 37, 15, BLUE, true);
 }
 
+async function composeReview() {
 let s = slide(1);
 text(s, t('针对安卓 GUI 智能体的动作重绑定攻击', 'Action Rebinding Attacks against\nAndroid GUI Agents'), 157, 308, 650, 70, 18, BLUE, false, 'center');
 text(s, t('蒋佳豪  Jiahao Jiang  ·  22671064', 'Jiahao Jiang  ·  22671064'), 157, 393, 650, 30, 15, BLUE, false, 'center');
@@ -238,6 +244,15 @@ box(s, 'Reference divider', 44, 304, 872, 1, RULE);
 text(s, t('图 1 为作者示意图，图 2 选取任务和结果两个片段。\n多步恢复和确认实验分别是 PDF 表 3、4，HTML 版对应表 1、2。',
           'Fig. 1 shows the call example. Fig. 2 excerpts show the task and outcome.\nPDF Tables 3 and 4 correspond to HTML Tables 1 and 2.'),
      44, 328, 872, 96, 16);
+
+}
+
+if (language === 'en') {
+  const {composeEnglish} = await import('./english_slides.mjs');
+  await composeEnglish({slide, text, box, paperImage});
+} else {
+  await composeReview();
+}
 
 await fs.mkdir(buildDir, {recursive: true});
 await (await PresentationFile.exportPptx(p)).save(path.join(buildDir, 'content.pptx'));

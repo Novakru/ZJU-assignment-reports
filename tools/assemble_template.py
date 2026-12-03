@@ -102,8 +102,18 @@ def assemble(language):
         dest_part = f'ppt/slides/slide{index}.xml'
         slide = xml(original[base_part])
         tree = slide.find('p:cSld/p:spTree', NS)
-        # Empty template title boxes give way to authored full-width titles.
-        if template_index == 3:
+        if template_index == 3 and language == 'en':
+            # Fill the template's own text run with its margins, regular weight,
+            # top baseline, and inherited 18-point type intact.
+            title = tree.find('p:sp/p:txBody/a:p', NS)
+            end_style = title.find('a:endParaRPr', NS)
+            run = ET.Element('{'+NS['a']+'}r')
+            style = deepcopy(end_style)
+            style.tag = '{'+NS['a']+'}rPr'
+            run.append(style)
+            ET.SubElement(run, '{'+NS['a']+'}t').text = data['slides'][index - 1]['title']
+            title.insert(title.index(end_style), run)
+        elif template_index == 3:
             for node in list(tree):
                 if ET.QName(node).localname == 'sp':
                     tree.remove(node)
@@ -111,6 +121,8 @@ def assemble(language):
             for text in slide.findall('.//a:t', NS):
                 if text.text == 'Title':
                     text.text = data['slides'][0]['title']
+                    if language == 'en':
+                        continue
                     run = text.getparent()
                     prop = run.find('a:rPr', NS)
                     if prop is None:
