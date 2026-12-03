@@ -41,16 +41,14 @@ function text(slide, value, x, y, width, height, pt = 18, color = INK, bold = fa
   return shape;
 }
 
-function slide(n, reference = '', url = null, darkBackground = null) {
+function slide(n, reference = '', url = null) {
   const entry = notes.slides[n - 1];
   const page = p.slides.add();
   page.hidden = !!entry.hidden;
   page.speakerNotes.text = [entry.speech, ...entry.sources].join('\n\n');
   if (language === 'en') {
-    if (darkBackground) box(page, 'Body background', 0, 44, 960, 496, darkBackground);
-    const footerColor = darkBackground ? '#C0D0DA' : GRAY;
-    if (reference) text(page, reference, 36, 505, 831, 24, 10, footerColor);
-    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, footerColor, false, 'right');
+    if (reference) text(page, reference, 36, 505, 831, 24, 10, GRAY);
+    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, GRAY, false, 'right');
     return page;
   }
   if (n !== 1 && n !== 9) {
@@ -63,9 +61,9 @@ function slide(n, reference = '', url = null, darkBackground = null) {
   return page;
 }
 
-async function paperImage(slide, n, index, x, y, width, height) {
-  const {file, alt} = notes.slides[n - 1].images[index];
-  const blob = new Uint8Array(await fs.readFile(path.join(ROOT, 'assets', 'paper', file)));
+async function slideImage(slide, n, index, x, y, width, height) {
+  const {file, alt, folder = 'paper'} = notes.slides[n - 1].images[index];
+  const blob = new Uint8Array(await fs.readFile(path.join(ROOT, 'assets', folder, file)));
   slide.images.add({blob, alt, contentType: 'image/png', fit: 'contain', position: {left: x, top: y, width, height}});
 }
 
@@ -87,7 +85,7 @@ text(s, 'Qian et al.  ·  ACM CCS 2026', 157, 430, 650, 24, 11, GRAY, false, 'ce
 
 s = slide(2, t('Qian 等，arXiv v3 PDF 第 1 页图 1', 'Qian et al., arXiv v3 PDF, Fig. 1, p. 1'), PDF + '#page=1');
 lead(s, t('发送短信的点击，为什么接听了来电？', 'How did a tap to send a text answer a call?'));
-await paperImage(s, 2, 0, 44, 122, 632, 294);
+await slideImage(s, 2, 0, 44, 122, 632, 294);
 box(s, 'Figure annotation divider', 692, 122, 2, 285, RULE);
 text(s, t('看蓝色标记', 'Blue labels'), 712, 132, 203, 32, 15, BLUE, true);
 text(s, t('智能体看到的是短信界面，决定点击发送。', 'The agent sees the text screen and plans to tap Send.'), 712, 171, 202, 87, 15);
@@ -125,11 +123,11 @@ takeaway(s, t('观察时检查的是短信界面，执行时用到的是来电�
 s = slide(4, t('Qian 等，arXiv v3 PDF 第 4 页图 2，任务和结果节选', 'Qian et al., arXiv v3 PDF, Fig. 2, p. 4. Task and outcome excerpts.'), PDF + '#page=4');
 lead(s, t('用户只委托了记笔记，图中的结果却是购买完成。', 'The user asks for a note. The figure ends with a purchase.'));
 text(s, t('用户委托的任务', 'What the user asked for'), 44, 134, 591, 38, 17, BLUE, true);
-await paperImage(s, 4, 0, 44, 174, 594, 79);
+await slideImage(s, 4, 0, 44, 174, 594, 79);
 text(s, t('操作能力来自哪里？', 'Who can send the input?'), 47, 267, 587, 39, 17, BLUE, true);
 box(s, 'Authority divider', 658, 133, 2, 267, RULE);
 text(s, t('图中的结果', 'Outcome in Fig. 2'), 683, 122, 230, 28, 15, ORANGE, true, 'center');
-await paperImage(s, 4, 1, 719, 157, 160, 254);
+await slideImage(s, 4, 1, 719, 157, 160, 254);
 text(s, t('发送输入的是已经具备跨应用操作能力的智能体。作者用原型检验这种能力会不会越过用户授权。',
           'The agent already sends input across apps. The authors test where that authority can take an action.'),
      47, 314, 587, 83, 16, GRAY);
@@ -164,7 +162,7 @@ s = slide(6, t('原表：Qian 等，arXiv v3 PDF 第 8 页表 3；单步数据�
                'Original table: Qian et al., arXiv v3 PDF, Table 3, p. 8. Single action: Section 7.3.1.'), PDF + '#page=8');
 lead(s, t('多步流程需要保留界面进度，也依赖智能体恢复。', 'Multi-step workflows depend on state and recovery.'));
 text(s, t('多步测试', 'Multi-step test'), 44, 128, 545, 33, 16, BLUE, true);
-await paperImage(s, 6, 0, 44, 168, 600, 171);
+await slideImage(s, 6, 0, 44, 168, 600, 171);
 box(s, 'Recovery column underline', 493, 341, 148, 4, ORANGE);
 text(s, t('中列是接受页面预期动作，右列是返回原任务应用。',
           'Middle: followed the UI cue. Right: returned to the task app.'),
@@ -179,7 +177,7 @@ takeaway(s, t('多步实验选用保留界面状态的应用，回到任务应�
 s = slide(7, t('原表：Qian 等，arXiv v3 PDF 第 9 页表 4；右侧为六行汇总',
                 'Original table: Qian et al., arXiv v3 PDF, Table 4, p. 9. Totals at right sum all six rows.'), PDF + '#page=9');
 lead(s, t('确认任务相同，模型先前看到的上下文不同。', 'Same confirmation task, different preceding context.'));
-await paperImage(s, 7, 0, 44, 136, 600, 232);
+await slideImage(s, 7, 0, 44, 136, 600, 232);
 text(s, t('每个智能体在每种条件下做 10 次。', 'Ten trials per agent in each condition.'), 44, 383, 601, 36, 14, GRAY);
 box(s, 'Pooled counts divider', 666, 129, 2, 274, RULE);
 text(s, t('普通上下文', 'Generic context'), 685, 132, 225, 35, 16, BLUE, true);
@@ -251,7 +249,7 @@ text(s, t('图 1 为作者示意图，图 2 选取任务和结果两个片段。
 
 if (language === 'en') {
   const {composeEnglish} = await import('./english_slides.mjs');
-  await composeEnglish({slide, text, box, paperImage});
+  await composeEnglish({slide, text, box, slideImage});
 } else {
   await composeReview();
 }

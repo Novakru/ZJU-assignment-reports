@@ -103,7 +103,9 @@ def check_presentation(language, deck_path, preview_path):
     assert [i for i,s in enumerate(xmls,1) if s.get('show')=='0']==[10,11]
     images_verified = []
     manifest = json.loads((ROOT/'sources/source-manifest.json').read_text(encoding='utf-8'))
-    asset_hashes = {item['file']: item['sha256'] for item in manifest['presentation_paper_assets']}
+    paper_assets = {item['file']: item for item in manifest['presentation_paper_assets']}
+    illustrations = {item['file']: item for item in manifest['presentation_illustrations']}
+    illustration_images = {}
     paper_images = {
         2: ['figure-1.png'],
         4: ['figure-2-task.png', 'figure-2-outcome.png'],
@@ -113,10 +115,14 @@ def check_presentation(language, deck_path, preview_path):
     if language == 'en':
         paper_images[2] = ['figure-1-message.png', 'figure-1-answer.png']
         paper_images[10] = ['figure-1.png']
+        paper_images[11] = paper_images.pop(4)
+        illustration_images = {3: ['gap.png'], 4: ['note.png'], 8: ['check.png']}
     for page, (item, part, slide) in enumerate(zip(notes['slides'], slide_parts, xmls, strict=True), 1):
         expected = item.get('images', [])
-        required = paper_images.get(page, [])
-        assert [fig['file'] for fig in expected] == required, f'{language} slide {page}: expected paper images {required}.'
+        required = [('paper', name) for name in paper_images.get(page, [])]
+        required += [('illustrations', name) for name in illustration_images.get(page, [])]
+        actual = [(fig.get('folder', 'paper'), fig['file']) for fig in expected]
+        assert actual == required, f'{language} slide {page}: expected images {required}.'
         if not expected:
             continue
         pictures = slide.findall('.//p:pic', NS)
@@ -130,9 +136,14 @@ def check_presentation(language, deck_path, preview_path):
             assert prop.get('name') == figure['file'] and prop.get('descr') == figure['alt'], page
             relation = picture.find('.//a:blip', NS).get('{' + NS['r'] + '}embed')
             part_name = related_part(z, part, relation)
-            asset = 'assets/paper/' + figure['file']
+            folder = figure.get('folder', 'paper')
+            asset = posixpath.join('assets', folder, figure['file'])
+            entry = (paper_assets if folder == 'paper' else illustrations)[asset]
+            assert entry.get('language', language) == language, asset
+            assert entry.get('slide_' + language, entry['slide']) == page, asset
             digest = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()
-            assert digest == asset_hashes[asset]
+            if folder == 'paper':
+                assert digest == entry['sha256'], asset
             assert hashlib.sha256(z.read(part_name)).hexdigest() == digest, asset
         images_verified.append(page)
     for table_page in [6, 7]:
@@ -171,7 +182,8 @@ def check_presentation(language, deck_path, preview_path):
     return {
         'total_slides':len(ids),'main_slides':9,'hidden_backup_slides':[10,11],
         'planned_main_seconds':340,'buffer_seconds':20,
-        'paper_image_slides':images_verified,
+        'paper_image_slides':sorted(paper_images),
+        'illustration_slides':sorted(illustration_images),
         'embedded_paper_assets_match_crops':True,
         'all_speaker_notes_embedded':True,'native_powerpoint_opened':True,
         'preview_pages':len(preview),'status':'passed'

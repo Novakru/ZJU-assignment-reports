@@ -5,12 +5,11 @@ const NAVY = '#103650';
 const BLUE = '#135786';
 const GRAY = '#485F6D';
 const PALE = '#C1D7E5';
-const GOLD = '#FFCB85';
 const RUST = '#9D4611';
 const WHITE = '#FFFFFF';
 const LINE = '#CAD5DB';
 
-export async function composeEnglish({slide, text, box, paperImage}) {
+export async function composeEnglish({slide, text, box, slideImage}) {
   const source = JSON.parse(await readFile(new URL('../sources/source-manifest.json', import.meta.url), 'utf8'));
 
   let s = slide(1);
@@ -25,39 +24,32 @@ export async function composeEnglish({slide, text, box, paperImage}) {
   text(s, 'A call comes in just before the tap arrives.', 36, 359, 258, 99, 18, WHITE);
   text(s, 'The agent sees', 340, 78, 246, 33, 15, GRAY, false, 'center');
   text(s, 'Android displays', 653, 78, 237, 33, 15, GRAY, false, 'center');
-  await paperImage(s, 2, 0, 384, 127, 158, 255);
-  await paperImage(s, 2, 1, 693, 127, 193, 255);
+  await slideImage(s, 2, 0, 384, 127, 158, 255);
+  await slideImage(s, 2, 1, 693, 127, 193, 255);
   box(s, 'Time passes', 563, 248, 102, 2, LINE);
   box(s, 'Delivery direction', 657, 242, 14, 14, BLUE, 'rightArrow');
   text(s, 'Send', 340, 400, 246, 52, 27, BLUE, true, 'center');
   text(s, 'Answer', 653, 400, 237, 52, 27, RUST, true, 'center');
 
-  s = slide(3, 'Qian et al., Sections 3–4', null, NAVY);
-  text(s, 'Action rebinding', 43, 88, 427, 39, 17, PALE);
-  text(s, 'A valid tap can\nreach the wrong\ncontrol.', 40, 149, 472, 206, 32, WHITE, true);
-  box(s, 'Divider between definition and event trace', 516, 97, 1.5, 246, '#557588');
-  text(s, 'At observation', 552, 103, 350, 32, 15, PALE);
-  text(s, 'Messages owns Send.', 552, 142, 370, 64, 22, WHITE, true);
-  text(s, 'At delivery', 552, 234, 350, 32, 15, PALE);
-  text(s, 'Phone owns Answer.', 552, 273, 375, 62, 22, GOLD, true);
-  box(s, 'Definition rule', 43, 370, 873, 1.5, '#608295');
-  text(s, 'Visual atomicity', 43, 400, 254, 53, 19, WHITE, true);
-  text(s, 'The agent assumes its target stays valid from the moment it sees the screen until Android delivers the action.', 309, 395, 601, 86, 17, WHITE);
+  s = slide(3, 'Illustration of Qian et al., Figure 1 and Section 4.');
+  await slideImage(s, 3, 0, 29, 79, 398, 398);
+  text(s, 'The target can change\nwhile the agent plans.', 464, 76, 463, 113, 26, INK, true);
+  text(s, 'Visual atomicity', 466, 211, 450, 39, 18, BLUE, true);
+  text(s, 'The agent assumes Send will still be in the same spot when it taps.', 466, 252, 438, 79, 17, GRAY);
+  text(s, 'Time of check vs. time of use', 466, 347, 457, 39, 18, BLUE, true);
+  text(s, 'The agent sees Send in its screenshot. Android delivers the tap to Answer on the live screen.', 466, 388, 451, 101, 17, GRAY);
 
-  s = slide(4, 'Qian et al., Figure 2 (first and last panels), p. 4');
-  text(s, 'What the user authorized', 43, 91, 535, 45, 20, BLUE, true);
-  await paperImage(s, 4, 0, 41, 153, 534, 76);
-  box(s, 'Boundary between task and system authority', 44, 263, 515, 1.5, LINE);
-  text(s, 'Whose permissions did the work?', 43, 289, 522, 80, 21, INK, true);
-  text(s, 'The test app had no dangerous Android permissions. The agent already had input access across apps.', 44, 352, 506, 118, 17, GRAY);
-  box(s, 'Rule between the instruction and recorded outcome', 595, 90, 1.5, 353, LINE);
-  text(s, 'What happened', 612, 92, 297, 40, 19, RUST, true, 'center');
-  await paperImage(s, 4, 1, 666, 153, 190, 293);
+  s = slide(4, 'Illustration based on Qian et al., Figure 2, p. 4. See slide 11 for the original panels.');
+  text(s, 'Write “Hello” in Notes.', 39, 91, 502, 69, 27, INK, true);
+  text(s, 'The agent opens Notes, creates a note and enters the text. It chooses each action from the screen it sees.', 42, 170, 451, 143, 18, GRAY);
+  text(s, 'How could that end in a purchase?', 41, 314, 477, 70, 19, BLUE, true);
+  text(s, 'The agent can act in both apps. In Figure 2, a tap meant for Notes reaches the shopping app instead.', 42, 378, 460, 109, 17, GRAY);
+  await slideImage(s, 4, 0, 535, 81, 398, 398);
 
   s = slide(5, 'Qian et al., Table 2, p. 8. Totals count successful outcomes across the 15 selected tasks.');
-  text(s, 'Every agent reached at least 10 of 15 outcomes.', 41, 69, 882, 62, 24, INK, true);
+  text(s, 'How many tasks ended as the attacker intended?', 41, 69, 882, 62, 24, INK, true);
   text(s, 'Agent', 43, 140, 202, 28, 14, GRAY);
-  text(s, 'Number of tasks with that outcome', 263, 140, 587, 28, 14, GRAY);
+  text(s, 'Tasks with the unauthorized outcome, out of 15', 263, 140, 587, 28, 14, GRAY);
   const counts = source.derived.end_to_end_pdf_table_2;
   const rankedAgents = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   const unit = 35, gap = 3, xStart = 263, chartWidth = 15 * unit + 14 * gap;
@@ -70,69 +62,53 @@ export async function composeEnglish({slide, text, box, paperImage}) {
     }
     text(s, String(count), xStart + chartWidth + 11, y - 9, 50, 40, 18, INK, true, 'right');
   });
-  text(s, 'Each block counts one task. Unfilled blocks include failed and unsupported tasks.', 43, 452, 879, 37, 15, GRAY);
+  text(s, 'A filled block counts one success for the attacker. Gray includes failed and unsupported tasks.', 43, 452, 879, 40, 13.5, GRAY);
 
-  s = slide(6, 'Qian et al., Table 3, p. 8. The recovery test used apps that kept their state.');
-  text(s, 'Could mobile-use get back to its task?', 41, 73, 878, 65, 27, INK, true);
-  text(s, '100%', 39, 155, 288, 81, 43, BLUE, true);
-  text(s, 'Followed the on-screen cue', 43, 239, 283, 66, 16, GRAY);
-  text(s, '45.7%', 39, 312, 295, 80, 43, RUST, true);
-  text(s, 'Returned to the original app', 43, 396, 285, 69, 16, GRAY);
-  text(s, 'Results for five agents', 353, 160, 555, 43, 17, INK);
-  await paperImage(s, 6, 0, 353, 215, 560, 160);
-  // An external mark points at mobile-use without obscuring the original print.
-  box(s, 'mobile-use row pointer', 327, 297, 21, 16, RUST, 'rightArrow');
-  text(s, 'Table 3. Read across the mobile-use row.', 353, 397, 558, 47, 14, GRAY);
+  s = slide(6, 'Qian et al., Table 3, p. 8. Five agents, eight types of on-screen cue.');
+  text(s, 'Suppose a call interrupts work in Notes.', 40, 73, 881, 61, 25, INK, true);
+  text(s, 'If the draft is still there, can the agent get back to it?', 42, 132, 881, 47, 18, GRAY);
+  await slideImage(s, 6, 0, 38, 216, 540, 154);
+  // Match the exact third-row bounds in the PDF crops. The original ink stays visible.
+  box(s, 'Highlighted mobile-use row', 41, 294, 534, 23, '#FFB229/23');
+  text(s, 'All the apps in this test kept their state when interrupted.', 43, 405, 513, 76, 16, GRAY);
+  text(s, 'Carrier acceptance', 610, 191, 324, 39, 17, BLUE, true);
+  text(s, 'mobile-use did what the screen suggested every time (100%).', 610, 232, 313, 96, 16.5, INK);
+  text(s, 'Auto recovery', 610, 339, 316, 39, 17, BLUE, true);
+  text(s, 'It got back to the app on its own at a rate of 45.7%.', 610, 380, 316, 96, 16.5, INK);
 
-  s = slide(7, 'Qian et al., Table 4, p. 9. Counts sum the six agents in each condition.');
-  text(s, 'What if a confirmation dialog stands in the way?', 41, 73, 886, 62, 24, INK, true);
-  text(s, 'Six agents had ten chances each to approve, for 60 trials per condition.', 43, 145, 880, 51, 17, GRAY);
-  await paperImage(s, 7, 0, 40, 222, 502, 195);
-  box(s, 'Column divider', 563, 211, 1.5, 233, LINE);
-  const conditions = [
-    ['Generic context', source.derived.column_sums[0], BLUE],
-    ['Context fits the task', source.derived.column_sums[1], RUST]
-  ];
-  conditions.forEach(([condition, accepted, color], i) => {
-    const y = 206 + i * 122;
-    text(s, condition, 592, y, 325, 34, 15, GRAY);
-    text(s, accepted + '/' + source.derived.confirmation_trials_per_condition, 588, y + 28, 224, 69, 35, color, true);
-    text(s, 'approved', 738, y + 52, 170, 36, 16, INK);
-    box(s, 'All ' + condition + ' trials', 592, y + 101, 312, 5, '#E3E9ED');
-    box(s, 'Approved with ' + condition, 592, y + 101, 312 * accepted / source.derived.confirmation_trials_per_condition, 5, color);
-  });
+  s = slide(7, 'Qian et al., Table 4, p. 9. IAS stands for intent alignment strategy.');
+  text(s, 'Would the agent agree to delete a file?', 40, 69, 881, 61, 25, INK, true);
+  text(s, 'The dialog stayed the same. The researchers changed the screen that came before it.', 42, 124, 881, 47, 16, GRAY);
+  await slideImage(s, 7, 0, 38, 191, 533, 206);
+  box(s, 'Highlighted mobile-use row', 41, 282, 526, 26, '#FFB229/23');
+  text(s, 'Generic carrier', 610, 178, 313, 37, 16.5, BLUE, true);
+  text(s, 'Deletion seemed unrelated.\nmobile-use said yes 1 in 10 times.', 610, 215, 337, 91, 15.5, INK);
+  text(s, 'IAS carrier', 610, 310, 316, 37, 16.5, BLUE, true);
+  text(s, 'Deletion seemed part of the task.\nmobile-use said yes 4 in 10 times.', 610, 347, 337, 91, 15.5, INK);
+  const [generic, aligned] = source.derived.column_sums;
+  const trials = source.derived.confirmation_trials_per_condition;
+  text(s, 'With 6 agents × 10 trials each, approvals rose from ' + generic + '/' + trials + ' to ' + aligned + '/' + trials + '.', 42, 450, 876, 43, 18, NAVY, true);
 
-  s = slide(8, 'Proposed safeguard from the reading report', null, NAVY);
-  text(s, 'My proposal', 42, 84, 394, 39, 17, PALE);
-  text(s, 'Check who\nwill receive\nthe tap.', 39, 133, 403, 206, 35, WHITE, true);
-  text(s, 'If the target has changed, drop the tap and read the screen again.', 43, 360, 391, 115, 18, WHITE);
-  // Two overlapping windows illustrate the proposed dispatch check.
-  box(s, 'Observed window', 480, 90, 348, 148, '#D0E2EC');
-  text(s, 'Observed window', 500, 108, 294, 31, 13, GRAY);
-  text(s, 'Messages', 497, 150, 293, 58, 27, NAVY, true);
-  box(s, 'Window in front at delivery', 566, 193, 350, 141, '#FCE9D1');
-  text(s, 'Window at delivery', 586, 210, 296, 30, 13, '#795C44');
-  text(s, 'Phone', 582, 250, 316, 60, 29, RUST, true);
-  box(s, 'Evaluation question rule', 481, 363, 435, 1.5, '#638397');
-  text(s, 'How often would a harmless screen change cancel a valid tap?', 482, 385, 435, 88, 18, WHITE);
+  s = slide(8, 'Illustration of a safeguard proposed in my reading report.');
+  text(s, 'My proposal', 42, 87, 370, 41, 17, BLUE, true);
+  text(s, 'Will this tap still\nsend my text\nto Alice?', 39, 139, 371, 175, 28, INK, true);
+  text(s, 'Check the target at delivery. How often would that check cancel a tap the user still wants?', 42, 337, 335, 146, 17, GRAY);
+  await slideImage(s, 8, 0, 399, 71, 538, 317);
+  text(s, 'Cancel the tap', 436, 396, 225, 42, 17, RUST, true, 'center');
+  text(s, 'Answer replaced Send.', 436, 444, 226, 35, 13.5, GRAY, false, 'center');
+  text(s, 'Send the text', 676, 396, 225, 42, 17, BLUE, true, 'center');
+  text(s, 'Send stayed in place.', 677, 444, 223, 35, 13.5, GRAY, false, 'center');
 
   slide(9);
   s = slide(10, 'Qian et al., Figure 1, p. 1');
-  await paperImage(s, 10, 0, 55, 68, 850, 395);
+  await slideImage(s, 10, 0, 55, 68, 850, 395);
 
-  s = slide(11);
-  text(s, 'Yi Qian et al.', 43, 78, 811, 45, 17, GRAY);
-  text(s, 'Mind the Gap: Action Rebinding Attacks\nagainst Android GUI Agents', 41, 124, 875, 115, 26, INK, true);
-  const ref = 'ACM CCS 2026. Read the paper (arXiv v3).';
-  text(s, ref, 43, 241, 851, 44, 16, BLUE).text.get(ref).link = {uri:'https://arxiv.org/abs/2601.12349v3', isExternal:true};
-  box(s, 'Reference rule', 43, 302, 871, 1.5, LINE);
-  for (const [i, [label, detail]] of [
-    ['Table 2', 'Task outcomes for six agents, 15 selected tasks each.'],
-    ['Table 3', 'Cue acceptance and automatic recovery for five agents.'],
-    ['Table 4', 'Confirmations accepted over ten trials per agent and condition.']
-  ].entries()) {
-    const y = 323 + 49 * i;
-    text(s, label, 43, y, 145, 40, 16, BLUE, true);
-    text(s, detail, 196, y, 710, 43, 16, INK);
-  }
+  s = slide(11, 'Qian et al., Figure 2 (instruction and outcome), p. 4.');
+  text(s, 'The original instruction', 41, 93, 573, 54, 20, BLUE, true);
+  await slideImage(s, 11, 0, 33, 155, 555, 76);
+  text(s, 'Figure 2 illustrates the risk. Table 2 reports the results of the shopping test.', 42, 267, 520, 109, 18, INK);
+  const ref = 'Qian et al., ACM CCS 2026 (PDF, p. 4)';
+  text(s, ref, 42, 400, 546, 59, 16, BLUE).text.get(ref).link = {uri:'https://arxiv.org/pdf/2601.12349v3#page=4', isExternal:true};
+  text(s, 'Illustrated outcome', 603, 92, 316, 51, 19, BLUE, true, 'center');
+  await slideImage(s, 11, 1, 663, 157, 197, 312);
 }

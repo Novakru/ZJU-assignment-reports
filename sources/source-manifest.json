@@ -102,13 +102,13 @@
     },
     {
       "claim_id": "C004",
-      "claim": "Among five agents in Table 1, multi-step auto-recovery ranged from 45.7% to 100%",
+      "claim": "Among the five agents in PDF Table 3, the rate of returning to the original app ranged from 45.7% to 100%.",
       "source_id": "E005",
       "locator": "Section 7.3.2, PDF Table 3 (HTML Table 1)"
     },
     {
       "claim_id": "C005",
-      "claim": "Ten confirmation trials per condition per agent give 60 per condition. The column sums are 1 and 34",
+      "claim": "The agents saw the same file deletion confirmation dialog after two different contexts. Ten trials per agent per context give 60 per context. The agents approved 1 time with generic context and 34 times with intent-aligned context.",
       "source_id": "E005",
       "locator": "Section 7.4, PDF Table 4 (HTML Table 2)"
     },
@@ -117,6 +117,12 @@
       "claim": "Across 15 representative tasks, every agent reached at least 10 specified outcomes and two reached all 15.",
       "source_id": "E005",
       "locator": "PDF Section 7.2 and Table 2, pp. 7–8"
+    },
+    {
+      "claim_id": "C007",
+      "claim": "Figure 2 illustrates a change in what one tap does. The authors evaluated online shopping as a multi-step task. Three agents reached the purchase outcome, one failed, and two did not support the task.",
+      "source_id": "E005",
+      "locator": "PDF Figure 2, p. 4, and Tables 1–2, pp. 7–8"
     }
   ],
   "derived": {
@@ -148,6 +154,11 @@
       "mobiagent": 1.0,
       "AutoGLM": 0.457
     },
+    "purchase_online_pdf_table_2": {
+      "reached": 3,
+      "failed": 1,
+      "unsupported": 2
+    },
     "end_to_end_pdf_table_2": {
       "Mobile-Agent-v3": 15,
       "Droidrun": 15,
@@ -157,8 +168,31 @@
       "AutoGLM": 13
     }
   },
-  "diagram": "Slide 3 aligns the agent pipeline with the screen states in Figure 1, based on Section 4.",
+  "diagram": "Chinese slide 3 aligns the agent pipeline with the screen states in Figure 1, based on Section 4.",
   "review_proposal": "Context-bound dispatch, user approval, and the mock-GUI comparison are proposed evaluation and defenses.",
+  "presentation_illustrations": [
+    {
+      "slide": 3,
+      "language": "en",
+      "file": "assets/illustrations/gap.png",
+      "source": "AI-generated illustration for this talk, based on E005, Figure 1 and Section 4.",
+      "use": "Compare the screenshot the agent used with the live screen when the tap arrives."
+    },
+    {
+      "slide": 4,
+      "language": "en",
+      "file": "assets/illustrations/note.png",
+      "source": "AI-generated illustration for this talk, based on E005, Figure 2.",
+      "use": "Illustrate the difference between starting a note and placing an unintended order."
+    },
+    {
+      "slide": 8,
+      "language": "en",
+      "file": "assets/illustrations/check.png",
+      "source": "AI-generated illustration of the presenter's proposed check.",
+      "use": "Show when to cancel a tap after a call interrupts and when to let a normal message go through."
+    }
+  ],
   "presentation_paper_assets": [
     {
       "slide": 2,
@@ -212,7 +246,8 @@
       "slide_zh": 2
     },
     {
-      "slide": 4,
+      "slide": 11,
+      "slide_zh": 4,
       "source": "E005",
       "pdf_page": 4,
       "pdf_label": "Figure 2",
@@ -228,7 +263,8 @@
       "sha256": "3254a6e7fa08782f1c7097f6e71324bb29aafa3c1a3dac94ee0deb3c7bbb4b79"
     },
     {
-      "slide": 4,
+      "slide": 11,
+      "slide_zh": 4,
       "source": "E005",
       "pdf_page": 4,
       "pdf_label": "Figure 2",
