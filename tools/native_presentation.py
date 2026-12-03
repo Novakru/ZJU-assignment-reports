@@ -47,6 +47,13 @@ def main():
                     descriptions = [shape.AlternativeText for shape in pres.Slides(n).Shapes if shape.Type == 13]
                     assert descriptions == [image['alt'] for image in expected], (n, descriptions)
                     checked_images.append(n)
+                if names := item.get('appear_on_click'):
+                    sequence = pres.Slides(n).TimeLine.MainSequence
+                    assert sequence.Count == len(names), f'Slide {n}: wrong animation count.'
+                    for index, name in enumerate(names, 1):
+                        effect = sequence.Item(index)
+                        assert effect.Shape.Name == name and effect.EffectType == 1
+                        assert effect.Timing.TriggerType == (1 if index == 1 else 2)
             report=json.loads(report_path.read_text(encoding='utf-8'))
             report.update({'final_file_opened_read_only':True,
                            'final_file_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -62,6 +69,10 @@ def main():
                 for picture, figure in zip(pictures, figures, strict=True):
                     picture.Name = figure['file']
                     picture.AlternativeText = figure['alt']
+            # Reveal the complete incoming-call scene on one presenter click.
+            for index, name in enumerate(item.get('appear_on_click', [])):
+                trigger = 1 if index == 0 else 2  # on page click, then with previous
+                slide.TimeLine.MainSequence.AddEffect(slide.Shapes.Item(name), 1, 0, trigger)
             slide.SlideShowTransition.Hidden = bool(item.get('hidden',False))
             slide.SlideShowTransition.AdvanceOnClick = True
             slide.SlideShowTransition.AdvanceOnTime = False

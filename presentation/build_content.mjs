@@ -41,14 +41,16 @@ function text(slide, value, x, y, width, height, pt = 18, color = INK, bold = fa
   return shape;
 }
 
-function slide(n, reference = '', url = null) {
+function slide(n, reference = '', url = null, darkBackground = null) {
   const entry = notes.slides[n - 1];
   const page = p.slides.add();
   page.hidden = !!entry.hidden;
   page.speakerNotes.text = [entry.speech, ...entry.sources].join('\n\n');
   if (language === 'en') {
-    if (reference) text(page, reference, 36, 505, 831, 24, 10, GRAY);
-    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, GRAY, false, 'right');
+    if (darkBackground) box(page, 'Body background', 0, 44, 960, 496, darkBackground);
+    const footerColor = darkBackground ? '#C0D0DA' : GRAY;
+    if (reference) text(page, reference, 36, 505, 831, 24, 10, footerColor);
+    if (n !== 1 && n !== 9) text(page, String(n), 885, 505, 31, 24, 10, footerColor, false, 'right');
     return page;
   }
   if (n !== 1 && n !== 9) {

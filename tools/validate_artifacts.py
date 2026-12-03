@@ -104,8 +104,20 @@ def check_presentation(language, deck_path, preview_path):
     images_verified = []
     manifest = json.loads((ROOT/'sources/source-manifest.json').read_text(encoding='utf-8'))
     asset_hashes = {item['file']: item['sha256'] for item in manifest['presentation_paper_assets']}
+    paper_images = {
+        2: ['figure-1.png'],
+        4: ['figure-2-task.png', 'figure-2-outcome.png'],
+        6: ['table-3.png'],
+        7: ['table-4.png'],
+    }
+    if language == 'en':
+        paper_images[2] = ['figure-1-message.png', 'figure-1-answer.png']
+        paper_images[10] = ['figure-1.png']
     for page, (item, part, slide) in enumerate(zip(notes['slides'], slide_parts, xmls, strict=True), 1):
-        if not (expected := item.get('images')):
+        expected = item.get('images', [])
+        required = paper_images.get(page, [])
+        assert [fig['file'] for fig in expected] == required, f'{language} slide {page}: expected paper images {required}.'
+        if not expected:
             continue
         pictures = slide.findall('.//p:pic', NS)
         assert len(pictures) == len(expected), page
@@ -119,7 +131,6 @@ def check_presentation(language, deck_path, preview_path):
             assert digest == asset_hashes[asset]
             assert hashlib.sha256(z.read(part_name)).hexdigest() == digest, asset
         images_verified.append(page)
-    assert images_verified == [2, 4, 6, 7]
     for table_page in [6, 7]:
         assert xmls[table_page - 1].find('.//c:chart', NS) is None, table_page
     text='\n'.join(''.join(s.itertext()) for s in xmls)

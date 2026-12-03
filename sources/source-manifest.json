@@ -147,6 +147,14 @@
       "mobile-use": 0.457,
       "mobiagent": 1.0,
       "AutoGLM": 0.457
+    },
+    "end_to_end_pdf_table_2": {
+      "Mobile-Agent-v3": 15,
+      "Droidrun": 15,
+      "mobile-use": 14,
+      "AppAgent": 10,
+      "mobiagent": 13,
+      "AutoGLM": 13
     }
   },
   "diagram": "Slide 3 aligns the agent pipeline with the screen states in Figure 1, based on Section 4.",
@@ -154,10 +162,44 @@
   "presentation_paper_assets": [
     {
       "slide": 2,
+      "language": "en",
       "source": "E005",
       "pdf_page": 1,
       "pdf_label": "Figure 1",
-      "use": "Call interruption example",
+      "use": "Text message at observation",
+      "clip_pt": [
+        319.75,
+        326.45,
+        363.55,
+        397.2
+      ],
+      "raster_dpi": 1440,
+      "file": "assets/paper/figure-1-message.png",
+      "sha256": "06b9e54db3488d78ac5a8c362ee82eceb3fc148e6d8a08486e32c65210ea810d"
+    },
+    {
+      "slide": 2,
+      "language": "en",
+      "source": "E005",
+      "pdf_page": 1,
+      "pdf_label": "Figure 1",
+      "use": "Incoming call at delivery of the tap",
+      "clip_pt": [
+        504.45,
+        326.45,
+        557.95,
+        397.2
+      ],
+      "raster_dpi": 1440,
+      "file": "assets/paper/figure-1-answer.png",
+      "sha256": "bb95cbec48f865d37b16b9414411f2165cc87d2e8584704e634136a2b92f78af"
+    },
+    {
+      "slide": 10,
+      "source": "E005",
+      "pdf_page": 1,
+      "pdf_label": "Figure 1",
+      "use": "Full call interruption example, English backup slide and Chinese main slide",
       "clip_pt": [
         317,
         322,
@@ -166,7 +208,8 @@
       ],
       "raster_dpi": 432,
       "file": "assets/paper/figure-1.png",
-      "sha256": "483a9a7492b4a71291324611fd612b5c6f4d0299a2f92fbb4a70b93f075246cd"
+      "sha256": "483a9a7492b4a71291324611fd612b5c6f4d0299a2f92fbb4a70b93f075246cd",
+      "slide_zh": 2
     },
     {
       "slide": 4,

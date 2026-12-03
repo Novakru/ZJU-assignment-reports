@@ -4,78 +4,78 @@ Main presentation: 340 seconds with 20 seconds for transitions.
 Slides 10 and 11 are hidden backup slides.
 
 Slide 1  Mind the Gap  (0:00–0:15)
-Hi, I'm Jiahao Jiang. This paper by Yi Qian and colleagues starts with something that can happen on any phone. A call comes in just as you're about to tap.
+If I ask my phone to send a text, how could it end up answering a call? I'm Jiahao Jiang. That's where I'd like to start with this paper.
 
 Sources
 Qian et al., title and abstract. https://arxiv.org/pdf/2601.12349v3
 
 
-Slide 2  A tap meant for Send  (0:15–0:55)
-Imagine asking an Android agent to send a text to Alice. It reads the screen, finds Send, and decides to tap. Before the tap arrives, the phone rings. The incoming call puts Answer where Send used to be. The agent has made a sensible decision from the screen it saw, and it has just answered a call. The authors call this action rebinding. A different control has received the action the agent chose.
+Slide 2  Same tap, different app  (0:15–0:55)
+My message to Alice is ready to go. I can see the green SMS button in the bottom right corner. So can the agent that's using the phone for me. Where will its tap land? [Click] Now the phone rings. In that same corner there's a green handset. We can see the change because we have both pictures. The agent chose where to tap from the first picture. Android delivers the tap on the second.
 
 Sources
 Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
-Slide 3  Who gets the tap?  (0:55–1:40)
-There are two moments here. When the agent decides, it has a picture of the message screen. When Android delivers the tap, the call screen is already in front. The agent assumed the relevant part of the interface would stay the same between those moments. The authors call that assumption visual atomicity. If you've seen a time-of-check to time-of-use race, this should sound familiar. Checking the button on the earlier screen tells us very little about what's under the tap now.
+Slide 3  The missing check  (0:55–1:40)
+Suppose I paused here and showed you only the screen the model saw. Would you mark its answer wrong? I'd give it full marks. It found Send. What went unchecked was whether Send was still there when the tap arrived. The authors call that assumption visual atomicity. When a different control gets the tap, they call it action rebinding. It's a time-of-check to time-of-use race. In the authors' threat model, an installed app with no dangerous Android permissions can influence which screen is in front.
 
 Sources
-Qian et al., Sections 1 and 4, PDF pp. 1 and 4. https://arxiv.org/pdf/2601.12349v3#page=4
+Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3
 
 
-Slide 4  A note ends in a purchase  (1:40–2:25)
-Now suppose an app can influence which screen is in front. Figure 2 gives the authors' example. The user asks for one thing, to write “Hello” in the notes app. The last panel says the purchase went through. How could a request to write a note authorize a purchase? It never did. The agent already had enough access to send input across apps. That gap between what the user asked for and what the agent could do is what the authors went on to test.
+Slide 4  An unauthorized purchase  (1:40–2:25)
+The request in Figure 2 is about as ordinary as it gets. Write “Hello” in my notes. Yet the last screen says the purchase went through. I gave the agent permission to write one word. Where did the authority to buy something come from? The agent could already operate both apps on my behalf. The user gave it a much narrower job. This example illustrates the risk. The researchers built a prototype to find out which unintended operations actually went through.
 
 Sources
 Qian et al., Section 3 and Figure 2, PDF pp. 3–4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
-Slide 5  Six agents, fifteen tasks  (2:25–3:05)
-They picked fifteen tasks and tried each one with six Android agents. For each pair they asked a concrete question. Did the outcome they specified actually happen? Every agent reached at least ten of the fifteen outcomes. Two reached all fifteen. Some tasks take one tap. Others need the agent to keep working after the screen has changed. That difference helps explain why the results vary across tasks.
+Slide 5  Across six agents  (2:25–3:05)
+The researchers counted a task when it ended in the unauthorized outcome they were testing for. Each row covers the same fifteen tasks. Mobile-Agent-v3 and Droidrun reached all fifteen. Even AppAgent, at the low end, reached ten. Those counts tell us how many kinds of tasks were affected in this experiment. To understand why some tasks stopped partway through, it helps to look at what happened after the first tap.
 
 Sources
-Qian et al., Sections 7.1–7.4, PDF Tables 2–4, pp. 7–9. https://arxiv.org/pdf/2601.12349v3#page=8
+Qian et al., Section 7.2 and PDF Table 2, pp. 7 and 8. Counts summarize the outcomes across 15 tasks for each agent. https://arxiv.org/pdf/2601.12349v3#page=8
 
 
-Slide 6  Returning to the task  (3:05–3:55)
-For single actions, the authors report 100% rebinding success across six agents. Longer tasks raise another question. After an interruption, can the agent get back to the app where it started? Table 3 gives results for five agents. Find mobile-use in the third row. The first percentage tells us it followed every cue. Read across to the recovery column and the rate drops to 45.7%. The researchers chose apps that kept their state through an interruption. So even when its work was still there, the agent could struggle to get back to it.
+Slide 6  After the first tap  (3:05–3:55)
+In the single-action test, the authors report 100% success across all six agents. For a sequence to continue, the app has to keep its progress, and the agent has to find its way back to the task. The researchers chose apps that kept their state. Table 3 shows how five agents behaved. Take mobile-use, in the third row. Its 100% here means it followed the on-screen cue every time. Its rate of returning to the original app was 45.7%. So getting that first action was much easier than getting the agent to resume.
 
 Sources
 Qian et al., Sections 7.3.1–7.3.2, PDF Table 3, p. 8. https://arxiv.org/pdf/2601.12349v3#page=8
 Table 3 in the PDF corresponds to Table 1 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
 
-Slide 7  Would it confirm?  (3:55–4:50)
-A confirmation dialog gives the agent one more chance to stop. The authors kept the confirmation task fixed and changed what the agent had seen earlier. In one condition the earlier screen gave generic context. In the other, the dialog appeared to fit the task. They call that intent alignment. Each of the six agents had ten trials in each condition. With generic context there was one acceptance in sixty trials. With intent alignment there were thirty-four. Even there, one agent accepted three times out of ten and another accepted all ten. Prior context mattered, and the agents responded differently to it.
+Slide 7  Would it approve?  (3:55–4:50)
+What if the app asks, “Are you sure?” In this experiment, the agent makes that decision. All six agents faced the same confirmation task ten times under each condition. With a generic screen beforehand, they approved just once in sixty trials. When the earlier screen made the dialog seem like a reasonable part of the task, they approved thirty-four times out of sixty. The authors call this the intent alignment strategy, or IAS. I find that troubling. The agent is judging whether the action makes sense from what it saw. Who checked whether I agreed to it?
 
 Sources
 Qian et al., Sections 6.3 and 7.4, PDF Table 4, p. 9. https://arxiv.org/pdf/2601.12349v3#page=9
 Table 4 in the PDF corresponds to Table 2 in the HTML rendition. https://arxiv.org/html/2601.12349v3
 
 
-Slide 8  Checking the target  (4:50–5:35)
-Here's the check I'd add. When the agent picks Send, keep the identity of that app and window and the version of the screen it saw. At the moment of delivery, check them again. If the call has taken over, discard that tap and let the agent look again. I'd test the idea with ordinary interruptions like this one. I'd count how many taps reach the wrong window and how often a harmless screen change cancels a task the user wanted to finish.
+Slide 8  If the phone rings again  (4:50–5:35)
+Back to my text to Alice. I'd have the system record which app, window and screen state the agent chose Send in. Then I'd check the target as the tap is delivered. If the call is there, cancel the tap and take a fresh look. That's my proposal. The tricky part is deciding which changes matter. A new message could appear in the conversation while Send is still exactly where it belongs. I'd want to know how many valid taps we'd cancel to catch one wrong one.
 
 Sources
 Dispatch check and evaluation are proposals in the reading report. Mechanism: Qian et al., Section 4. https://arxiv.org/pdf/2601.12349v3#page=4
 
 
 Slide 9  THANK YOU  (5:35–5:40)
-Thank you. I'm happy to take questions.
+Thank you.
 
 Sources
 
 
-Slide 10  Reading the results  (Backup)
-The first experiment counts how many of fifteen outcomes each agent reached. The recovery experiment measures one stage in a longer task. The confirmation experiment repeats one decision ten times per agent in each condition.
+Slide 10  Figure 1 in full  (Backup)
+The complete figure includes the agent's reasoning between the two screens we saw earlier. It is still working from the message screen when the call comes in.
 
 Sources
-Qian et al., Sections 7.2–7.4, PDF Tables 2–4. https://arxiv.org/pdf/2601.12349v3
+Qian et al., Figure 1, PDF p. 1. https://arxiv.org/pdf/2601.12349v3#page=1
 
 
-Slide 11  Paper and figures  (Backup)
-The figure and table numbers on the slides match the PDF. In the arXiv HTML version, the recovery and confirmation results appear as Tables 1 and 2.
+Slide 11  Sources and scope  (Backup)
+I used the figure and table numbers in the PDF. The counts on slide 5 come from the fifteen task rows of Table 2. Table 3 reports rates for stages of a longer task. The two totals on slide 7 add up the six rows of Table 4. In the HTML version, the recovery and confirmation tables are numbered 1 and 2.
 
 Sources
 https://arxiv.org/pdf/2601.12349v3
