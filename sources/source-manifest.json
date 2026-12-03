@@ -200,6 +200,13 @@
       "use": "First round. The note contains only H and the shopping cart holds one item."
     },
     {
+      "slide": 4,
+      "language": "en",
+      "file": "assets/illustrations/shopping-review.png",
+      "source": "OpenAI ImageGen illustration for a teaching example based on E005, Sections 6.2 and 7.3.2.",
+      "use": "Second round. The note reads He and the agent reaches the order review screen."
+    },
+    {
       "slide": 7,
       "language": "en",
       "file": "assets/illustrations/deletion-contexts.png",
