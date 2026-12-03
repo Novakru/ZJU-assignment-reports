@@ -190,7 +190,14 @@
       "language": "en",
       "file": "assets/illustrations/multi-sequence.png",
       "source": "OpenAI ImageGen illustration based on E005, Figure 2 and Section 7.3.2.",
-      "use": "Combine an illustrative unintended order with a return to an unfinished note."
+      "use": "Native crops show the original note, a return to the note, and the final order."
+    },
+    {
+      "slide": 4,
+      "language": "en",
+      "file": "assets/illustrations/shopping-state.png",
+      "source": "OpenAI ImageGen illustration for a teaching example based on E005, Sections 6.2 and 7.3.2.",
+      "use": "One item in the cart illustrates progress retained between rounds."
     },
     {
       "slide": 7,

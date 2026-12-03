@@ -87,18 +87,53 @@
       ]
     },
     {
-      "title": "A multi-step task",
+      "title": "A multi-step attack",
       "seconds": 57,
-      "speech": "Suppose I ask the agent to write “Hello” in Notes.\n假设我让智能体在笔记应用里写下“Hello”。\nEven that takes a few steps.\n光是记下这个词，就要做好几步操作。\nIn our illustration, the note is still unfinished when a shopping app comes to the front.\n这张示意图里，笔记还没写完，前台就变成了购物应用。\nThe shopping app shows a confirmed order that I never asked for.\n购物应用显示订单已确认，可我从没让它买东西。\nWhat happens to the unfinished task?\n那还没做完的任务会怎么样？\nThe agent might stop, or it might return to Notes on its own.\n智能体可能就此停下，也可能自己回到笔记应用。\nNotes stands for the app where the task began.\n这里，我们用笔记应用代表最初做任务的那个应用。\nIn the authors' experiment, the attacker controls that app.\n在作者的实验里，这个应用由攻击者控制。\nRecovery means getting back to that app on its own.\n这里的恢复，指的是智能体自己回到了最初的那个应用。\nThe order still stands.\n刚才的订单并没有撤销。\nBack in that app, the agent sees its cues again, so the attack can continue.\n智能体一回来，又会看到这个应用给出的提示，多步攻击就有机会继续。\nIf it stays away, the sequence stops.\n如果它没回来，后面的步骤就接不上了。",
+      "speech": "I only asked the agent to save a note.\n我只让智能体存一条笔记。\nImagine a purchase that takes several taps.\n假设买一件东西要点好几次。\nThe attacker controls Notes and can bring Shop to the front, but the agent makes the taps.\n攻击者控制着笔记应用，能让购物应用切到前台，真正点击屏幕的却是智能体。\nThe first misplaced tap adds an item to the cart.\n第一次误点，商品进了购物车。\nThe dots skip the middle rounds.\n省略号略去了中间几轮。\nLook at the third phone.\n看第三部手机。\nThe agent has returned to Notes on its own to finish my task.\n智能体为了完成我交代的任务，自己回到了笔记应用。\nThat’s auto recovery.\n这就叫自动恢复。\nMeanwhile, the item is still in the cart.\n这段时间里，商品一直留在购物车里。\nWhen Shop comes back, another misplaced tap confirms the order.\n购物应用再次切到前台时，又一次误点确认了订单。\nIf the agent never gets back to Notes, the next round can’t start.\n要是智能体没能回到笔记应用，下一轮就接不上了。",
       "sources": [
-        "Qian et al., Figure 2, PDF p. 4, and Section 7.3.2, PDF p. 8. https://arxiv.org/pdf/2601.12349v3#page=8",
-        "The illustration combines the example in Figure 2 with the paper's definition of recovery. Created with OpenAI ImageGen for this presentation. Slide 10 shows the original task and outcome panels."
+        "Qian et al., Sections 6.2 and 7.3.2, PDF pp. 6 and 8. https://arxiv.org/pdf/2601.12349v3#page=6",
+        "Figure 2 shows a single misplaced tap. The cart and checkout sequence here is a teaching example of repeated rebinding, not an experimental trace. Illustrations created with OpenAI ImageGen."
       ],
       "images": [
         {
-          "file": "multi-sequence.png",
           "folder": "illustrations",
-          "alt": "An agent plans to finish a note. An order appears in another app. The agent returns to the same unfinished note."
+          "file": "multi-sequence.png",
+          "name": "Original note",
+          "crop": [
+            0.009,
+            0.193
+          ],
+          "alt": "The unfinished note in the first round."
+        },
+        {
+          "folder": "illustrations",
+          "file": "shopping-state.png",
+          "name": "Cart",
+          "crop": [
+            0.586,
+            0.778
+          ],
+          "alt": "In this illustration the first unintended tap adds one item to the cart."
+        },
+        {
+          "folder": "illustrations",
+          "file": "multi-sequence.png",
+          "name": "Recovered note",
+          "crop": [
+            0.009,
+            0.193
+          ],
+          "alt": "The agent returns to the unfinished note on its own."
+        },
+        {
+          "folder": "illustrations",
+          "file": "multi-sequence.png",
+          "name": "Confirmed order",
+          "crop": [
+            0.586,
+            0.778
+          ],
+          "alt": "The shopping app has kept the cart. A later tap confirms the order."
         }
       ]
     },

@@ -14,8 +14,7 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, 'Jiahao Jiang  /  22671064', 136, 395, 697, 34, 15, NAVY, true, 'center');
   text(s, 'Yi Qian et al., ACM CCS 2026', 136, 435, 697, 27, 12, GRAY, false, 'center');
 
-  // Both panoramas align the handsets at the same positions. The arrow
-  // markers deliberately cross the time axis, like the paper's Figure 1.
+  // The stage markers cross the time axis as in Figure 1.
   const left = 38, width = 882, top = 65;
   const marks = [220, 835, 1482, 1936].map(x => left + width * x / 2172);
   const teal = '#13769B', coral = '#BA4034';
@@ -45,10 +44,27 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, 'Time of check vs. time of use', 466, 347, 457, 39, 18, BLUE, true);
   text(s, 'The agent sees Send in its screenshot. Android delivers the tap to Answer on the live screen.', 466, 388, 451, 101, 17, GRAY);
 
-  s = slide(4, 'Illustration combining Qian et al., Figure 2 and Section 7.3.2. See slide 10 for the original example.');
-  await slideImage(s, 4, 0, left, top, width, width / 3);
-  timeline(s, ['Unfinished note', 'Reasoning', 'Wrong app', 'Auto recovery'], teal);
-  text(s, 'The order still stands. Back in Notes, the agent sees the attacker’s next cue.', 27, 447, 906, 45, 16, INK, false, 'center');
+  s = slide(4, 'Illustrative shopping sequence based on Qian et al., Sections 6.2 and 7.3.2. Figure 2 shows a single tap.');
+  const stages = [131, 340, 620, 829];
+  const labels = ['Start in Notes', 'First wrong tap', 'Auto recovery', 'Final wrong tap'];
+  text(s, 'First round', 40, 54, 391, 35, 16, NAVY, true, 'center');
+  text(s, 'Final round', 529, 54, 391, 35, 16, NAVY, true, 'center');
+  // Place each source so its cropped handset sits on its time marker.
+  // Native crops in notes-en.json are applied before the deck is rendered.
+  const deviceCenters = [220, 1482, 220, 1482];
+  for (const [i, center] of stages.entries()) {
+    await slideImage(s, 4, i, center - 798 * deviceCenters[i] / 2172, 90, 798, 266);
+  }
+  box(s, 'First round time axis', 47, 378.5, 405, 3, teal);
+  box(s, 'Final round time axis', 508, 378.5, 398, 3, teal);
+  box(s, 'Time direction', 902, 373, 13, 14, teal, 'rightArrow');
+  text(s, '⋯', 452, 356, 56, 52, 25, teal, true, 'center');
+  stages.forEach((center, i) => {
+    const color = i % 2 ? coral : teal;
+    box(s, labels[i] + ' marker', center - 6, 364, 12, 32, color, i % 2 ? 'downArrow' : 'upArrow');
+    text(s, labels[i], center - 103, 401, 206, 38, 16, color, true, 'center');
+  });
+  text(s, 'When the agent returns to Notes, the item stays in the cart.', 27, 447, 906, 45, 16, INK, false, 'center');
 
   s = slide(5, 'Qian et al., Table 3 and Section 7.3.2, p. 8. The target apps retained their state.');
   text(s, 'Did the agent return to the app that gave the cue?', 40, 72, 882, 63, 24, INK, true);
