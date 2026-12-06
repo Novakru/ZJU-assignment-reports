@@ -73,7 +73,7 @@
     {
       "title": "Action rebinding",
       "seconds": 41,
-      "speech": "The target can change while the agent plans.\n智能体规划下一步操作时，点击目标可能会变。\nVisual atomicity\n视觉原子性\nThe agent assumes Send will still be in the same spot when it taps.\n智能体以为，等它点下去时，“发送”按钮还在原来的位置。\nTime of check vs. time of use\n检查时与执行时\nThe agent sees Send in its screenshot.\n智能体在截图上看到的是“发送”按钮。\nAndroid delivers the tap to Answer on the live screen.\n等安卓系统执行点击时，屏幕上被点到的却是“接听”按钮。",
+      "speech": "So why did the agent answer the call?\n那智能体怎么就接起了电话呢？\nLook at the top screen.\n先看上面这个界面。\nThe agent sees Send and assumes the screen will stay the same until it taps.\n智能体看到“发送”按钮，以为在它点下去之前，屏幕不会变。\nThe authors call this assumption visual atomicity.\n作者把这个假设叫作“视觉原子性”。\nNow look at the phone below.\n再看下面这部手机。\nWhen it taps, Answer is where Send was.\n等它点下去时，那个位置已经变成了“接听”。\nAn attacker can use that gap to redirect the tap.\n攻击者就能利用这段时间差，让这次点击落到另一个按钮上。\nThat’s action rebinding.\n这就是动作重绑定。",
       "sources": [
         "Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3",
         "Phone illustration created with OpenAI ImageGen for this presentation."
