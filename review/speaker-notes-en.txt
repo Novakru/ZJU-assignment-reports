@@ -36,18 +36,18 @@ Illustrations created for this presentation with OpenAI ImageGen, based on Figur
 
 
 Slide 3  Action rebinding  (1:00–1:41)
-The agent picked the right button on the screen it saw.
-智能体在它看到的那张图上，选对了按钮。
-It assumed the button would still be there when Android delivered the tap.
-它默认安卓系统送出点击时，那个按钮还在原处。
-The authors call that assumption visual atomicity.
-作者把这个假设叫作“视觉原子性”。
-A change in the foreground window can give the same tap a different target.
-前台窗口一换，同一次点击就可能落到另一个目标上。
-That's action rebinding, a time-of-check to time-of-use race, or TOCTOU.
-这就是动作重绑定，也就是检查与使用之间的竞态，简称 TOCTOU。
-In the authors' threat model, even an app with no dangerous Android permissions can influence which window is in front.
-在作者的威胁模型里，即使应用没有安卓的危险权限，也能影响哪个窗口显示在前台。
+The target can change while the agent plans.
+智能体规划下一步操作时，点击目标可能会变。
+Visual atomicity
+视觉原子性
+The agent assumes Send will still be in the same spot when it taps.
+智能体以为，等它点下去时，“发送”按钮还在原来的位置。
+Time of check vs. time of use
+检查时与执行时
+The agent sees Send in its screenshot.
+智能体在截图上看到的是“发送”按钮。
+Android delivers the tap to Answer on the live screen.
+等安卓系统执行点击时，屏幕上被点到的却是“接听”按钮。
 
 Sources
 Qian et al., Sections 1, 3.2 and 4, PDF pp. 1, 3 and 4. https://arxiv.org/pdf/2601.12349v3#page=3
