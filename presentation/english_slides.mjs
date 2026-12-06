@@ -37,16 +37,12 @@ export async function composeEnglish({slide, text, box, slideImage}) {
   text(s, 'A tap meant for SMS answers the call.', 40, 447, 880, 45, 17, INK, false, 'center');
 
   s = slide(3, 'Illustration of Qian et al., Figure 1 and Section 4.');
-  await slideImage(s, 3, 0, 52, 117, 310, 310);
-  text(s, 'Why did the agent answer the call?', 38, 55, 884, 57, 24, INK, true, 'center');
-  text(s, 'Time of check', 408, 132, 520, 41, 18, BLUE, true);
-  const assumption = text(s, 'The agent sees Send and assumes the screen will stay the same until it taps. The authors call this assumption visual atomicity.', 408, 172, 520, 125, 16, INK);
-  assumption.text.get('Send').bold = true;
-  assumption.text.get('visual atomicity').bold = true;
-  text(s, 'Time of use', 408, 302, 515, 41, 18, RUST, true);
-  const tap = text(s, 'When it taps, Answer is where Send was.', 408, 342, 506, 80, 16, INK);
-  tap.text.get('Answer').bold = true;
-  text(s, 'An attacker can use that gap to redirect the tap.', 27, 445, 906, 44, 18, NAVY, true, 'center');
+  await slideImage(s, 3, 0, 29, 79, 398, 398);
+  text(s, 'The target can change\nwhile the agent plans.', 464, 76, 463, 113, 26, INK, true);
+  text(s, 'Visual atomicity', 466, 211, 450, 39, 18, BLUE, true);
+  text(s, 'The agent assumes Send will still be in the same spot when it taps.', 466, 252, 438, 79, 17, GRAY);
+  text(s, 'Time of check vs. time of use', 466, 347, 457, 39, 18, BLUE, true);
+  text(s, 'The agent sees Send in its screenshot. Android delivers the tap to Answer on the live screen.', 466, 388, 451, 101, 17, GRAY);
 
   s = slide(4, 'Illustrative shopping sequence based on Qian et al., Sections 6.2 and 7.3.2. Figure 2 shows a single tap.');
   const stages = [92, 228, 406, 542, 732, 868];
