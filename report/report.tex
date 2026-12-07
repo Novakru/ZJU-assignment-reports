@@ -3,51 +3,44 @@
 \begin{document}
 \makereadingtitle
 \begin{readingabstract}
-Qian et al.\ show that an Android GUI agent can plan a sensible action from a screenshot and still dispatch it to the wrong application. The gap between observing a screen and sending input lets an unprivileged app benefit from the authority of an agent that can act across apps. The evaluation distinguishes single-action rebinding, multi-step recovery, and agent-controlled confirmations. This report assesses those findings and proposes checks at the point of input dispatch.
+An Android agent can identify the right button and still tap the wrong one. Between reading a screenshot and sending input, the window that will receive the tap can change. Qian et al.\ call this change of target \emph{action rebinding}. Their experiments raise a practical question for Android: how long should a tap planned from a screenshot remain valid?
 \end{readingabstract}
 
-\section{Problem and contribution}
-An Android graphical user interface (GUI) agent reads the screen, infers a next action, and sends an input event. The three stages run at different times. A foreground app, window, or control may change between observation and execution, so a tap that was sensible on the earlier screen can land in a different context. Even a routine interruption, such as an incoming call, illustrates the mismatch \citep[Fig.~1 and Sec.~4]{qian2026}.
+\section{How a single tap changes targets}
+A user asks an agent to send a message to Alice. The agent sees the green SMS button and decides to tap it. Before the tap arrives, an incoming call replaces the message window. Android delivers the tap at the intended coordinates, which now belong to the answer button (Figure~\ref{fig:single}).
 
-The paper calls the underlying assumption \emph{visual atomicity}: the relevant screen context is expected to remain valid until the planned action takes effect. Its failure resembles a time-of-check to time-of-use (TOCTOU) race. Android still enforces each application's permissions. The security failure is that an agent with cross-application authority can cause a different app to exercise its legitimate capabilities outside the user's intended task.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/single-step.png}
+\captionof{figure}{The two phones on the right show the incoming call before and after the tap. The agent chose its target from the message screen on the left. Redrawn from Figure~1 of \citet{qian2026}.}\label{fig:single}
+\end{center}
 
-\section{Threat model and mechanism}
-The user authorizes a task and entrusts the agent with screen access and input dispatch. The adversary controls an installed app that needs no dangerous Android permissions in the paper's threat model. If a plan derived from one context is dispatched in another, the input can be applied to a control the user and agent did not select. The key mismatch is between the target assumed by the planner and the target that receives the event \citep[Secs.~3--6]{qian2026}.
+The call illustrates what the authors call \emph{visual atomicity}. The agent assumes the relevant screen state will hold until its action takes effect. The screenshot records what was visible at the time of check. The live window determines what receives the input at the time of use.
 
-For multi-step tasks, recovery behavior extends the problem: resuming after an unexpected transition can carry decisions from the old context into the new one. The authors also study an Intent Alignment Strategy (IAS), in which prior screen content makes a later confirmation appear consistent with the task. This matters because a model's judgment about plausibility and the user's authorization answer different questions.
+In the paper's threat model, the attacker controls an installed app with no dangerous Android permissions. That app can bring another window to the foreground. The agent already has permission to interact with both apps, so ordinary permission checks give Android little reason to question a tap that lands in the second one.
 
-\section{Reported evaluation}
-The authors evaluate six open-source Android GUI agents. They report 100\% single-action rebinding success in the tested setup. Multi-step recovery varies by agent, and the authors select target apps that retain state. Their confirmation experiment uses ten trials per condition for each of six agents \citep[Sec.~7 and Tables~1--2]{qian2026}.
+\section{What the single-step result measures}
+All six tested agents reached 100\% single-action rebinding success under the authors' conditions \citep[Sec.~7.3.1]{qian2026}. This measures whether one action reached the unintended target. Completing a longer task also depends on what the agent does after it finds itself in the wrong app.
 
-\begin{table}[!ht]
-\centering\small
-\caption{Selected outcomes reported in the paper}
-\begin{tabularx}{\linewidth}{@{}X r@{}}
-\toprule
-Outcome & Observation \\
-\midrule
-Single-action rebinding (six tested agents) & 100\% \\
-Multi-step auto-recovery (five agents in Table 1) & 45.7\%--100\% \\
-Confirmation accepted, generic context (Table 2) & 1/60 \\
-Confirmation accepted, intent-aligned context (Table 2) & 34/60 \\
-\bottomrule
-\end{tabularx}
-\par\vspace{3pt}
-{\footnotesize The last two counts sum the six per-agent rows. Auto-recovery is one stage of a multi-step chain and has a separate denominator.}
-\end{table}
+The six agents also share parts of their experimental setup. Where the framework allowed a choice, the authors used Qwen3-VL-Plus for reasoning. AutoGLM used AutoGLM-Phone-9B-Multilingual. This gives a useful comparison across frameworks, but leaves open how much of the variation comes from the model or from the framework around it.
 
 \newpage
-\section{Critical assessment}
-\textbf{Strength of the evidence.} Observing rebinding across six agent stacks supports the claim that the problem extends beyond a single implementation. The paper's most useful distinction is between a successful event, a successful recovery step, and eventual completion of a harmful workflow. The percentages describe those particular setups. The multi-step study selects apps that keep their screen state, and some agents share a reasoning model. Neither the variety of implementations nor the 100\% result supplies a population-wide rate for different devices, apps, and agents.
+\section{How a multi-step task continues}
+Suppose the user asks the agent to save “Hello!” in Notes. In Figure~\ref{fig:multi}, a misplaced tap adds an item to a shopping cart. The agent returns to Notes to finish typing. Meanwhile, the shopping app keeps the item. As the draft grows from one letter to a word, the order moves from cart to review to confirmation.
 
-\textbf{Interpreting confirmation.} The pooled counts in Table 2 summarize repeated trials on six agents for one confirmation task. They show a large change under that experimental condition. The agents and trials are grouped, so the aggregate should be read descriptively. A model may judge a dialog to fit a task because it trusts earlier screen content. A confirmation that the same model can accept on the user's behalf therefore provides weaker assurance than one bound to a user-visible action, recipient, or item.
+\begin{center}
+\includegraphics[width=\linewidth]{figures/multi-step.png}
+\captionof{figure}{A teaching example of repeated rebinding, based on Section~6.2 of \citet{qian2026}. The dots skip intervening rounds. Each return to Notes illustrates what the authors count as \emph{auto recovery}.}\label{fig:multi}
+\end{center}
 
-\section{Proposed defense and evaluation}
-I would attach a short-lived, system-issued context token to a planned action. It would identify the app and window, include a state version, and bind to an element identity where the platform exposes one. The input dispatcher would check the token when it commits the event and discard stale actions. A fresh observation would then be required before replanning. The check must cover the dispatch boundary: a separate preflight screenshot can itself become stale. Same-app changes also matter, so the package name alone is too coarse.
+Table~3 of the paper separates two events. For example, \emph{mobile-use} followed the on-screen cue every time (100\% carrier acceptance), yet returned to the starting app on its own only 45.7\% of the time. The authors selected target apps that retained their state. A shopping app that emptied its cart on every switch would break the sequence above.
 
-I would request independent user approval for irreversible operations and bind the approval to the specific operation and destination. On recovery, previously queued actions should expire. This keeps navigation recovery available while preventing an old plan from automatically acquiring authority over a newly displayed screen.
+\section{Confirmation and user intent}
+In a separate experiment, the same file-deletion prompt followed either a generic screen or a warning that the cache was full. Across six agents and ten trials per agent in each condition, approvals rose from 1/60 to 34/60 \citep[Fig.~7 and Table~4]{qian2026}. The warning gave the agent a reason to think deletion would help it finish the note. The user had authorized only the note.
 
-To test these proposals, I would inject benign context changes into a mock GUI harness and compare an unguarded dispatcher, an app-only check, and the proposed context-bound check. Trials would include unchanged screens, permitted app transitions, and same-app control replacements. I would report wrong-context dispatches, legitimate task completion, false cancellations, and added latency for each setting. This design would expose the tradeoff between a strict validity check and needless interruption of ordinary workflows.
+These pooled counts hide differences between agents. In the generic condition, mobile-use approved once in ten trials. With the cache warning it approved four times in ten, while AutoGLM approved all ten. The totals describe repeated decisions on this particular prompt. They give little basis for predicting how often an agent would approve a different request.
+
+\section{Proposed defense}
+I would have Android check the intended window and control when it delivers the tap. If either has changed, the agent should read the screen again. Checking the app name alone would miss a button replaced inside the same app. For a deletion, I would also ask the user to approve the specific files. I would test this with unchanged screens, incoming calls and buttons that move within the same app. Alongside the time added per action, I would measure both wrong-target taps prevented and legitimate taps cancelled during ordinary interruptions.
 
 \begingroup
 \setlength{\bibsep}{1pt}
