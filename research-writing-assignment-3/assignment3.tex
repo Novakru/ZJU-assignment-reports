@@ -1,0 +1,77 @@
+\documentclass[UTF8,11pt,a4paper,twoside,fontset=none,heading=false]{ctexart}
+\usepackage[left=23mm,right=23mm,top=16mm,bottom=21mm,includehead,headheight=14pt,headsep=6mm,footskip=12mm]{geometry}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont{SimSun}[BoldFont=SimHei]
+\setCJKsansfont{SimHei}
+\usepackage{amsmath,array,booktabs,enumitem,fancyhdr,hyperref,titlesec,xcolor}
+\definecolor{QiushiBlue}{RGB}{0,63,136}
+\definecolor{TextGray}{HTML}{555B66}
+\newcommand{\CourseAssignmentTitle}{2026秋季班：写作课程作业}
+\newcommand{\StudentName}{蒋佳豪}
+\newcommand{\StudentNumber}{22671064}
+\hypersetup{colorlinks=true,linkcolor=QiushiBlue,urlcolor=QiushiBlue,pdftitle={Confidence-Aware, Event-Triggered Recovery for Long-Horizon Robotic Manipulation in Dynamic Environments},pdfauthor={蒋佳豪（22671064）}}
+\titleformat{\section}{\rmfamily\bfseries\fontsize{14}{18}\selectfont\color{QiushiBlue}}{}{0pt}{}
+\titleformat{\subsection}{\rmfamily\bfseries\fontsize{12}{16}\selectfont\color{QiushiBlue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.7ex plus .5ex minus .2ex}{.6ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus .4ex minus .2ex}{.4ex}
+\setlist{itemsep=3pt,topsep=3pt}
+\linespread{1.1}
+\raggedbottom
+\setlength{\parindent}{1.6em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RO,RE]{\footnotesize\rmfamily\color{TextGray}\CourseAssignmentTitle}
+\fancyfoot[C]{\footnotesize\rmfamily\color{TextGray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\rmfamily\color{TextGray}\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+
+\begin{document}
+{\centering\fontsize{18}{24}\selectfont\CourseAssignmentTitle\par}
+\vspace{10pt}
+{\fontsize{11.5}{16}\selectfont
+课程名称：\textbf{科学研究与写作指导，开\ 课\ 号：1147}\par
+\textbf{开课院系：国际联合学院（海宁国际校区）ZJUI，学期：2026-2027学年秋冬学期}\par
+}
+\vspace{8pt}
+{\centering\StudentName（\StudentNumber）\quad 截止日期：2026年12月23日 23:59\par}
+\thispagestyle{plain}
+\vspace{10pt}
+{\centering\Large\bfseries Confidence-Aware, Event-Triggered Recovery for Long-Horizon Robotic Manipulation in Dynamic Environments\par}
+\vspace{8pt}
+\section*{Introduction}
+
+\subsection*{1. Background}
+Robots that interpret open-ended instructions must do more than map words to a single motion. A request such as preparing a drink requires the system to identify objects, sequence actions, monitor contact, and adapt when the scene changes. Unlike software agents, a physical robot acts under partial observation: an object may move, a grasp may fail, or an action may produce a different state from the one anticipated. These deviations can accumulate across long-horizon tasks, in which later actions depend on earlier outcomes. Reliable embodied intelligence therefore requires language-level planning to remain grounded in perception and action feasibility.
+
+\subsection*{2. State of the Art}
+Research has connected language models with robot capabilities through several complementary designs. SayCan grounds language-model plans in a robot’s available skills and their estimated affordances, reducing the chance that a plausible instruction is selected when the robot cannot execute it~[1]. Code as Policies uses language-generated programs that call perception and control APIs, allowing generated plans to incorporate feedback from the scene~[2]. RT-2 instead co-fine-tunes vision-language models with robot trajectories, producing action tokens directly and showing transfer of semantic knowledge to new objects and tasks~[3]. These directions establish language-conditioned planning and visuomotor control as viable routes, while exposing different trade-offs between modular skill composition and end-to-end action generation.
+
+Recent work has begun to integrate such capabilities into full embodied systems. ELLMER combines an LLM planner, a retrieved library of motion examples, and visual and force feedback; its robotic-arm demonstrations include multi-step kitchen tasks under scene changes~[4]. A newer ROS framework connects LLM agents to robot execution, supports alternative program or behaviour-tree modes, and adds skill acquisition and iterative refinement~[5]. Panda Act orchestrates language, visual, and auditory zero-shot modules for simulation and real-robot manipulation~[6]. At the control level, iterative policy refinement uses task descriptions, sensorimotor data, and performance feedback to improve continuous actions in benchmark control settings~[7]. Together, these studies broaden the available planning, perception, and control mechanisms. Yet they use different platforms and evaluation settings, and the presence of feedback or replanning alone does not show how reliably a system detects an incorrect intermediate state, selects a recovery action, and completes the remaining task.
+
+\clearpage
+\subsection*{3. Research Gap and Motivation}
+An unresolved problem is how to close that operational loop at explicit subtask boundaries. When a cup is displaced or an object is not grasped, the next action sequence can become invalid even if the language plan remains semantically coherent. Replanning on every observation is costly and may introduce unnecessary variation; replanning only after a failure is confirmed can allow errors to compound. This study asks whether a confidence-aware, event-triggered recovery mechanism can improve long-horizon task completion under controlled object relocation, partial occlusion, and grasp or contact perturbations. The mechanism will compare observed scene and contact cues against expected subtask outcomes, request grounded replanning only when a mismatch exceeds a defined threshold, and retain the verified state of completed steps when revising the remaining plan. The central hypothesis is that outcome verification combined with selective replanning will improve completion and recovery over open-loop planning and unverified reactive replanning, while limiting avoidable interventions.
+
+\subsection*{4. Main Contributions}
+The proposed study will make four contributions. First, it will define a task-state representation linking each high-level subtask to its preconditions, expected visual or contact outcomes, and confidence estimates. Second, it will develop an event-triggered recovery architecture that combines multimodal state checks with a bounded library of executable skills, grounding revised plans in the robot’s observed state. Third, it will specify a controlled evaluation across repeated long-horizon manipulation trials, comparing open-loop planning, fixed-interval replanning, and event-triggered recovery under matched perturbations. Fourth, it will assess end-to-end completion, successful recovery after disturbance, failure location, recovery latency, and intervention count, and confidence calibration, so task reliability and recovery cost can be examined together. The evaluation will clarify when feedback-driven replanning is useful and which disturbance types remain difficult.
+
+\noindent\textit{Introduction word count: 640 (including section headings; excluding title and references).}\par\vspace{4pt}
+\section*{References}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=3pt,topsep=3pt]
+\item Ahn, M., et al. Do As I Can, Not As I Say: Grounding Language in Robotic Affordances. In \emph{Proceedings of the 6th Conference on Robot Learning}, PMLR 205, 287--318 (2023). \href{https://proceedings.mlr.press/v205/ichter23a.html}{Proceedings page}.
+\item Liang, J., Huang, W., Xia, F., Xu, P., Hausman, K., Ichter, B., Florence, P. \& Zeng, A. Code as Policies: Language Model Programs for Embodied Control. In \emph{2023 IEEE International Conference on Robotics and Automation}, 9493--9500. \href{https://doi.org/10.1109/ICRA48891.2023.10160591}{doi:10.1109/ICRA48891.2023.10160591}.
+\item Zitkovich, B., et al. RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. In \emph{Proceedings of the 7th Conference on Robot Learning}, PMLR 229, 2165--2183 (2023). \href{https://proceedings.mlr.press/v229/zitkovich23a.html}{Proceedings page}.
+\item Mon-Williams, R., Li, G., Long, R., Du, W. \& Lucas, C. G. Embodied large language models enable robots to complete complex tasks in unpredictable environments. \emph{Nature Machine Intelligence} 7(4), 592--601 (2025). \href{https://doi.org/10.1038/s42256-025-01005-x}{doi:10.1038/s42256-025-01005-x}.
+\item Mower, C. E., et al. A robot operating system framework for using large language models in embodied AI. \emph{Nature Machine Intelligence} 8(3), 313--325 (2026). \href{https://doi.org/10.1038/s42256-026-01186-z}{doi:10.1038/s42256-026-01186-z}.
+\item Li, Y., Jiang, P., Chai, C., Zhang, X., et al. A framework for robotic manipulation tasks based on multiple zero shot models. \emph{Scientific Reports} 15, 31141 (2025). \href{https://doi.org/10.1038/s41598-025-17015-z}{doi:10.1038/s41598-025-17015-z}.
+\item Carvalho, J. T. \& Nolfi, S. Sensory-motor control with large language models via iterative policy refinement. \emph{Scientific Reports} 16, 13575 (2026). \href{https://doi.org/10.1038/s41598-026-42091-0}{doi:10.1038/s41598-026-42091-0}.
+\end{enumerate}
+\end{document}
