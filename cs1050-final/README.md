@@ -1,27 +1,32 @@
-# Source-Linked Memory for Personalized Dialogue
+# When Did It Happen? Reading Long-Term Dialogue Memory
 
-Open [the five-page report](output/report.pdf). The technical report is based on [Novakru/ZJU-assignment-reports](https://github.com/Novakru/ZJU-assignment-reports), zju-tech-report at 83e4ea2. Keep its sibling assets directory alongside this folder. The team member list has been left blank. Set ReportAuthors and change ReportAuthorPlacement to front in report.tex when ready.
+[English technical report](output/report.pdf) · [中文实验复核](output/chinese.pdf)
 
-## Rebuild locally
+## Rebuild
 
-From cs1050-final, run the following twice with TeX Live and TeX Gyre Termes installed. The vector figures are included, so this step requires neither MATLAB nor network access.
+This folder uses the ZJUI technical-report preamble and horizontal mark from [Novakru/ZJU-assignment-reports](https://github.com/Novakru/ZJU-assignment-reports) at 83e4ea2. Keep the sibling zju-tech-report/assets folder. No names were supplied. Set ReportAuthors and change ReportAuthorPlacement to front when adding authors.
+
+On Windows, run ./rebuild.ps1 for typesetting or ./rebuild.ps1 -Redraw to regenerate the full set. Run python check_results.py to check counts, paired effects, flow data and the cost estimate using the standard library.
+
+Use TeX Live 2025 with TeX Gyre Termes, Arial and Fandol. From this directory run each of the following twice. The source archive includes vector PDFs, so neither the API nor MATLAB is required for typesetting.
 
     xelatex -output-directory=output -interaction=nonstopmode -halt-on-error report.tex
+    xelatex -output-directory=output -interaction=nonstopmode -halt-on-error chinese.tex
 
-Regenerate the five quantitative figures with MATLAB R2025a by running draw_figures in this folder. For the workflow diagram open figures/framework.drawio in diagrams.net Desktop, then export a cropped PDF with a four-point border. Labels in this diagram and prose in report.tex are tied to the December 19 run. Recheck them against the CSV files if the data change.
+To redraw the figures, run memory_plots in MATLAB R2025a. It reads local CSVs. Compile framework.tex with XeLaTeX, copying output/framework.pdf to figures/architecture.pdf. Labels on the architecture drawing refer to LongMemEval question 0db4c65d. A change of data also requires revisiting the captions, result paragraphs and tables. The previous edition and its draw.io source are available at commit 286d508.
 
-## Data and interpretation
+## Reproduction
 
-Experiment code lives in parisvacation/CS1050, local branch codex/memory-evidence at 96bc0e2. The original plan and run directions are research/GOAL.md and research/README.md. The report branch is separate. No API credentials, conversation dumps or paid calls are required to typeset the report.
+The experiment lives on codex/memory-evidence in parisvacation/CS1050. Its research/OPEN_PLAN.md records the scope change and the final evaluation plan at 77d518c. research/README.md documents the cache replay and data columns. The report worktree is separate from the experiment worktree. No credentials, conversation transcripts or caches are needed for this report. The released open_items.csv records IDs, verdicts, method, reader, prompt length, reply length and session coverage. Analysis in open_pairs.csv uses 10,000 paired bootstrap draws with seed 1050 and sample percentiles. The offline checker verifies observed counts and means. It does not reassess the grader or regenerate percentile intervals.
 
-- summary.csv and by_type.csv include development. Filter to test and the main reader for the primary result.
-- paired.csv records matched wins, losses, ties and bootstrap intervals. Use whole-user resampling for PersonaMem. The item test treats items as independent.
-- topics.csv, users.csv and trace.csv supply the category plots, user effects and example ranks. Trace labels 1 and 2 identify the August and November sessions. Zero denotes other sessions.
-- old_matched.csv uses common successful questions only. Eight earlier open-question runs failed. Keep the denominator of 92 separate from 100.
-- same_questions.csv and replication.csv provide the three-reader checks on the common sample. ledger.csv contains estimated usage. Provider billing can differ.
+- summary.csv, paired.csv, topics.csv and users.csv cover the first experiment. For primary choices use test, personamem and DeepSeek-V4.1-Flash.
+- open_summary.csv contains the updated open-answer results. S, D and SD denote the new A, B and A+B. A, B and AB in older files and revisit refer to the first version. SC applies calendar presentation to A's existing ten hits. SD12 caps the new joint system at twelve.
+- open_pairs.csv stores question-level paired differences and uncertainty. open_flow.csv is the underlying table for the flow chart. readers.csv is the matched new sample across readers.
+- The old diagnostic sets revisit and common have 100 and 92 questions. Field removal uses the 46 historical temporal questions in common. Fresh is the prespecified evaluation. Disjoint omits questions sharing an annotated session ID with an earlier item. Cached uses only available fact comparisons.
+- ledger.csv is the original cost snapshot. cumulative.csv includes both rounds, retries and reservations. Do not add these two ledgers together.
 
-## Visual references
+## Illustration references
 
-The overall structure follows the [ACL 2023 award list](https://2023.aclweb.org/program/best_papers/) as a reading shortlist. The matrix and trajectory charts adapt [Tang et al., Figure 6](https://aclanthology.org/2023.acl-long.310.pdf#page=7) and [Feng et al., Figure 2](https://aclanthology.org/2023.acl-long.656.pdf#page=5). The figures use original data, with paired counts beside percentages, common axes across readers, direct labels and redundant shape or sign cues.
+The visual organization draws on the [A-MEM architecture](https://arxiv.org/pdf/2502.12110#page=3) and the index, retrieval and reader distinctions in [LongMemEval](https://arxiv.org/abs/2410.10813). The diagram is original TikZ artwork. Message snippets are paraphrased, and the calendar values are taken from the actual reading example.
 
-Practical references include [Principles of Beautiful Figures](https://www.youtube.com/watch?v=i-HAjex6VtM), [Nature Portfolio](https://www.youtube.com/watch?v=iQh63DH9H5w), and [Ten Simple Rules for Better Figures](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1003833). The tool choice also considered [Capterra reviews](https://www.capterra.com/diagram-software/). Popularity was a selection signal, not a global ranking.
+The plots use native MATLAB objects with fixed physical dimensions. The practical references were [Gramm](https://github.com/piermorel/gramm) for aligned facets, [MATLAB Plot Cheat Sheet](https://github.com/slandarer/MATLAB-PLOT-CHEAT-SHEET) for marks and [Slandarer's Sankey example](https://www.mathworks.com/matlabcentral/fileexchange/128679-sankey-plot) for flow geometry. The plotting code has no third-party runtime dependency. The earlier edition used the [ACL 2023 award list](https://2023.aclweb.org/program/best_papers/) as a shortlist and looked at [Tang et al.](https://aclanthology.org/2023.acl-long.310.pdf#page=7) and [Feng et al.](https://aclanthology.org/2023.acl-long.656.pdf#page=5).

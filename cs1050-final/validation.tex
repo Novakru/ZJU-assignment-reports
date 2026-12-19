@@ -1,0 +1,33 @@
+\section{Validation on 79 new questions}
+\lead{The revised system corrects 24 answers and loses two.} The question pool contains 67 temporal problems and only 12 updates. It gives more weight to time reasoning than the evenly balanced diagnostic set. We compare methods within each pool. The similarity between 86.0\% on the earlier questions and 84.8\% here does not measure a change in generalization.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Updates /12 & Time /67 & Total /79 & Accuracy & Input tokens\\\midrule
+Raw &9&36&45&56.96\%&1,527\\
+A \quad Source links &11&34&45&56.96\%&966\\
+B \quad Hybrid + calendar &\textbf{12}&52&64&81.01\%&4,114\\
+A+B &11&\textbf{56}&\textbf{67}&\textbf{84.81\%}&2,302\\\midrule
+A + calendar, ten &12&48&60&75.95\%&1,095\\
+A+B, twelve &11&55&66&83.54\%&1,280\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\plotpage{effects}{Paired accuracy changes with 95\% percentile intervals. We resample users for choices and questions for open answers. Each comparison uses 10,000 resamples. The vertical line at zero denotes no net change.}
+
+\subsection{What the two switches contribute}
+B adds 22 correct answers to A on net. A adds three to B, with six repairs and three regressions. This second gain is 3.80 percentage points [$-3.80$, 11.39]. Relative to B, A also cuts mean input by 44\% because the filter removes long assistant responses. A by itself changes the verdict on 20 questions, ten in each direction. Its two extra correct updates offset two fewer correct time answers.
+
+\lead{Calendar control.} Keeping A's ten selected fragments while reordering them and changing the date representation and reader instructions increases the score from 45 to 60. Adding hybrid ranking and broadening the evidence to 24 reaches 67. This comparison supports a role for presentation and reading instructions. It cannot separate their effects.
+
+\lead{Length control.} Twelve fragments save 1,022 input tokens on average and lose just one correct answer in aggregate. The full and short runs disagree on correctness for eleven questions. The full version wins six and loses five, for a difference of 1.27 points [$-7.59$, 10.13]. The short version is a reasonable deployment candidate when context is expensive.
+
+\subsection{Does the earlier fact advantage persist?}
+Five histories failed during fact extraction, all on temporal questions. On the 74 shared IDs, the joint system scores 63 (85.14\%) and Fact RAG 50 (67.57\%). The joint method repairs 15 errors and introduces two, gaining 17.57 points [8.11, 28.38]. This result applies to the successful subset. Fact RAG remains cheaper to read at 544 input tokens on average.
+
+Excluding two new IDs that share an annotated answer session with an earlier question leaves 66 of 77 correct for A+B, 44 for Raw, 44 for A and 63 for B. Shared background conversations can still occur.
+
+\newpage
+\section{Does the result transfer to other readers?}
+\input{readers-text.tex}

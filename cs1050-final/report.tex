@@ -20,7 +20,7 @@
   citecolor=ReportBlue,
   urlcolor=ReportBlue,
   pdfauthor={CS1050},
-  pdftitle={Source-Linked Memory for Personalized Dialogue}
+  pdftitle={When Did It Happen? Reading Long-Term Dialogue Memory}
 }
 
 % Choose `report` or `paper`; the title label, author block, and running header
@@ -30,8 +30,8 @@
 \newcommand{\ReportAuthorPlacement}{back}
 
 % Replace these fields with the report's metadata.
-\newcommand{\ReportTitle}{Source-Linked Memory for Personalized Dialogue}
-\newcommand{\ReportShortTitle}{Source-Linked Memory for Personalized Dialogue}
+\newcommand{\ReportTitle}{When Did It Happen? Reading Long-Term Dialogue Memory}
+\newcommand{\ReportShortTitle}{Reading Long-Term Dialogue Memory}
 \newcommand{\ReportShortAuthors}{}
 \newcommand{\ReportAuthors}{}
 \newcommand{\ReportLabName}{}
@@ -41,7 +41,7 @@
 \newcommand{\ReportNumber}{CS1050}
 \newcommand{\ReportDate}{December 19, 2026}
 \newcommand{\ReportContact}{}
-\newcommand{\ReportKeywords}{conversational memory, evidence retrieval, paired ablation}
+\newcommand{\ReportKeywords}{dialogue memory, temporal reasoning, ablation studies}
 % Default to the ZJUI horizontal mark. Keep the existing macro name compatible.
 \newcommand{\ZJULogo}{../zju-tech-report/assets/zjui-horizontal-color.pdf}
 \newcommand{\LabLogo}{assets/lab-logo.png}
@@ -90,7 +90,7 @@
   {\thesubsection}{0.65em}{}
 \titlespacing*{\section}{0pt}{1.8ex plus 0.5ex minus 0.2ex}{0.7ex}
 \titlespacing*{\subsection}{0pt}{1.3ex plus 0.4ex minus 0.2ex}{0.5ex}
-\captionsetup{font=small,labelfont=bf,skip=5pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,skip=5pt}
 \setlist{itemsep=2pt,topsep=4pt}
 % Keep the English body close to the compact 10pt/11.5pt report rhythm.
 \linespread{1.04}
@@ -145,7 +145,7 @@
   {\centering\rmfamily\bfseries\fontsize{12}{14}\selectfont\color{ReportBlue}Abstract\par}
   \vspace{3pt}
   {\small
-    When a user changes a routine, several older messages can outweigh a single update. We test two changes to a dense retriever that keeps the original dialogue. One links replies to user statements. The other combines semantic and lexical ranks with task-specific cues. On 484 held-out PersonaMem questions, the combination corrects 36 answers and breaks 11, raising accuracy from 67.98\% to 73.14\%. Matching the evidence length reduces the gain to 2.89 percentage points. On 100 LongMemEval questions, links alone perform best among the four variants. An earlier fact index beats the combination on the 92 open questions where both pipelines run successfully. The value of retaining dialogue depends on the question format and the available context.\par}
+    A retriever can find both conversations needed to compute a time interval and still leave the reader unable to answer. We investigate this failure in a dialogue memory system. On 484 held-out PersonaMem questions, linking replies to user statements and combining lexical and dense ranks raises accuracy from 68.0\% to 73.1\%. On an earlier open-answer sample, a compact fact index beats our first system by ten answers. The entire net difference comes from temporal reasoning. We revise the system to retain user statements and put dates on a common scale. The revision draws level with the fact index on 92 revisited questions. \input{abstract-result.tex}\par}
   \vspace{4pt}
   {\footnotesize\textbf{Date:} \ReportDate\par
   \iffrontauthorblock
@@ -185,121 +185,99 @@
 \makezjutitle
 
 
-\section{When the right topic retrieves the wrong answer}
-A user attends yoga twice a week in August. In November the user reports going three times a week. Asked how often the user goes, a model reading the ten most similar fragments answers twice. Nine of those fragments come from August. The answer sounds plausible because the retriever has found ample evidence for a routine that has since changed.
 
-\plotpage{trace}{A LongMemEval question from the evaluation set. Each tile represents one retrieved fragment in rank order. Message 189 records the new frequency. The two rows use the same history and answer model.}
+\section{Two dates in the evidence, no interval in the answer}
+A user asks how much time passed between finishing a novel and attending a library event. The first system retrieves messages 301 and 419, yet reports insufficient information. In the revised input, December 28 and January 15 also appear as days 8,397 and 8,415. The reader subtracts the two values and answers 18 days.
 
-\section{What should a memory system preserve?}
-A reply often repeats a question's vocabulary while the preceding user message contains the actual constraint. A system that retains the reply can lose track of who said what. A fact extractor can resolve that ambiguity, but shortening the conversation may also remove a reason or condition that distinguishes two plausible answers.
+\plotpage{architecture}{Revised open-answer pipeline. The example paraphrases LongMemEval question \texttt{0db4c65d}. A links replies to their sources. B ranks and dates the selected evidence. The reader performs the arithmetic.}
 
-We test whether lightweight links and a different ranking rule can recover that context. Starting from raw retrieval gives each module a demanding baseline. We then compare the four variants with the project's earlier fact pipeline on the same questions. This second comparison matters because a win over raw retrieval alone would miss the strongest open-question result.
+The systems differ in several ways. We also supply the revised calendar to the same ten user fragments and test a shorter twelve-fragment version to measure how much the extra context buys.
 
 \newpage
-\section{Two interventions on the same dialogue}
-We cut each visible message into non-overlapping fragments of up to 1,200 characters. Raw ranks them by the dot product of normalized BGE-small-en-v1.5 CLS embeddings with the query embedding. The reader sees ten fragments. A adds a source pointer during indexing. B changes the ranking rule. Crossing the two switches gives Raw, A, B and A+B.
+\section{Design and evaluation}
+\lead{Common baseline.} Raw splits visible messages into non-overlapping fragments of at most 1,200 characters. It ranks normalized BGE-small-en-v1.5 CLS embeddings by their dot product with the question embedding and returns the top ten. Each record identifies the speaker, position and report date when available. We keep the original conversation cutoff for every question.
 
-\plotpage{framework}{The yoga example, with paraphrased messages and schematic scoring cues. The right column gives observed ranks of the update. A link stays within a session. The reader is fixed across conditions.}
+\subsection{A \quad Retain the user's own statement}
+At indexing time we link an assistant reply to the preceding user turn within the same session. On multiple choice, when a selected reply lacks its source in the top ten, we append up to two sentences (340 characters) from that source. The ten ranks stay fixed.
 
-\subsection{A \quad Link a reply to the user statement it follows}
-For each reply we store a pointer to the closest preceding user turn in the same session. In multiple choice, if the source is missing from the retrieved set, we attach up to two sentences (340 characters) of that statement to the reply. This preserves all ten ranks. For open questions we instead promote the source itself. A user fragment can inherit its reply's dense score less 0.018. We add 0.04 to user scores and subtract 0.045 from assistant scores. With lexical retrieval enabled, a source can also inherit 78\% of the reply's lexical score.
+For open questions we apply the link before the final selection. A user fragment can inherit a reply's dense score minus 0.018 or 78\% of its lexical score, whenever this improves the corresponding match. Only user statements are eligible after this step. The rule avoids reading a suggestion as a user decision. It would also discard information supplied only by an assistant, so we limit our evaluation to user updates and time reasoning.
 
-\subsection{B \quad Combine ranks and limit repeated evidence}
-Following \href{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}{reciprocal rank fusion}, let $R(r)=21/(20+r)$ for one-based rank $r$. For multiple choice we use
-\[
- S=0.48R(r_{\rm dense})+0.22R(r_{\rm question})+0.30R(r_{\rm options}).
-\]
-The two lexical lists use BM25 on the question and the union of all four visible options, respectively. We strip option labels. The retriever never sees the correct option or category. All readers see the same choices. Only B uses them to search.
+\subsection{B \quad Combine ranks and expose time}
+Let $R(r)=21/(20+r)$ for one-based rank $r$, a scaled form of \href{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}{reciprocal rank fusion} (Cormack, Clarke and B{\"u}ttcher, 2009). We use ranks from dense similarity $d$ and BM25 lexical matches to the question $q$. The choice version also searches the union of words across all four options $o$, ignoring option letters and order.
+\begin{align*}
+S_{\mathrm{choice}}&=0.48R(d)+0.22R(q)+0.30R(o),\\
+S_{\mathrm{open}}&=0.67R(d)+0.33R(q).
+\end{align*}
+Open retrieval falls back to dense ranking without a lexical match. We sort the best 24 fragments by conversation position and add the weekday and number of days since January 1, 2000 to each report and to the question date. The reader receives instructions to compare event dates, respect prior states and exclude the start day when measuring elapsed time. The reader still has to interpret expressions such as \textit{last Friday}.
 
-Open questions have no options. We combine dense and lexical ranks with weights 0.67 and 0.33, falling back to dense rank when there is no lexical match. For questions about the current state, a pattern match activates a recency bonus of up to 0.13. From the top 50 we greedily select ten fragments. Each selection penalizes cosine similarity above 0.55 by 0.20 times the excess and costs later candidates from that session 0.09 for cross-session queries or 0.035 otherwise.
-
-\subsection{Selection and evaluation}
-We developed on 105 \href{https://arxiv.org/abs/2504.14225}{PersonaMem-32K} questions from four users and 20 \href{https://arxiv.org/abs/2410.10813}{LongMemEval} questions. An early combination fell from 80 to 72 correct on the first set. The final combination reached 82, one fewer than B alone. We fixed the settings before testing on 16 other users and 100 separate open questions, evenly split between updates and time reasoning. We excluded abstention items. Open splits separate question IDs and may share history.
-
-DeepSeek-V4.1-Flash answered at temperature zero with thinking disabled. We checked choice labels directly. For open responses, gpt-6.1-terra applied the benchmark's question-specific grading prompts. A and B denote families of rules with different implementations across formats. Each ablation measures the whole switch within one format.
-
-\lead{Primary comparison.} We specified A+B versus Raw before scoring the held-out sets. We treat comparisons between modules, subgroup analyses and subsequent length controls as exploratory. The number of independent users limits the precision of the choice results.
-
-\newpage
-\section{Held-out results}
-\lead{The strongest configuration changes with the task.} A+B gains 25 correct choices over Raw. For open questions A alone gains eight, and adding B gives back four of those gains in aggregate. Token counts measure the average input to the answer model, excluding indexing and grading.
-
+\subsection{What each comparison estimates}
 \begin{center}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrl@{}}
 \toprule
-&\multicolumn{3}{c}{PersonaMem-32K \quad 484 questions}&\multicolumn{3}{c}{LongMemEval \quad 100 questions}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Method & Correct & Accuracy & Tokens & Correct & Accuracy & Tokens\\\midrule
-Raw &329&67.98\%&2,100&72&72\%&1,606\\
-A \quad Source links &341&70.45\%&2,213&\textbf{80}&\textbf{80\%}&1,116\\
-B \quad Hybrid ranking &347&71.69\%&2,156&78&78\%&1,610\\
-A+B &\textbf{354}&\textbf{73.14\%}&2,300&76&76\%&1,170\\\bottomrule
+Open method & Eligible fragments & Search & Limit & Presentation\\\midrule
+Raw & All speakers & Dense & 10 & Ranked\\
+A & User sources & Dense & 10 & Ranked\\
+B & All speakers & Hybrid & 24 & Calendar\\
+A+B & User sources & Hybrid & 24 & Calendar\\\midrule
+A + calendar & User sources & Dense & 10 & Calendar\\
+A+B, shorter & User sources & Hybrid & 12 & Calendar\\\bottomrule
 \end{tabular*}
 \end{center}
-\plotpage{intervals}{Paired accuracy differences in percentage points. The 95\% percentile intervals use 10,000 bootstrap samples of whole users for PersonaMem and questions for LongMemEval (seed 1050).}
+A and B each change a group of operations. The last two rows check whether calendar instructions improve reading on A's selected set and how much performance changes with the number of fragments. The two benchmarks use different implementations of each idea.
 
-On PersonaMem the extra gain of A+B over A is 2.69 points [$-0.21$, 5.48] and over B is 1.45 [$-0.43$, 3.06]. Both intervals include zero. We cannot establish that both modules are needed. On LongMemEval, A+B fixes 12 errors and introduces eight, giving a four-point gain [$-5$, 13].
+\subsection{Question splits and scoring}
+We developed on 105 \href{https://arxiv.org/abs/2504.14225}{PersonaMem-32K} questions (Jiang et al., 2025) from four users and held out 484 questions from 16 others. For \href{https://arxiv.org/abs/2410.10813}{LongMemEval-S} (Wu et al., 2024), we developed on 20 questions and used 100 more to diagnose the first system. The remaining 79 non-abstention IDs in the two categories form our final check. The retriever receives no category, gold option, evidence tag or reference answer.
 
-\plotpage{tasks}{Accuracy by question type and net change in correct answers. The right panel counts questions, so a large swing in a small category contributes only its actual number of answers to the overall difference.}
+DeepSeek-V4.1-Flash answered at temperature zero with thinking disabled. We score choices by exact option and use gpt-6.1-terra with the benchmark prompts for open answers. The temporal grader allows one-unit discrepancies in durations and can accept sufficient intermediate steps. Its scores can overstate exact arithmetic accuracy.
 
-\lead{Updates and dates diverge.} The combined system answers 47 of 50 update questions correctly, up from 42. On time reasoning it drops from 30 to 29. The overall open-question gain comes entirely from updates.
-
-\newpage
-\section{How much of the gain survives a tighter budget?}
-The choice reader receives about 200 extra input tokens with A+B. For each question we therefore take Raw's total evidence length in characters and shorten the ten A+B fragments proportionally when they exceed that allowance. Average prompt length falls to 2,117 tokens, close to Raw's 2,100. Characters are an approximate control because the tokenizer splits different text differently.
-
-\plotpage{budget}{Variation across held-out users and the effect of limiting evidence length on PersonaMem. The No option search condition also removes the options from retrieval. The reader still sees the four options.}
-
-Eleven users improve, two tie and three lose accuracy. The capped system answers 343 questions correctly, a gain of 2.89 points [$-1.40$, 7.21]. Removing options from the capped search leaves 341 correct. The two systems disagree on correctness 44 times, with 23 wins and 21 losses for option expansion. The two-answer margin hides substantial churn. Truncation can itself discard a critical phrase, so this control cannot isolate the exact contribution of extra context.
-
-\section{The earlier fact index wins on open questions}
-The original project extracts facts from sessions. Its writing module compares a proposed record with up to three candidates before adding, updating, merging or ignoring it. Its retrieval module uses a model to plan temporal queries and blends semantic and time scores. We reran these variants with the same answer model, using structured output for extraction and planning. The earlier classroom screenshots lack a common question manifest, so we keep those percentages out of the comparison.
-
-\begin{center}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-&\multicolumn{2}{c}{PersonaMem ($n=484$)}&\multicolumn{2}{c}{LongMemEval ($n=92$)}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Matched system & Correct & Accuracy & Correct & Accuracy\\\midrule
-Raw &329&67.98\%&65&70.65\%\\
-Fact RAG &308&63.64\%&\textbf{79}&\textbf{85.87\%}\\
-Fact + writing &300&61.98\%&77&83.70\%\\
-Fact + retrieval &299&61.78\%&74&80.43\%\\
-Fact + both &297&61.36\%&77&83.70\%\\\midrule
-A &341&70.45\%&73&79.35\%\\
-B &347&71.69\%&70&76.09\%\\
-A+B &\textbf{354}&\textbf{73.14\%}&69&75.00\%\\\bottomrule
-\end{tabular*}
-\end{center}
-Six provider errors (HTTP 400) and two invalid outputs prevented the earlier pipeline from completing eight open questions. We remove those questions from every row here. The excluded cases may be systematically harder. On the common subset Fact RAG beats A+B by ten answers. On choices it trails by 46.
-
-\subsection{Finding evidence still leaves a reasoning problem}
-On the 50 temporal questions, Raw retrieves a fragment of every annotated answer-bearing turn in 34 cases. A+B reaches 41, yet loses one correct answer overall. In one history, an activity changed from weekly to fortnightly. The reader treated the newer schedule as the earlier one. A useful next test would supply both dates in order and check whether the reader can assign each frequency to its period.
+We froze the revised method before scoring the 79 new questions. A pilot that asked a model to write a separate timeline completed only 17 of 20 joint runs. The single-pass system avoids this extra generation step. We count incomplete primary runs as errors.
 
 \newpage
-\section{Does the direction persist with another reader?}
-We held 120 choice questions and 30 open questions fixed across three readers (sampling seed 187). The main reader's entries are a subset of the preceding evaluation. Each arrow starts at that reader's own Raw result. Its endpoint reports the change from switching to A+B on exactly the same questions.
-
-\plotpage{transfer}{Accuracy and answer-prompt length on matched questions. Upward displacement indicates more correct answers. A leftward shift means the model received fewer input tokens. Scales are shared across panels.}
+\section{Personalized choices}
+\lead{The combined system fixes 36 mistakes and introduces 11.} Across 484 questions this leaves 130 errors, down from 155. The improvement is 5.17 percentage points with a 95\% bootstrap interval of [1.78, 8.41]. We resample whole users 10,000 times with seed 1050 so that a user's questions stay together.
 
 \begin{center}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-&\multicolumn{4}{c}{Choices out of 120}&\multicolumn{4}{c}{Open answers out of 30}\\
-\cmidrule(lr){2-5}\cmidrule(l){6-9}
-Reader &Raw&A&B&A+B&Raw&A&B&A+B\\\midrule
-DeepSeek-V4.1-Flash &75&\textbf{79}&78&78&25&\textbf{27}&26&26\\
-DeepSeek-V4-Flash &81&83&83&\textbf{86}&22&\textbf{24}&19&23\\
-GPT-4o mini &63&63&\textbf{67}&66&22&\textbf{26}&23&\textbf{26}\\\bottomrule
+Method & Correct & Accuracy & Fixed & Lost & Mean input tokens\\\midrule
+Raw &329&67.98\%&--&--&2,100\\
+A \quad Source links &341&70.45\%&19&7&2,213\\
+B \quad Hybrid ranking &347&71.69\%&31&13&2,156\\
+A+B &\textbf{354}&\textbf{73.14\%}&36&11&2,300\\\midrule
+A+B, character cap &343&70.87\%&34&20&2,117\\
+Cap without option search &341&70.45\%&29&17&2,111\\\bottomrule
 \end{tabular*}
 \end{center}
-The combination beats Raw in all six comparisons. For both DeepSeek readers the open-question difference is just one answer. The two readers share a model family, the questions overlap across readers, and one judge grades all open responses. These comparisons give a limited check on portability. They provide little evidence for a universal choice of modules.
 
-\section{Implications for a course prototype}
-For multiple choice with room for longer prompts, we would keep linked dialogue and hybrid ranking. Under a strict context limit we would benchmark B alone against the capped system. For open questions we would retain the fact index when preprocessing is affordable and test source links alone as the lightweight alternative. A future comparison should count indexing cost over repeated queries and use independent human grading for ambiguous dates.
+\plotpage{people}{Left, accuracy for each of the 16 users. Two users lie on the equality line. Right, the change within each category. Net counts measure the additional correct answers. An unchanged pair is shown as a circle.}
 
-\lead{Reproduction.} The accompanying tables preserve counts, paired differences, subgroup results and request usage. The complete run cost an estimated CNY 48.11 including development and the earlier pipeline. We used \href{https://www.greatrouter.com/pricing}{provider rates} and a planning conversion of CNY 8 per USD, with a reserve for failures. Actual billing may differ.
+\subsection{Why a high baseline still leaves useful work}
+Raw can search the conversation and choose among four visible responses. It already answers 71 of 78 questions about reasons behind an update. Searching related options may surface a similar but irrelevant explanation. The combined system loses two answers in that category. Its largest gain comes from tracking preference changes, where it goes from 77 to 87 correct out of 115.
 
-{\small\color{TextGray}\textbf{Design references.} The category matrix and trajectory panels adapt the visual conventions of \href{https://aclanthology.org/2023.acl-long.310/}{Tang et al.} and \href{https://aclanthology.org/2023.acl-long.656/}{Feng et al.} (ACL 2023). All plotted measurements come from this project.}
+\subsection{How much is due to extra text?}
+We cap total evidence characters at Raw's length for each question, trimming all ten fragments proportionally when needed. The gain falls to 2.89 points [$-1.40$, 7.21]. Character matching approximates the token budget and can remove a critical clause. Searching without options under this same cap loses only two further answers in aggregate. The two capped runs disagree on correctness 44 times.
+
+Adding A to B gains 1.45 points [$-0.43$, 3.06]. Adding B to A gains 2.69 points [$-0.21$, 5.48]. The combined point estimate is highest, but both intervals include zero. These data establish the clearest improvement against Raw.
+
+\subsection{What happened to the original project?}
+On these same 484 questions, Fact RAG scores 308. Adding the original writing module scores 300, the original retrieval module 299, and both 297. These reconstructions use a common reader and structured extraction. The earlier classroom screenshots lack question IDs, so their percentages cannot be compared directly with this table.
+
+\newpage
+\section{Why the fact index won on open questions}
+The earlier Fact RAG rewrites conversations as short, self-contained statements, sometimes with a separate event date. Our first combined method promoted user turns and penalized repeated sessions. On 92 common questions Fact RAG led 79 to 69. The two methods tied on updates at 43 of 46. On time reasoning the fact index led 36 to 26.
+
+\plotpage{diagnosis}{Matched comparison on 92 questions. Six provider errors and two invalid outputs affected the earlier pipeline. All rows exclude the same eight questions. Input tokens exclude fact extraction and grading.}
+
+\lead{A retrieval miss explains only part of the gap.} Fact RAG retrieves every annotated session for 43 of the 46 time questions. The first combination does so for 42. A session hit can still omit the critical turn. The first system uses the word \textit{insufficient} in 12 temporal responses, compared with four for Fact RAG. This lexical diagnostic does not classify all refusals.
+
+\lead{Removing the date field leaves average accuracy unchanged.} The field is present in 41 of 46 temporal inputs. We suppress it while keeping the ranked facts and reader prompt identical. Two answers improve and two deteriorate, leaving 36 correct. Some sentences already contain dates. Concise event descriptions and less distracting context remain plausible explanations, but the field alone cannot explain the original difference.
+
+\plotpage{flows}{Paired outcomes after revision. Blue counts remain correct, gray counts remain incorrect, green bands show fixes and orange bands show losses. Panel a uses all 100 revisited questions. Panel b uses the 92 common IDs.}
+
+\lead{Where the revision helps.} On the diagnostic sample Raw, A, B and A+B score 72, 78, 81 and 86 out of 100. Versus the first combination, time reasoning rises from 29 to 41 and updates fall from 47 to 45. On the 92 common questions the revision and Fact RAG tie, yet 14 verdicts differ. Fact RAG uses about one quarter as many answer-input tokens. Its extraction cost is paid earlier.
+
+\lead{A counterexample.} Asked about a sports event two weeks earlier, the revision selects a triathlon with an explicit date. The expected event was a company charity soccer tournament. In this case a precise date makes the wrong event look convincing. The interval example on page 1 and this failure illustrate why date arithmetic and event selection need separate checks.
+
+\newpage
+\input{validation.tex}
 \end{document}
-

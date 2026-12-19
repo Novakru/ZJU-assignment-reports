@@ -1,0 +1,111 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Arial}
+\setmainfont{TeX Gyre Termes}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds}
+\definecolor{ink}{HTML}{202D44}
+\definecolor{indigo}{HTML}{4258AA}
+\definecolor{pool}{HTML}{E9EEFC}
+\definecolor{jade}{HTML}{14776E}
+\definecolor{leaf}{HTML}{DDF3EB}
+\definecolor{amber}{HTML}{AF512A}
+\definecolor{honey}{HTML}{FCEAD2}
+\definecolor{gray}{HTML}{58677E}
+\definecolor{rule}{HTML}{B6C2D5}
+\definecolor{fog}{HTML}{F5F7FA}
+\newcommand{\ff}[1]{\sffamily\fontsize{#1}{#1}\selectfont}
+\newcommand{\head}[1]{\rmfamily\fontsize{11}{12}\selectfont\bfseries #1}
+\newcommand{\atxt}[4]{\node[anchor=west,text=#3] at (#1,#2) {#4};}
+\newcommand{\daypage}[5]{
+\begin{scope}[shift={(#1,#2)}]
+\draw[fill=white,draw=#3,rounded corners=2pt] (0,0) rectangle (31,30);
+\fill[#3,rounded corners=1.5pt] (0,0) rectangle (31,10);
+
+\foreach \a in {6,25}{\draw[ink,line width=1.25pt] (\a,-2)--(\a,2);}
+\node[white] at (15.5,5.6) {\ff{7.2}\bfseries #4};
+\node[#3] at (15.5,20.5) {\rmfamily\bfseries\fontsize{16}{16}\selectfont #5};
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,draw=ink,text=ink,line cap=round,line join=round,
+every node/.style={inner sep=0pt,font=\ff{8.3}},
+arr/.style={-{Stealth[length=4pt,width=4pt]},line width=.85pt},
+link/.style={draw=indigo,line width=1pt,-{Stealth[length=4pt,width=4pt]}},
+box/.style={rounded corners=3pt,line width=.65pt}]
+% Indexing and reading are separate operations.
+\fill[pool!67,rounded corners=6pt] (0,0) rectangle (202,153);
+\fill[leaf!60,rounded corners=6pt] (216,0) rectangle (463,153);
+\foreach \x/\c/\letter in {14/indigo/A,230/jade/B}{
+\fill[\c] (\x,14) circle (8);
+\node[white] at (\x,14) {\ff{9}\bfseries \letter};}
+\atxt{27}{14}{ink}{\head{Link replies to their sources}}
+\atxt{243}{14}{ink}{\head{Retrieve and order the evidence}}
+% Original hand-drawn user and assistant glyphs
+\foreach \y in {43,105}{
+\begin{scope}[shift={(20,\y)}]
+\draw[fill=honey,line width=.8pt] (0,-3) circle(5.1);
+\draw[fill=indigo] (-8,9) .. controls (-8,-1) and (8,-1) .. (8,9) -- cycle;
+\fill[ink] (-5,-4) .. controls (-4,-12) and (4,-10) .. (5,-4) -- (0,-6) -- cycle;
+\end{scope}}
+\draw[fill=white,box] (12,67) rectangle (28,79);
+\foreach \x in {17,23}{\fill[ink] (\x,73) circle(1.2);}
+\draw (20,67)--(20,64);\fill[ink] (20,64) circle(1.1);
+\foreach \y/\num/\msg in {43/301/Finished the book today.,105/419/Attended a reading today.}{
+\draw[fill=white,draw=indigo!65,box] (35,\y-12) rectangle (166,\y+12);
+\atxt{40}{\y}{indigo}{\ff{7.6}\bfseries \num}
+\atxt{59}{\y}{ink}{\ff{8.1}\msg}}
+\draw[fill=fog,draw=rule,box] (35,63) rectangle (166,83);
+\atxt{40}{73}{gray}{\ff{7.6}\bfseries 302}
+\atxt{59}{73}{gray}{\itshape Assistant reply}
+\foreach \j in {0,1,2}{\fill[gray!70] (145+5*\j,73) circle(1.1);}
+\draw[link,rounded corners=4pt] (188,52)--(188,43)--(166,43);
+\draw[draw=indigo,line width=1pt,rounded corners=4pt] (166,73)--(188,73)--(188,64);
+\node[text=indigo] at (188,58){\ff{7.3}\bfseries link};
+\foreach \x in {45,51,57}{\fill[gray] (\x,89) circle(.8);}
+\draw[draw=indigo!55,dashed] (10,125)--(192,125);
+\atxt{11}{138}{indigo}{\ff{8}\bfseries Pool scores}
+\atxt{78}{138}{ink}{Return user text only}
+% Hand-drawn stacked document index
+\draw[arr] (202,72)--(215,72);
+\draw[fill=white,draw=jade,box] (230,38) rectangle (260,66);
+\draw[fill=white,draw=jade,box] (227,41) rectangle (257,69);
+\draw[fill=white,draw=jade,box] (224,44) rectangle (254,72);
+\foreach \y/\l in {50/15,55/19,60/12,65/17}{\draw[jade,line width=1.1pt] (229,\y)--++(\l,0);}
+\node at (242,83) {\ff{7.5}Sources};
+\foreach \y/\label/\wt/\col in {40/Dense/.67/indigo,73/BM25/.33/amber}{
+\draw[fill=white,draw=\col!70,box] (278,\y-11) rectangle (346,\y+11);
+\atxt{283}{\y}{ink}{\bfseries \label}
+\node[\col] at (334,\y) {\ff{8.2}\bfseries \wt};
+\draw[arr,rounded corners=3pt] (261,55)--(269,55)--(269,\y)--(277,\y);
+\draw[arr,rounded corners=3pt] (346,\y)--(357,\y)--(357,56)--(367,56);}
+\draw[fill=white,draw=jade,line width=1pt] (379,56) circle(11);
+\draw[jade,line width=1.3pt] (383,52)--(383,50)--(374,50)--(379,56)--(374,62)--(384,62)--(384,60);
+\node at (379,78){\ff{7.5}Rank fusion};
+\draw[arr] (391,56)--(408,56);
+\foreach \j/\l in {0/34,1/30,2/24,3/18,4/11}{\fill[jade!85!white] (412,38+7*\j) rectangle ++(\l,4);}
+\node at (430,78) {\ff{7.5}\bfseries Top 24};
+\draw[draw=jade!60,dashed] (225,93)--(454,93);
+\draw[arr,rounded corners=3pt] (449,55)--(456,55)--(456,99)--(232,99)--(232,119)--(243,119);
+\draw[arr,jade,line width=1pt] (243,119)--(450,119);
+\foreach \x/\lab/\n in {262/28 Dec/301,345/15 Jan/419,426/10 Feb/Query}{
+\draw[fill=white,draw=jade,line width=1.2pt] (\x,119) circle (3);
+\node[jade] at (\x,109) {\bfseries \n};
+\node at (\x,131) {\ff{8}\lab};}
+\node[gray] at (341,145){\ff{7.6}Chronological order with weekday and day index};
+% Lower strip
+\atxt{0}{170}{ink}{\head{How many days passed between finishing the book and attending the reading?}}
+\draw[rule] (0,181)--(463,181);
+\daypage{4}{193}{indigo}{DEC}{28}
+\atxt{43}{199}{ink}{\bfseries Finished reading}
+\atxt{43}{215}{gray}{Wed\enspace$\cdot$\enspace Day 8,397}
+\draw[arr,gray] (121,208)--(143,208);
+\daypage{151}{193}{jade}{JAN}{15}
+\atxt{190}{199}{ink}{\bfseries Attended event}
+\atxt{190}{215}{gray}{Sun\enspace$\cdot$\enspace Day 8,415}
+\draw[arr,gray] (267,208)--(289,208);
+\draw[box,draw=ink,fill=fog] (295,190) rectangle (367,226);
+\node at (331,200){\ff{8}\bfseries Reader};
+\node at (331,215){\ff{8.4}8,415 $-$ 8,397};
+\draw[arr] (367,208)--(387,208);
+\node[amber] at (427,207){\rmfamily\bfseries\fontsize{19}{19}\selectfont 18 days};
+\end{tikzpicture}
+\end{document}
