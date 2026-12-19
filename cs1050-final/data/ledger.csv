@@ -1,0 +1,17 @@
+﻿model,purpose,status,requests,input,output,cny,seconds
+DeepSeek-V4-Flash,probe,ok,1,11,2,0.000017,2.403471
+DeepSeek-V4-Flash,qa,ok,600,1227306,5774,1.387516,2411.332290
+DeepSeek-V4.1-Flash,extract,400,1,0,0,0.025901,0.000000
+DeepSeek-V4.1-Flash,extract,400-GR_CONTENT_POLICY_VIOLATION,5,0,0,0.115486,0.000000
+DeepSeek-V4.1-Flash,extract,502,1,0,0,0.025766,0.000000
+DeepSeek-V4.1-Flash,extract,ok,7096,13846408,961880,21.232714,21965.491546
+DeepSeek-V4.1-Flash,extract,truncated,1,2459,3072,0.017696,8.136613
+DeepSeek-V4.1-Flash,plan,ok,492,113998,7541,0.172994,1324.116619
+DeepSeek-V4.1-Flash,qa,ok,6519,10602306,57236,12.997500,16490.650901
+DeepSeek-V4.1-Flash,update,ok,2549,5750117,345328,8.557715,6894.765826
+GLM-5.3-Flash,probe,400,1,0,0,0.000726,0.000000
+gpt-4o-mini,probe,ok,1,13,1,0.000020,2.816786
+gpt-4o-mini,qa,ok,599,1208024,5807,1.477502,1987.221022
+gpt-6.1-terra,judge,empty,1,0,0,0.014776,0.000000
+gpt-6.1-terra,judge,ok,986,194539,10427,1.973392,3045.886862
+gpt-6.1-terra,judge,truncated,21,4606,1920,0.113648,85.950724

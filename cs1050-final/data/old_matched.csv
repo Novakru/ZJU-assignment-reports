@@ -1,0 +1,17 @@
+﻿benchmark,n,method,hits,accuracy
+longmemeval,92,raw,65,0.706522
+longmemeval,92,A,73,0.793478
+longmemeval,92,B,70,0.760870
+longmemeval,92,AB,69,0.750000
+longmemeval,92,fact,79,0.858696
+longmemeval,92,writing,77,0.836957
+longmemeval,92,retrieval,74,0.804348
+longmemeval,92,original,77,0.836957
+personamem,484,raw,329,0.679752
+personamem,484,A,341,0.704545
+personamem,484,B,347,0.716942
+personamem,484,AB,354,0.731405
+personamem,484,fact,308,0.636364
+personamem,484,writing,300,0.619835
+personamem,484,retrieval,299,0.617769
+personamem,484,original,297,0.613636
