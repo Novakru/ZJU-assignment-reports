@@ -1,20 +1,20 @@
-{\zihao{2}\bfseries\color{ink}补测五个模型后，结果还成立吗？}\par
-\lead{开放问答。}固定同一组 79 道新题，每个回答模型测四种方法。表中为百分比，加粗表示每行最高分。增益为联合方法减去原始检索的百分点。失败数统计四组共 316 次尝试中缺少判分的次数，计作未答对。
-\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+{\zihao{2}\bfseries\color{ink}九个模型的开放题与七个模型的选择题}\par
+\lead{开放问答。}固定同一组 79 道新题，每个回答模型测四种方法。表中为百分比，加粗表示每行最高分。增益为联合方法减去原始检索的百分点。缺失判分计错，末行失败数为合计。
+\begin{center}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 模型 & Raw & 仅 A & 仅 B & A+B & 增益 & 失败数\\\midrule
 \csname @@input\endcsname open-accuracy.tex
 \bottomrule\end{tabular*}\end{center}
 \input{cn-open-findings.tex}
 \topic{只比较四组都完整的开放题}
-\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{center}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 模型 & 共同题数 & Raw & 仅 A & 仅 B & A+B\\\midrule
 \csname @@input\endcsname open-complete.tex
 \bottomrule\end{tabular*}\end{center}
 上表是正确题数。各模型缺失的题不完全相同，因此只适合在同一行比较。
 \topic{PersonaMem 同一批 120 道选择题}
-\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{center}\footnotesize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 模型 & Raw & 仅 A & 仅 B & A+B & 增益 & 失败数\\\midrule
 \csname @@input\endcsname choice-accuracy.tex

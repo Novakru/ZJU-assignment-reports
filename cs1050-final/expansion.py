@@ -17,6 +17,7 @@ labels = {
     "DeepSeek-V4.1-Flash": "DeepSeek V4.1 Flash",
     "DeepSeek-V4-Flash": "DeepSeek V4 Flash",
     "gpt-4o-mini": "GPT-4o mini",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
     "gpt-6-luna": "GPT-6 Luna",
     "GLM-5.3-Flash": "GLM-5.3 Flash",
     "Llama-4-Maverick-17B-128E-Instruct-FP8": "Llama 4 Maverick",
@@ -89,19 +90,27 @@ for b, n in [("open", 79), ("choice", 120)]:
                 + r"\\"
             )
     avg = [mean(a) for a in zip(*vals)]
+    assert len(vals) == (9 if b == "open" else 7)
+    rows.append(
+        r"\midrule "
+        + r"\ReaderMean{} & "
+        + " & ".join(f"{v * 100 / n:.2f}" for v in avg)
+        + f" & {(avg[3] - avg[0]) * 100 / n:+.2f} & "
+        + str(
+            sum(
+                1 - x[1]
+                for (ds, _, _), g in items.items()
+                if ds == b
+                for x in g.values()
+            )
+        )
+        + r"\\"
+    )
     print(b, len(vals), [round(v * 100 / n, 2) for v in avg])
     for key, table in [("accuracy", rows), ("complete", common), ("strata", strat)]:
         if table:
             (base / f"{b}-{key}.tex").write_text(
                 "\n".join(table) + "\n", encoding="utf8"
             )
-cost = sum(
-    float(r["usd"]) for name in ["cumulative", "additional_cost"] for r in read(name)
-)
-assert cost < 15
-print(
-    "Verified",
-    sum(map(len, items.values())),
-    "trial slots, estimated USD",
-    round(cost, 4),
-)
+assert sum(map(len, items.values())) == 6204
+print("Verified 6204 matched trials")

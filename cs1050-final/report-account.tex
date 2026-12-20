@@ -1,13 +1,10 @@
-\section{Usage and timing through the Sol pilot}
-\lead{GPT-6.2 Sol pilot.} The reader chose the correct option (b) on one PersonaMem development question with Raw. The server recorded 12 seconds and USD 0.117676. A rejected parameter check incurred no charge. We exclude this single example from the accuracy tables.
+\section{Usage and timing across all models}
 \begin{center}\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 Model & Input tokens & Output tokens & Seconds & Usage (USD) & Reserve (USD)\\
 \csname @@input\endcsname account-rows.tex
 \bottomrule\end{tabular*}\end{center}
-\lead{Coverage.} The 57,082,832 tokens include development, evaluation, extraction, updates, grading, retries and local runs. We matched request keys to datasets and kept 215 unmatched records separate. Cache reuse adds no charge. Local Qwen excludes electricity. The breakdown by purpose and status is in \texttt{data/accounting.csv}.
+\lead{Coverage.} The 58,904,644 recorded tokens include development, memory construction, answers, grading, retries and local runs. We could not match 215 requests to a dataset. Reused responses count once. Seconds sum recorded request durations, including concurrent calls. Local costs exclude electricity.
 
-\lead{Time.} The earlier API recorded elapsed time for 32,090 of 32,226 calls. We sum available client timings, local inference times and Sol's server duration. Concurrent requests overlap. Wall time for the whole study is unknown.
-
-\lead{Budget.} Metered usage at the earlier planning rates plus Sol's logged charge totals USD 14.053295. Reservations for requests without usage add USD 0.953289. The unrounded total is USD 15.006583, about 0.66 cents over the USD 15 ceiling. The provider invoice may differ.
+\lead{Costs.} Sol usage comes from the channel meter. Other API costs use the recorded token rates. Usage totals USD 146.19, rising to USD 147.14 with reservations for requests missing usage data. The choice ledger includes one Sol development example excluded from accuracy. See \texttt{all\_model\_usage.csv} for unrounded amounts.

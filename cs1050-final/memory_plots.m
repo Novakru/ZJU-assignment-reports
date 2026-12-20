@@ -1,6 +1,7 @@
-function memory_plots
+function memory_plots(mode)
 % All geometry in physical points, paper width 166 mm.
 base=fileparts(mfilename('fullpath')); old=pwd; cleanup=onCleanup(@()cd(old));cd(base);
+if nargin>0 && strcmp(mode,"readers"); readers; return; end
 flowplot; heterogeneity; diagnosis;
 if isfile('data/readers.csv'); readers; intervals; end
 end
@@ -168,39 +169,37 @@ end
 
 
 function readers
-T=source('readers'); f=sheet(178); c=colors;
-mods=["fresh","flash","mini"];names={'DeepSeek-V4.1-Flash','DeepSeek-V4-Flash','GPT-4o mini'};
-groups=["raw","S","D","SD"]; labels={'Raw','A','B','A+B'}; cc=[c.gray;c.blue;c.red;c.green];
-lo=max(0,10*floor((min(T.acc)-4)/10));hi=min(100,10*ceil((max(T.acc)+4)/10));yy=@(v)136-100*(v-lo)/(hi-lo);
-for j=1:3
- x=29+(j-1)*149;heading(x-9,8,char(96+j),names{j})
- for a=lo:10:hi
-    last=x;
-  for z=1:4
-   val=T.acc(T.sample==mods(j)&T.method==groups(z));
-   if abs(yy(a)-(yy(val)-10))<6
-    center=x+10+34*(z-1);if center-11>last;stroke([last center-11],[yy(a) yy(a)],c.grid,.45);end
-    last=center+11;
+T=source('expanded'); f=sheet(184); c=colors;
+mods=["DeepSeek-V4.1-Flash","DeepSeek-V4-Flash","gpt-4o-mini","gpt-6.2-sol","gpt-6-luna","GLM-5.3-Flash","Llama-4-Maverick-17B-128E-Instruct-FP8","Kimi-K2.6","gemini-4-hydrogen"];
+names=["DeepSeek V4.1 Flash","DeepSeek V4 Flash","GPT-4o mini","GPT-6.2 Sol","GPT-6 Luna","GLM-5.3 Flash","Llama 4 Maverick","Kimi K2.6","Gemini 4 Hydrogen"];
+methods=["raw","A","B","AB"]; labs=["Raw","A","B","A+B"];
+ds=["open","choice"]; titles=["LongMemEval-S   /   79","PersonaMem   /   120"];
+for i=1:9
+ txt(2,41+16.2*(i-1),names(i),8.3,c.ink);
+end
+for j=1:2
+ x=95+(j-1)*191;
+ heading(x,8,char(96+j),titles(j))
+ for k=1:4
+  xx=x+(k-1)*45;
+  txt(xx+22,24,labs(k),8.4,c.gray,'bold','center');
+  for i=1:9
+   y=41+16.2*(i-1);
+   g=T(T.dataset==ds(j)&T.model==mods(i)&T.category=="all"&T.method==methods(k),:);
+   if isempty(g)
+    txt(xx+22,y,'¡ª',8,c.gray,'normal','center');continue
    end
+   v=100*g.hits/g.n;
+   a=min(1,max(0,(v-45)/50));
+   card(xx,y-7.6,44,15.2,(1-a)*[.97 .98 .99]+a*[.01 .36 .37],0);
+   col=c.ink;if a>.57;col=[1 1 1];end
+   txt(xx+22,y,sprintf('%.1f',v),8.4,col,'bold','center');
   end
-  if last<x+122;stroke([last x+122],[yy(a) yy(a)],c.grid,.45);end
-  if j==1;txt(x-5,yy(a),num2str(a),7.3,c.gray,'normal','right');end
- end
- for i=1:4
-  r=T(T.sample==mods(j)&T.method==groups(i),:);
-  xx=x+10+34*(i-1); y=yy(r.acc);
-  if i==1;base=y;line([x x+122],[base base],'Color',c.gray,'LineStyle','--','LineWidth',.75);end
-  if i~=1;stroke([xx xx],[base y],cc(i,:),2);end
-  mark(xx,y,4.3,cc(i,:),1+(i==4)*2);
-  txt(xx,y-10,sprintf('%.1f',r.acc),8.1,cc(i,:),'bold','center')
-  txt(xx,149,labels{i},8.3,c.ink,'bold','center')
-  txt(xx,164,sprintf('%d',r.hits),8.2,c.gray,'normal','center')
  end
 end
-txt(6,84,'Accuracy (%)',8.4,c.ink,'normal','center',90)
-txt(1,164,'Hits',7.5,c.gray,'bold')
 finish(f,'readers')
 end
+
 function intervals
 c=colors; f=sheet(164);T=source('open_pairs');P=source('paired');
 T=T(T.sample=="fresh"&T.category=="all",:);

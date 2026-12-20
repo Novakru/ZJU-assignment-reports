@@ -1,4 +1,4 @@
-"""Check matched trials, timing and token counts and build the two Sol appendices."""
+"""Check Sol against the merged trials and rebuild timing and cost tables."""
 
 from pathlib import Path
 from collections import defaultdict
@@ -22,63 +22,23 @@ assert len(items) == 796
 methods = ["raw", "A", "B", "AB"]
 
 
-def pct(h, n):
-    return f"{h}/{n} ({100 * h / n:.1f}\\%)"
+merged = {
+    (r["dataset"], r["id"], r["method"]): r for r in old if r["model"] == "gpt-6.2-sol"
+}
+assert len(merged) == len(items)
+for r in items:
+    v = merged[r["dataset"], r["id"], r["method"]]
+    assert (r["category"], r["hit"], r["valid"]) == (
+        v["category"],
+        v["hit"],
+        v["completed"],
+    )
 
 
 def row(vals):
     return " & ".join(map(str, vals)) + r"\\"
 
 
-scores = []
-effects = []
-for ds, n in [("open", 79), ("choice", 120)]:
-    expected = {
-        (x["id"], x["category"], x["method"]) for x in old if x["dataset"] == ds
-    }
-    subset = [x for x in items if x["dataset"] == ds]
-    assert len(expected) == len(subset) == n * 4
-    assert {(x["id"], x["category"], x["method"]) for x in subset} == expected
-    by = defaultdict(dict)
-    for x in subset:
-        by[x["method"]][x["id"]] = int(x["hit"])
-    for k in methods:
-        assert set(by[k]) == set(by["raw"])
-    for cat, label in (
-        [
-            ("all", "LongMemEval-S"),
-            ("temporal-reasoning", "Time"),
-            ("knowledge-update", "Updates"),
-        ]
-        if ds == "open"
-        else [("all", "PersonaMem")]
-    ):
-        ids = {x["id"] for x in subset if cat == "all" or x["category"] == cat}
-        hits = [sum(by[k][i] for i in ids) for k in methods]
-        scores.append(row([label] + [pct(h, len(ids)) for h in hits]))
-        print(label, hits)
-    for a, b in [("raw", "AB"), ("B", "AB"), ("A", "AB")]:
-        delta = [by[b][i] - by[a][i] for i in by[a]]
-        effects.append(
-            row(
-                [
-                    "Open" if ds == "open" else "Choice",
-                    ("Raw" if a == "raw" else a) + r" $\to$ A+B",
-                    delta.count(1),
-                    delta.count(-1),
-                    delta.count(0),
-                    f"{100 * sum(delta) / n:+.2f}",
-                ]
-            )
-        )
-
-
-def write(n, lines):
-    (root / ("sol-" + n + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf8")
-
-
-write("scores", scores)
-write("effects", effects)
 timing = []
 for u in usage:
     s = u["stage"]
@@ -116,7 +76,7 @@ for u in usage:
             ]
         )
     )
-write("timing", timing)
+(root / "sol-timing.tex").write_text("\n".join(timing) + "\n", encoding="utf8")
 print("Invalid", sum(x["valid"] == "0" for x in items))
 print("USD", sum(float(u["usd"]) for u in usage))
 
@@ -129,38 +89,6 @@ usd = total("usd")
 tokens = int(total("input") + total("output"))
 mins = max(float(u["end_offset"]) for u in usage) / 60
 print(tokens, mins, total("seconds"))
-write(
-    "total-en",
-    [
-        f"This replication used {tokens:,} tokens in {mins:.2f} minutes elapsed and cost an estimated USD {usd:.6f}. Including all prior work, we recorded {57082832 + tokens:,} tokens and USD {14.05329465 + usd:.6f} in estimated usage. With prior reservations the total is USD {15.00658324 + usd:.6f}. The earlier budget applied through the pilot only."
-    ],
-)
-write(
-    "total-cn",
-    [
-        f"本轮共 {tokens:,} 个 token，并行实耗 {mins:.2f} 分钟，估算费用 {usd:.6f} 美元。计入前期实验后，共 {57082832 + tokens:,} 个 token，用量费用估计 {14.05329465 + usd:.6f} 美元，含历史预留合计 {15.00658324 + usd:.6f} 美元。本轮已解除原预算上限。"
-    ],
-)
-
-averages = []
-for ds, n, count in [("open", 79, 9), ("choice", 120, 7)]:
-    prior = [r for r in old if r["dataset"] == ds]
-    assert len(set(r["model"] for r in prior)) == count - 1
-    group = prior + [r for r in items if r["dataset"] == ds]
-    assert len(group) == n * count * 4
-    av = [
-        100 * sum(int(x["hit"]) for x in group if x["method"] == m) / (n * count)
-        for m in methods
-    ]
-    averages.append(
-        row(
-            ["LongMemEval-S" if ds == "open" else "PersonaMem", count]
-            + [f"{v:.2f}" for v in av]
-            + [f"{av[3] - av[0]:+.2f}"]
-        )
-    )
-write("means", averages)
-
 # Combined model and dataset ledger. Include the development pilot exactly once.
 groups = defaultdict(lambda: [0, 0, 0, 0.0, 0.0, 0.0])
 for r in read("accounting") + usage:

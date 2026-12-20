@@ -31,20 +31,11 @@ The visual organization draws on the [A-MEM architecture](https://arxiv.org/pdf/
 
 The plots use native MATLAB objects with fixed physical dimensions. The practical references were [Gramm](https://github.com/piermorel/gramm) for aligned facets, [MATLAB Plot Cheat Sheet](https://github.com/slandarer/MATLAB-PLOT-CHEAT-SHEET) for marks and [Slandarer's Sankey example](https://www.mathworks.com/matlabcentral/fileexchange/128679-sankey-plot) for flow geometry. The plotting code has no third-party runtime dependency. The earlier edition used the [ACL 2023 award list](https://2023.aclweb.org/program/best_papers/) as a shortlist and looked at [Tang et al.](https://aclanthology.org/2023.acl-long.310.pdf#page=7) and [Feng et al.](https://aclanthology.org/2023.acl-long.656.pdf#page=5).
 
-## Five additional readers
 
-See pp. 7–8 of the English PDF and p. 4 of the Chinese PDF. Run python expansion.py before ./rebuild.ps1 to verify the 5,408 matched trial slots and regenerate the supplementary tables. The export includes the three original readers. The 120 choice questions are a subset of the original 484. Use expanded_items.csv for per-question checks and expanded.csv for category and method totals. Missing verdicts count as misses in the main comparison. Common counts use the intersection of completed IDs within each reader.
+## Integrated reader comparisons
 
-The USD 9.11 estimate from check_results.py covers the original rounds. Add additional_cost.csv once to cumulative.csv for USD 14.89 including reservations. See the [experiment scripts](https://github.com/parisvacation/CS1050/tree/4156c7a/research) for model settings and batch definitions.
+The tables and MATLAB figure use data/expanded.csv and data/expanded_items.csv. These include GPT-6.2 Sol in the same four conditions as every other reader. There are 9 readers on 79 open questions and 7 readers on 120 matched choices, or 6,204 trials. The separate 484-question analysis uses one reader. The older readers.csv is retained for auditing the initial three runs only.
 
-## Accounting and timing
+Run python expansion.py, python sol.py and python accounting.py in that order, then ./rebuild.ps1. To refresh only the cross-reader figure, run matlab -batch "memory_plots('readers')" before typesetting. The English comparison is on pages 6–8 and the Chinese comparison is on pages 3–4. Both end with a consolidated ledger.
 
-Run python accounting.py before typesetting to regenerate account-rows.tex from data/accounting.csv. See English page 9 or Chinese page 5. This supersedes the earlier cost snapshots. Only the Sol development check used the new endpoint. All earlier attribution used cached records. Timings sum overlapping calls and exclude missing durations. No raw chat payloads or credentials are required for the public tables.
-
-## Full GPT-6.2 Sol replication
-
-See English page 10 and Chinese page 6. Run python sol.py after accounting.py to verify the matched sets and generate the Sol tables and data/all_model_usage.csv. This combined file already includes all earlier rows, the development pilot, the full Sol run and separate GPT-6.1 Terra grading. The earlier accounting page remains a snapshot through the pilot.
-
-- sol_items.csv contains question-level hits and timings. No prompts, answers or credentials are published.
-- sol_calls.csv records client request durations, status and token counts including retries. Each stage uses zero-based trial indices, ordered as in the corresponding dataset in sol_items.csv.
-- sol_usage.csv reports stage totals and start/end offsets in seconds from the first batch. Choice generation and grading overlap. Only Sol uses channel quota, and Terra costs are estimated from token counts.
+The combined data/all_model_usage.csv includes the earlier data/accounting.csv and the full Sol and Terra usage from data/sol_usage.csv. The pilot appears once. Do not sum the combined file with its inputs. The older check_results.py checks only the original snapshots. Per-call latencies are in sol_calls.csv. Concurrent durations overlap. The choice batch and grading overlap, so end-to-end time uses the last end offset.

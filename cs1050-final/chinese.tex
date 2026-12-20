@@ -14,6 +14,7 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\topic}[1]{\par\vspace{6pt}{\color{zju}\bfseries\zihao{4}#1}\par}
 \newcommand{\lead}[1]{\textbf{\color{green}#1}\enspace}
+\newcommand{\ReaderMean}{\textbf{均值}}
 \begin{document}
 {\zihao{2}\bfseries\color{ink}找到了两段对话，为什么还会答错？}\par
 \lead{先看一道真实错题。}用户问读完小说到参加图书馆活动隔了几天。初版已经找到消息 301 和 419，却回答“信息不足”。新版为每条记录补上星期和连续日序。模型用 8,415 减去 8,397，得到正确的 18 天。
@@ -45,5 +46,5 @@ PersonaMem 有四个可见选项。A 在回复旁补上缺失的用户原话，B
 \input{cn-results.tex}
 \newpage\input{cn-extension.tex}
 \newpage\input{chinese-account.tex}
-\newpage\input{chinese-sol.tex}
+
 \end{document}

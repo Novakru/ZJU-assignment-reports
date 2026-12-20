@@ -1,7 +1,6 @@
-We reran the four primary conditions on the same 79 IDs using DeepSeek-V4-Flash and GPT-4o mini. Only the answering model changes. All graders use the same question-specific prompts. These comparisons reuse questions, so the three sets of results are dependent.
+We tested nine readers on 79 open questions and seven on 120 choices. Each comparison holds the question IDs fixed. The same Terra grader scores open answers. Choices use the reference option. Repeated answers to the same question are dependent.
 
-\plotpage{readers}{Matched question sets and common vertical scale. The gray line denotes each reader's Raw result. Numbers above the points are percentages. Counts underneath show how many of the 79 questions were correct.}
-
+\plotpage{readers}{Accuracy in percent. Darker cells indicate higher accuracy on the same scale in both panels. Dashes mark readers without a full choice run.}
 \input{transfer-result.tex}
 
 \subsection{Limits of the evidence}
@@ -19,4 +18,3 @@ Jiang et al., \href{https://arxiv.org/abs/2504.14225}{Know Me, Respond to Me} (2
 Wu et al., \href{https://arxiv.org/abs/2410.10813}{LongMemEval} (2024).
 Cormack, Clarke and B{\"u}ttcher, \href{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}{Reciprocal Rank Fusion} (2009).
 The schematic draws on the organization of \href{https://arxiv.org/abs/2502.12110}{A-MEM}. The flow design follows \href{https://www.mathworks.com/matlabcentral/fileexchange/128679-sankey-plot}{Slandarer's MATLAB example}.}
-\par{\small\color{TextGray}\textbf{Replay check.} Four new questions per reader produce identical Raw and A prompts. Concurrent calls sometimes differ in wording. All twelve pairs agree on correctness. The offline audit matches each stored answer to its own request and judge result.}
