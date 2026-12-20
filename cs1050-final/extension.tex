@@ -1,0 +1,43 @@
+\section{Five additional readers on the same questions}
+\lead{Protocol.} We added GPT-6 Luna, GLM-5.3-Flash, Llama 4 Maverick 17B 128E Instruct FP8, Kimi-K2.6 and Gemini 4 Hydrogen. All five passed a ten-question development check after transport adjustments. The same stored dialogue, evidence selection, answer instructions and gpt-6.1-terra grader were used for all 79 questions. Output limits and reasoning controls vary across providers.
+
+\subsection{LongMemEval-S, 79 questions per reader}
+\begin{center}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Reader & Raw & A & B & A+B & Gain (pp) & Failed\\\midrule
+\csname @@input\endcsname open-accuracy.tex
+\bottomrule\end{tabular*}\end{center}
+Accuracy is in percent. Gain compares A+B with Raw. Failed counts missing verdicts across all four conditions (316 attempts). We count them as misses. Bold marks the highest score for each reader, including ties.
+\input{open-findings.tex}
+
+\subsection{Sensitivity to missing responses}
+\begin{center}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Reader & Common IDs & Raw & A & B & A+B\\\midrule
+\csname @@input\endcsname open-complete.tex
+\bottomrule\end{tabular*}\end{center}
+This table counts correct answers on IDs with a verdict in all four conditions for the same reader. Excluding failures can change the question mix. Use the first table to compare readers.
+
+\subsection{Which task benefits most?}
+\begin{center}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Updates /12}&\multicolumn{2}{c}{Time reasoning /67}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Reader & Raw & A+B & Raw & A+B\\\midrule
+\csname @@input\endcsname open-strata.tex
+\bottomrule\end{tabular*}\end{center}
+The test set contains over five times as many time questions as updates. These are repeated measurements on one question pool with one automatic judge. They cannot establish the same ranking for other task mixtures.
+
+\newpage
+\section{PersonaMem replication and cost}
+The choice replication uses the original seed-187 subset of 120 questions. The main study on page 3 uses all 484, so only this table should be used for matched comparisons across readers. We score the returned option directly.
+\begin{center}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Reader & Raw & A & B & A+B & Gain (pp) & Failed\\\midrule
+\csname @@input\endcsname choice-accuracy.tex
+\bottomrule\end{tabular*}\end{center}
+\input{choice-findings.tex}
+
+\subsection{Reproduction}
+The CSV files \texttt{expanded.csv} and \texttt{expanded\_items.csv} include per-category summaries and question-level verdicts, respectively. Each trial has a completion indicator. The offline script \texttt{expansion.py} checks denominators, matched pairs, correct answers and the cumulative budget before regenerating the tables.
+\input{billing.tex}

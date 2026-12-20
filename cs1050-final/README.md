@@ -30,3 +30,9 @@ The experiment lives on codex/memory-evidence in parisvacation/CS1050. Its resea
 The visual organization draws on the [A-MEM architecture](https://arxiv.org/pdf/2502.12110#page=3) and the index, retrieval and reader distinctions in [LongMemEval](https://arxiv.org/abs/2410.10813). The diagram is original TikZ artwork. Message snippets are paraphrased, and the calendar values are taken from the actual reading example.
 
 The plots use native MATLAB objects with fixed physical dimensions. The practical references were [Gramm](https://github.com/piermorel/gramm) for aligned facets, [MATLAB Plot Cheat Sheet](https://github.com/slandarer/MATLAB-PLOT-CHEAT-SHEET) for marks and [Slandarer's Sankey example](https://www.mathworks.com/matlabcentral/fileexchange/128679-sankey-plot) for flow geometry. The plotting code has no third-party runtime dependency. The earlier edition used the [ACL 2023 award list](https://2023.aclweb.org/program/best_papers/) as a shortlist and looked at [Tang et al.](https://aclanthology.org/2023.acl-long.310.pdf#page=7) and [Feng et al.](https://aclanthology.org/2023.acl-long.656.pdf#page=5).
+
+## Five additional readers
+
+See pp. 7–8 of the English PDF and p. 4 of the Chinese PDF. Run python expansion.py before ./rebuild.ps1 to verify the 5,408 matched trial slots and regenerate the supplementary tables. The export includes the three original readers. The 120 choice questions are a subset of the original 484. Use expanded_items.csv for per-question checks and expanded.csv for category and method totals. Missing verdicts count as misses in the main comparison. Common counts use the intersection of completed IDs within each reader.
+
+The USD 9.11 estimate from check_results.py covers the original rounds. Add additional_cost.csv once to cumulative.csv for USD 14.89 including reservations. See the [experiment scripts](https://github.com/parisvacation/CS1050/tree/4156c7a/research) for model settings and batch definitions.
