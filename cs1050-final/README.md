@@ -40,3 +40,11 @@ The USD 9.11 estimate from check_results.py covers the original rounds. Add addi
 ## Accounting and timing
 
 Run python accounting.py before typesetting to regenerate account-rows.tex from data/accounting.csv. See English page 9 or Chinese page 5. This supersedes the earlier cost snapshots. Only the Sol development check used the new endpoint. All earlier attribution used cached records. Timings sum overlapping calls and exclude missing durations. No raw chat payloads or credentials are required for the public tables.
+
+## Full GPT-6.2 Sol replication
+
+See English page 10 and Chinese page 6. Run python sol.py after accounting.py to verify the matched sets and generate the Sol tables and data/all_model_usage.csv. This combined file already includes all earlier rows, the development pilot, the full Sol run and separate GPT-6.1 Terra grading. The earlier accounting page remains a snapshot through the pilot.
+
+- sol_items.csv contains question-level hits and timings. No prompts, answers or credentials are published.
+- sol_calls.csv records client request durations, status and token counts including retries. Each stage uses zero-based trial indices, ordered as in the corresponding dataset in sol_items.csv.
+- sol_usage.csv reports stage totals and start/end offsets in seconds from the first batch. Choice generation and grading overlap. Only Sol uses channel quota, and Terra costs are estimated from token counts.
