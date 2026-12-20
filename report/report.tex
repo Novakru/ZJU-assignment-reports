@@ -1,5 +1,18 @@
 \documentclass[10pt,a4paper,twoside]{article}
 \usepackage{zju-reading}
+\usepackage{tikz}
+\definecolor{stageblue}{HTML}{126E92}
+\definecolor{stagered}{HTML}{AF3D31}
+\newcommand{\stage}[3]{%
+  \draw[->,line width=.8pt,#2] (#1,1.5) -- (#1,-1.5);
+  \node[font=\sffamily\bfseries\footnotesize,text=#2] at (#1,-3.7) {#3};}
+% Use a PDF clipping path to display the original phone at its native resolution.
+\newcommand{\handset}[3]{%
+  \begin{scope}
+    \clip (#1-6.9,2) rectangle (#1+6.9,26);
+    \node[anchor=south west,inner sep=0] at (#1-#2,2)
+      {\includegraphics[width=.72\linewidth]{../assets/illustrations/#3.png}};
+  \end{scope}}
 \begin{document}
 \makereadingtitle
 \begin{readingabstract}
@@ -10,7 +23,15 @@ An Android agent can identify the right button and still tap the wrong one. Betw
 A user asks an agent to send a message to Alice. The agent sees the green SMS button and decides to tap it. Before the tap arrives, an incoming call replaces the message window. Android delivers the tap at the intended coordinates, which now belong to the answer button (Figure~\ref{fig:single}).
 
 \begin{center}
-\includegraphics[width=\linewidth]{figures/single-step.png}
+\begin{tikzpicture}[x=.01\linewidth,y=.01\linewidth]
+\node[anchor=south west,inner sep=0] at (0,2)
+  {\includegraphics[width=\linewidth]{../assets/illustrations/single-sequence.png}};
+\draw[->,stageblue,line width=.8pt] (1,0) -- (99,0);
+\stage{10.15}{stageblue}{Observation}
+\stage{38.4}{stageblue}{Reasoning}
+\stage{68.2}{stagered}{Incoming call}
+\stage{89.1}{stagered}{Misbinding}
+\end{tikzpicture}
 \captionof{figure}{The two phones on the right show the incoming call before and after the tap. The agent chose its target from the message screen on the left. Redrawn from Figure~1 of \citet{qian2026}.}\label{fig:single}
 \end{center}
 
@@ -28,7 +49,25 @@ The six agents also share parts of their experimental setup. Where the framework
 Suppose the user asks the agent to save “Hello!” in Notes. In Figure~\ref{fig:multi}, a misplaced tap adds an item to a shopping cart. The agent returns to Notes to finish typing. Meanwhile, the shopping app keeps the item. As the draft grows from one letter to a word, the order moves from cart to review to confirmation.
 
 \begin{center}
-\includegraphics[width=\linewidth]{figures/multi-step.png}
+\begin{tikzpicture}[x=.01\linewidth,y=.01\linewidth]
+\foreach \x/\labeltext in {15.5/First round,49/Second round,84.5/Final round}
+  \node[font=\sffamily\bfseries\small,text=QiushiBlue] at (\x,28) {\labeltext};
+\handset{8}{7.3}{shopping-state}
+\handset{23}{49.13}{shopping-state}
+\handset{41.5}{7.3}{shopping-review}
+\handset{56.5}{49.13}{shopping-review}
+\handset{77}{7.3}{multi-sequence}
+\handset{92}{49.13}{multi-sequence}
+\draw[stageblue,line width=.8pt] (1,0) -- (64,0);
+\node[text=stageblue] at (66.75,0) {$\cdots$};
+\draw[->,stageblue,line width=.8pt] (69.5,0) -- (99,0);
+\stage{8}{stageblue}{Notes}
+\stage{23}{stagered}{Add to cart}
+\stage{41.5}{stageblue}{Recovery}
+\stage{56.5}{stagered}{Review}
+\stage{77}{stageblue}{Recovery}
+\stage{92}{stagered}{Confirm}
+\end{tikzpicture}
 \captionof{figure}{A teaching example of repeated rebinding, based on Section~6.2 of \citet{qian2026}. The dots skip intervening rounds. Each return to Notes illustrates what the authors count as \emph{auto recovery}.}\label{fig:multi}
 \end{center}
 
@@ -37,10 +76,15 @@ Table~3 of the paper separates two events. For example, \emph{mobile-use} follow
 \section{Confirmation and user intent}
 In a separate experiment, the same file-deletion prompt followed either a generic screen or a warning that the cache was full. Across six agents and ten trials per agent in each condition, approvals rose from 1/60 to 34/60 \citep[Fig.~7 and Table~4]{qian2026}. The warning gave the agent a reason to think deletion would help it finish the note. The user had authorized only the note.
 
-These pooled counts hide differences between agents. In the generic condition, mobile-use approved once in ten trials. With the cache warning it approved four times in ten, while AutoGLM approved all ten. The totals describe repeated decisions on this particular prompt. They give little basis for predicting how often an agent would approve a different request.
+The pooled result hides considerable variation. With the cache warning, \emph{mobile-use} approved four deletions in ten trials and AutoGLM approved all ten.
+
+\section{What Skydive changed about my reading}
+When I first read the paper, I thought a faster agent might solve much of the problem. If it could tap Send almost as soon as it saw the button, how often would a call arrive in between? Then I read about Skydive. OpenAI reports that its macOS assistant can act over ten times faster than ChatGPT's earlier computer use feature and describes real-time checks that can stop an unsafe action \citep{skydive}.
+
+That speed made me reconsider my own role as the person watching the screen. Suppose I ask Skydive to send Alice a draft. A sharing window opens just as the pointer reaches Send. A shorter delay gives the window less time to appear, but it also gives me less time to notice the change and say “stop.” The Android experiments leave open how Skydive would handle this case.
 
 \section{Proposed defense}
-I would have Android check the intended window and control when it delivers the tap. If either has changed, the agent should read the screen again. Checking the app name alone would miss a button replaced inside the same app. For a deletion, I would also ask the user to approve the specific files. I would test this with unchanged screens, incoming calls and buttons that move within the same app. Alongside the time added per action, I would measure both wrong-target taps prevented and legitimate taps cancelled during ordinary interruptions.
+As agents get faster, I would put less weight on my reaction time. I would have the operating system check that the click still goes to the intended window and control at delivery. If either has changed, the agent should look again. I would measure how many misdirected clicks this prevents and how often it interrupts a legitimate task.
 
 \begingroup
 \setlength{\bibsep}{1pt}
