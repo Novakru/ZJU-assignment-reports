@@ -1,0 +1,13 @@
+\topic{全部实验的用量、计时与费用}
+\lead{GPT-6.2 Sol 试测。}在 PersonaMem 开发集用 Raw 测了 1 题，选对了 (b)。服务端记录 12 秒，扣费 0.117676 美元。首次请求参数被拒，未扣费。单题仅验证接口，未纳入模型排名。
+\begin{center}\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+模型 & 输入 token & 输出 token & 累计秒数 & 用量费用（美元） & 预留（美元）\\
+\csname @@input\endcsname account-rows.tex
+\bottomrule\end{tabular*}\end{center}
+\lead{统计范围。}共 57,082,832 个 token，覆盖开发、正式测试、记忆构建、裁判、重试与本地演示。按请求键匹配数据集，215 条历史记录无法可靠归属，单列为 Unassigned。缓存复用不重复计费。Qwen 在本地运行，未估算电费。
+
+\lead{计时。}旧接口 32,226 条记录中 32,090 条有耗时。表中累加已有计时，含本地推理与 Sol 服务端计时。并发请求会重叠，无法据此还原整批实际用时。
+
+\lead{预算。}旧接口按用量估价，Sol 按日志扣费，共 14.053295 美元。另有 0.953289 美元预留，含无用量回报的失败请求。合计 15.006583 美元，比 15 美元上限高约 0.66 美分，实际账单待核。
