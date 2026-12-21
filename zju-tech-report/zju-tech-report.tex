@@ -57,7 +57,6 @@
   \paperreporttrue
   \frontauthorblocktrue
   \backauthorlistfalse
-  \newcommand{\ReportTypeLabel}{RESEARCH PAPER}
   \newcommand{\ReportOddLeftHeader}{\ReportShortTitle}
   \newcommand{\ReportOddRightHeader}{}
   \newcommand{\ReportEvenLeftHeader}{}
@@ -73,7 +72,6 @@
   \ifx\ReportAuthorPlacement\BackAuthorPlacement
     \backauthorlisttrue
   \fi
-  \newcommand{\ReportTypeLabel}{TECHNICAL REPORT}
   \renewcommand{\ReportHeaderLabLogo}{\hspace{6mm}\raisebox{2mm}{\includegraphics[height=5.5mm]{\LabLogo}}}
   \newcommand{\ReportOddLeftHeader}{}
   \newcommand{\ReportOddRightHeader}{\ReportShortTitle}
@@ -103,11 +101,9 @@
   \raisebox{-0.5mm}{\includegraphics[height=10.5mm]{\ZJULogo}}%
   \ReportHeaderLabLogo
   \hfill
-  {\sffamily\small\color{TextGray}\ReportTypeLabel\ReportIdentifierLine}\par
-  \vspace{5pt}\noindent\textcolor{QiushiBlue}{\rule{\linewidth}{0.8pt}}\par
+  {\sffamily\small\color{TextGray}\ReportIdentifierLine}\par
   \vspace{13pt}
   {\centering\rmfamily\bfseries\fontsize{18}{21}\selectfont\ReportTitle\par}
-  \vspace{10pt}\noindent\textcolor{QiushiBlue}{\rule{\linewidth}{0.8pt}}\par
   \vspace{9pt}
   \ifpaperreport
   {\centering\rmfamily\bfseries\fontsize{12}{14}\selectfont\ReportAuthors\par}
