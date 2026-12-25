@@ -1,0 +1,50 @@
+\documentclass[UTF8,10pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor,fancyhdr,hyperref}
+\definecolor{zju}{HTML}{003F88}
+\definecolor{ink}{HTML}{202D44}
+\definecolor{green}{HTML}{14776E}
+\hypersetup{colorlinks=true,urlcolor=zju,pdftitle={CS1050 长期对话记忆实验复核}}
+\setmainfont{TeX Gyre Termes}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{zju}CS1050 \quad 长期对话记忆}
+\fancyhead[R]{\small\color{zju}开放问答实验复核}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\vspace{6pt}{\color{zju}\bfseries\zihao{4}#1}\par}
+\newcommand{\lead}[1]{\textbf{\color{green}#1}\enspace}
+\newcommand{\ReaderMean}{\textbf{均值}}
+\begin{document}
+{\zihao{2}\bfseries\color{ink}找到了两段对话，为什么还会答错？}\par
+\lead{先看一道真实错题。}用户问读完小说到参加图书馆活动隔了几天。初版已经找到消息 301 和 419，却回答“信息不足”。新版为每条记录补上星期和连续日序。模型用 8,415 减去 8,397，得到正确的 18 天。
+\par\includegraphics[width=\linewidth]{figures/architecture.pdf}\par
+\lead{怎么读这张图？}原文检索（Raw RAG）先从聊天记录中找出与问题最相似的片段，再让模型根据这些片段回答。图中箭头指向的是信息来源。下方两枚日历展示了同一把时间尺如何跨过年末，两个日期都来自用户提及的活动。
+\topic{两个模块分别改变了什么}
+\lead{A \quad 来源关联}同一会话中，把助手回复关联到之前的用户发言。回复与问题匹配时，把部分匹配分数转给用户原话。开放题只把用户发言送到回答模型，从而减少把助手建议当成用户决定的机会。这个做法会遗漏只有助手才说过的内容。
+
+\lead{B \quad 混合检索与日历提示}按 0.67 和 0.33 融合语义检索、关键词检索的排名。把前 24 条按发言顺序排列，补充星期和从 2000 年 1 月 1 日起的天数，同时提示模型区分发言日和事件日。B 同时改了检索、长度与阅读提示，不能把提升都归功于关键词检索。
+
+\topic{选择题仍采用第一轮的轻量方案}
+PersonaMem 有四个可见选项。A 在回复旁补上缺失的用户原话，B 用四个选项的词语并集辅助检索，保留 10 条证据。正确选项和题型不参与检索。16 名留出用户的 484 道题中，原始检索、仅 A、仅 B、联合方法依次答对 329、341、347、354 道。
+
+\lead{原始正确率已经有 68\%，为什么还值得做？}模型可以检索历史对话，还能用选项缩小答案范围。即便如此它仍答错 155 道。联合方法改对 36 道，又新增 11 道错误，净少错 25 道。限制到和原始检索接近的证据长度后，准确率从 73.14\% 回落到 70.87\%。额外上下文解释了部分收益。
+\newpage
+{\zihao{2}\bfseries\color{ink}旧版 Fact RAG 赢在哪里？}\par
+\lead{先把分母对齐。}旧流程有 6 题遇到 HTTP 400，另有 2 题输出无效。只比较各方法都完成的 92 题，旧 Fact RAG 答对 79 道，初版联合方法只有 69 道。知识更新两边都是 43/46，差距全部来自时间推理。
+\par\includegraphics[width=\linewidth]{figures/diagnosis.pdf}\par
+\lead{只看会话命中率会误判。}46 道时间题中，旧 Fact RAG 有 43 道找齐标注会话，初版有 42 道。会话命中不保证包含关键句，模型也可能把发言日期当成事件日期。初版有 12 个回答使用了“insufficient”一词，旧 Fact RAG 有 4 个。这只是文字统计。
+
+\lead{把日期字段藏起来会怎样？}旧 Fact RAG 在 41 道时间题的输入中给出了单独的事件日期。保持事实文本、排序和回答提示不变，隐藏日期字段后，2 道变对、2 道变错，仍为 36/46。事实句里可能已有日期，简短而独立的事实描述也可能减少干扰。现有证据不足以断言哪一种原因占主导。
+\par\includegraphics[width=\linewidth]{figures/flows.pdf}\par
+\lead{左图看 100 道旧题复测。}原始检索、仅 A、仅 B、联合方法依次答对 72、78、81、86 道。联合方法比初版多答对 12 道时间题，少答对 2 道更新题。与原始检索相比，17 道改对、3 道改错。
+
+\lead{右图看 92 道共同题。}新版和旧 Fact RAG 都答对 79 道，双方各独赢 7 道。新版平均回答输入为 2,271 个 token，旧 Fact RAG 为 521 个，但后者需预先抽取事实。旧题参与过故障分析，泛化结论要看下一页的新题。
+
+\lead{一个反例。}用户问两周前参加了什么体育活动。新版找到了日期明确的铁人三项，实际问的是公司举办的慈善足球赛。读对日期还要选对事件。单独使用来源关联答对 48 道更新题，联合方法只答对 45 道。
+\newpage
+\input{cn-results.tex}
+\newpage\input{cn-extension.tex}
+\newpage\input{chinese-account.tex}
+
+\end{document}

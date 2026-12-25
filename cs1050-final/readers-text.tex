@@ -1,0 +1,20 @@
+We tested nine readers on 79 open questions and seven on 120 choices. Each comparison holds the question IDs fixed. The same Terra grader scores open answers. Choices use the reference option. Repeated answers to the same question are dependent.
+
+\plotpage{readers}{Accuracy in percent. Darker cells indicate higher accuracy on the same scale in both panels. Dashes mark readers without a full choice run.}
+\input{transfer-result.tex}
+
+\subsection{Limits of the evidence}
+\lead{One scorer and an accommodating rubric.} On an earlier sale question the answer begins with one week and ends with two weeks. It passes the automatic grader. The benchmark tolerates small numerical differences, so an accepted answer may still be inconsistent. Human review with an exact-duration rubric would be a useful separate evaluation.
+
+\lead{Failure to recover the event.} Both new losses against Raw on the main reader involve missing dates. In one example the model finds a birthday but declines to infer the date of the gift purchase. In the other it cannot identify the start of guitar lessons relative to buying an amplifier. Sorting retrieved text cannot reconstruct a missing premise.
+
+\lead{What to deploy.} For a constrained open-answer prototype we would start with the twelve-fragment system. It uses fewer input tokens than Raw on average and reaches 66 of 79. The 24-fragment system remains our prespecified comparison. If an existing fact index is reused heavily, its short prompts could offset its initial extraction cost.
+
+\section{Reproduction and scope}
+The source bundle includes per-question correctness, summary tables, MATLAB plots, editable TikZ artwork and an offline checker. The experiment branch records the fixed protocol at \texttt{77d518c}. We preserve the earlier matched sample separately from the new evaluation. \input{cost.tex}
+
+{\small\color{TextGray}\textbf{Sources.}
+Jiang et al., \href{https://arxiv.org/abs/2504.14225}{Know Me, Respond to Me} (2025).
+Wu et al., \href{https://arxiv.org/abs/2410.10813}{LongMemEval} (2024).
+Cormack, Clarke and B{\"u}ttcher, \href{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}{Reciprocal Rank Fusion} (2009).
+The schematic draws on the organization of \href{https://arxiv.org/abs/2502.12110}{A-MEM}. The flow design follows \href{https://www.mathworks.com/matlabcentral/fileexchange/128679-sankey-plot}{Slandarer's MATLAB example}.}

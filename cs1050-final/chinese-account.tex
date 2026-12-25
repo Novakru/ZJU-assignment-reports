@@ -1,0 +1,12 @@
+\topic{全部模型的用量、耗时与费用}
+\begin{center}\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+模型 & 输入 token & 输出 token & 累计秒数 & 用量费用（美元） & 预留（美元）\\
+\csname @@input\endcsname account-rows.tex
+\bottomrule\end{tabular*}\end{center}
+\lead{统计范围。}共 58,904,644 个 token，含开发、记忆构建、判分、重试与本地演示。215 条历史记录无法可靠归属，单列为 Unassigned。缓存复用只计一次。累计请求时间包含并发重叠。
+
+\lead{费用。}用量估算 146.19 美元，含失败请求预留共 147.14 美元。Sol 按接口用量差计费，其他远程模型按 token 估价。本地模型未计电费。
+
+\lead{计时示例。}Sol 开放题、选择题分别用时 9.59、13.14 分钟。Terra 判分耗时 1.38 分钟，与选择题并行，含一次截断重试。全程 22.78 分钟，估算 132.14 美元。表内还包含 Sol 开发集试测 1 题，未计入准确率。

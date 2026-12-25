@@ -1,0 +1,13 @@
+\subsection{Which questions account for the gain?}
+Across nine readers, correct temporal answers rise from 343 to 518 out of 603. Correct updates stay at 100 out of 108. All 175 net gains on open questions therefore come from time reasoning. Sol answers all twelve updates correctly under every method, leaving no room to improve on those items.
+
+On choices, A+B gains 29 answers over Raw across 840 matched trials. Relative to B, adding A gains three answers on DeepSeek V4 Flash and four on Sol, loses one each on GPT-4o mini, Luna and Kimi, and ties on two readers. Small differences on a shared pool warrant caution.
+
+\subsection{Timing and cost measurement}
+Only the Sol runs include full batch timers. Terra grading ran concurrently with part of choice generation. The three stages used 1,821,812 tokens and took 22.78 minutes end to end. One truncated verdict was retried successfully. Median and P95 refer to request latency in seconds.
+\begin{center}\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Stage & Calls & Input & Output & Median & P95 & Minutes & USD\\
+\csname @@input\endcsname sol-timing.tex
+\bottomrule\end{tabular*}\end{center}
+The channel recorded USD 132.055468 for Sol. The Terra estimate adds USD 0.08105 at USD 1 per million input tokens and USD 5 per million output tokens. These charges are included in the final ledger.

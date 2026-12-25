@@ -1,0 +1,4 @@
+stage,model,dataset,start_offset,end_offset,attempts,input,output,seconds,wall,quota,usd
+fresh,gpt-6.2-sol,LongMemEval-S,0.0,575.182394,316,684522,11224,4478.154776,575.182394,26448610,52.89722
+choice,gpt-6.2-sol,PersonaMem,578.232123,1366.605216,480,1051376,3020,6196.096225,788.373092,39579124,79.158248
+judge,gpt-6.1-terra,LongMemEval-S,971.636276,1054.658507,317,69325,2345,636.329224,83.022231,0,0.08105

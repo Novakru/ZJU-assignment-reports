@@ -1,0 +1,287 @@
+\documentclass[10pt,a4paper,twoside]{article}
+
+\usepackage[left=22mm,right=22mm,top=15mm,bottom=23mm,includehead,headheight=11pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,booktabs,caption,enumitem,fancyhdr,graphicx,hyperref,microtype,natbib,titlesec,xcolor}
+\usepackage[most]{tcolorbox}
+
+% Zhejiang University's Qiushi Blue (Truth-Seeking Blue):
+% CMYK 100, 70, 0, 25; RGB 0, 63, 136.
+\definecolor{QiushiBlue}{RGB}{0,63,136}
+\colorlet{ReportBlue}{QiushiBlue}
+\definecolor{TextGray}{HTML}{555B66}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ReportBlue,
+  citecolor=ReportBlue,
+  urlcolor=ReportBlue,
+  pdfauthor={CS1050},
+  pdftitle={When Did It Happen? Reading Long-Term Dialogue Memory}
+}
+
+% Choose `report` or `paper`; the title label, author block, and running header
+% adapt to the selected mode.
+\newcommand{\ReportMode}{report}
+% In report mode, choose `front` or `back` for the author information.
+\newcommand{\ReportAuthorPlacement}{back}
+
+% Replace these fields with the report's metadata.
+\newcommand{\ReportTitle}{When Did It Happen? Reading Long-Term Dialogue Memory}
+\newcommand{\ReportShortTitle}{Reading Long-Term Dialogue Memory}
+\newcommand{\ReportShortAuthors}{}
+\newcommand{\ReportAuthors}{}
+\newcommand{\ReportLabName}{}
+\newcommand{\ReportInstitution}{ZJU--UIUC Institute, Zhejiang University}
+\newcommand{\ReportAffiliations}{}
+\newcommand{\ReportAuthorNotes}{}
+\newcommand{\ReportNumber}{CS1050}
+\newcommand{\ReportDate}{December 20, 2026}
+\newcommand{\ReportContact}{}
+\newcommand{\ReportKeywords}{dialogue memory, temporal reasoning, ablation studies}
+% Default to the ZJUI horizontal mark. Keep the existing macro name compatible.
+\newcommand{\ZJULogo}{../zju-tech-report/assets/zjui-horizontal-color.pdf}
+\newcommand{\LabLogo}{assets/lab-logo.png}
+
+\newif\ifpaperreport
+\newif\iffrontauthorblock
+\newif\ifbackauthorlist
+\newcommand{\PaperReportMode}{paper}
+\newcommand{\FrontAuthorPlacement}{front}
+\newcommand{\BackAuthorPlacement}{back}
+\newcommand{\ReportHeaderLabLogo}{}
+\ifx\ReportMode\PaperReportMode
+  \paperreporttrue
+  \frontauthorblocktrue
+  \backauthorlistfalse
+  \newcommand{\ReportTypeLabel}{RESEARCH PAPER}
+  \newcommand{\ReportOddLeftHeader}{\ReportShortTitle}
+  \newcommand{\ReportOddRightHeader}{}
+  \newcommand{\ReportEvenLeftHeader}{}
+  \newcommand{\ReportEvenRightHeader}{\ReportShortAuthors}
+  \newcommand{\ReportIdentifierLine}{}
+\else
+  \paperreportfalse
+  \frontauthorblockfalse
+  \backauthorlistfalse
+  \ifx\ReportAuthorPlacement\FrontAuthorPlacement
+    \frontauthorblocktrue
+  \fi
+  \ifx\ReportAuthorPlacement\BackAuthorPlacement
+    \backauthorlisttrue
+  \fi
+  \newcommand{\ReportTypeLabel}{TECHNICAL REPORT}
+  \renewcommand{\ReportHeaderLabLogo}{\hspace{6mm}\raisebox{2mm}{\includegraphics[height=5.5mm]{\LabLogo}}}
+  \newcommand{\ReportOddLeftHeader}{}
+  \newcommand{\ReportOddRightHeader}{\ReportShortTitle}
+  \newcommand{\ReportEvenLeftHeader}{}
+  \newcommand{\ReportEvenRightHeader}{\ReportShortTitle}
+  \newcommand{\ReportIdentifierLine}{\quad\ReportNumber}
+\fi
+
+\titleformat{\section}
+  {\rmfamily\bfseries\fontsize{12}{14}\selectfont\color{ReportBlue}}
+  {\thesection}{0.65em}{}
+\titleformat{\subsection}
+  {\rmfamily\bfseries\fontsize{11}{13}\selectfont\color{ReportBlue}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus 0.5ex minus 0.2ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus 0.4ex minus 0.2ex}{0.5ex}
+\captionsetup{hypcap=false,font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=2pt,topsep=4pt}
+% Keep the English body close to the compact 10pt/11.5pt report rhythm.
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\makezjutitle}{%
+  \noindent
+  \raisebox{-0.5mm}{\includegraphics[height=10.5mm]{\ZJULogo}}%
+  \ReportHeaderLabLogo
+  \hfill
+  {\sffamily\small\color{TextGray}\ReportTypeLabel\ReportIdentifierLine}\par
+  \vspace{5pt}\noindent\textcolor{QiushiBlue}{\rule{\linewidth}{0.8pt}}\par
+  \vspace{13pt}
+  {\centering\rmfamily\bfseries\fontsize{18}{21}\selectfont\ReportTitle\par}
+  \vspace{10pt}\noindent\textcolor{QiushiBlue}{\rule{\linewidth}{0.8pt}}\par
+  \vspace{9pt}
+  \ifpaperreport
+  {\centering\rmfamily\bfseries\fontsize{12}{14}\selectfont\ReportAuthors\par}
+  \vspace{3pt}
+  {\centering\fontsize{10}{12}\selectfont\ReportAffiliations\par}
+  \vspace{3pt}
+  {\centering\includegraphics[height=5.4mm]{\LabLogo}\par}
+  \vspace{2pt}
+  {\centering\itshape\fontsize{9}{11}\selectfont\color{TextGray}\ReportAuthorNotes\par}
+  \vspace{10pt}
+  \else
+    \iffrontauthorblock
+    {\centering\rmfamily\bfseries\fontsize{12}{14}\selectfont\ReportAuthors\par}
+    \vspace{3pt}
+    {\centering\rmfamily\fontsize{10}{12}\selectfont\ReportInstitution\par}
+    \vspace{2pt}
+    {\centering\itshape\fontsize{9}{11}\selectfont\color{TextGray}\ReportAuthorNotes\par}
+    \vspace{10pt}
+    \else
+    {\centering\rmfamily\bfseries\fontsize{11}{13}\selectfont\ReportInstitution\par}
+    \vspace{10pt}
+    \fi
+  \fi
+  \begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=QiushiBlue,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=8mm,right=8mm,top=5mm,bottom=5mm,
+    before skip=0pt,after skip=0pt
+  ]
+  % Keep every element of the abstract block in the report's serif face.
+  {\rmfamily
+  {\centering\rmfamily\bfseries\fontsize{12}{14}\selectfont\color{ReportBlue}Abstract\par}
+  \vspace{3pt}
+  {\small
+    A retriever can find both conversations needed to compute a time interval and still leave the reader unable to answer. We investigate this failure in a dialogue memory system. On 484 held-out PersonaMem questions, linking replies to user statements and combining lexical and dense ranks raises accuracy from 68.0\% to 73.1\%. On an earlier open-answer sample, a compact fact index beats our first system by ten answers. The entire net difference comes from temporal reasoning. We revise the system to retain user statements and put dates on a common scale. The revision draws level with the fact index on 92 revisited questions. \input{abstract-result.tex}\par}
+  \vspace{4pt}
+  {\footnotesize\textbf{Date:} \ReportDate\par
+  \iffrontauthorblock
+  \textbf{Correspondence:} \ReportContact\par
+  \fi
+  \textbf{Keywords:} \ReportKeywords\par}
+  }
+  \end{tcolorbox}
+  \vspace{13pt}
+  \thispagestyle{plain}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LO]{\footnotesize\rmfamily\color{TextGray}\ReportOddLeftHeader}
+\fancyhead[RO]{\footnotesize\rmfamily\color{TextGray}\ReportOddRightHeader}
+\fancyhead[LE]{\footnotesize\rmfamily\color{TextGray}\ReportEvenLeftHeader}
+\fancyhead[RE]{\footnotesize\rmfamily\color{TextGray}\ReportEvenRightHeader}
+\fancyfoot[C]{\footnotesize\rmfamily\color{TextGray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\rmfamily\color{TextGray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\renewcommand{\ReportHeaderLabLogo}{}
+\newcommand{\plotpage}[2]{\par\vspace{5pt}\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/#1.pdf}
+\captionof{figure}{#2}\end{minipage}\par\vspace{4pt}}
+\newcommand{\lead}[1]{\textbf{\color{ReportBlue}#1}\enspace}
+\raggedbottom
+\newcommand{\ReaderMean}{\textbf{Mean}}
+\begin{document}
+
+\makezjutitle
+
+
+
+\section{Two dates in the evidence, no interval in the answer}
+A user asks how much time passed between finishing a novel and attending a library event. The first system retrieves messages 301 and 419, yet reports insufficient information. In the revised input, December 28 and January 15 also appear as days 8,397 and 8,415. The reader subtracts the two values and answers 18 days.
+
+\plotpage{architecture}{Revised open-answer pipeline. The example paraphrases LongMemEval question \texttt{0db4c65d}. A links replies to their sources. B ranks and dates the selected evidence. The reader performs the arithmetic.}
+
+The systems differ in several ways. We also supply the revised calendar to the same ten user fragments and test a shorter twelve-fragment version to measure how much the extra context buys.
+
+\newpage
+\section{Design and evaluation}
+\lead{Common baseline.} Raw splits visible messages into non-overlapping fragments of at most 1,200 characters. It ranks normalized BGE-small-en-v1.5 CLS embeddings by their dot product with the question embedding and returns the top ten. Each record identifies the speaker, position and report date when available. We keep the original conversation cutoff for every question.
+
+\subsection{A \quad Retain the user's own statement}
+At indexing time we link an assistant reply to the preceding user turn within the same session. On multiple choice, when a selected reply lacks its source in the top ten, we append up to two sentences (340 characters) from that source. The ten ranks stay fixed.
+
+For open questions we apply the link before the final selection. A user fragment can inherit a reply's dense score minus 0.018 or 78\% of its lexical score, whenever this improves the corresponding match. Only user statements are eligible after this step. The rule avoids reading a suggestion as a user decision. It would also discard information supplied only by an assistant, so we limit our evaluation to user updates and time reasoning.
+
+\subsection{B \quad Combine ranks and expose time}
+Let $R(r)=21/(20+r)$ for one-based rank $r$, a scaled form of \href{https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}{reciprocal rank fusion} (Cormack, Clarke and B{\"u}ttcher, 2009). We use ranks from dense similarity $d$ and BM25 lexical matches to the question $q$. The choice version also searches the union of words across all four options $o$, ignoring option letters and order.
+\begin{align*}
+S_{\mathrm{choice}}&=0.48R(d)+0.22R(q)+0.30R(o),\\
+S_{\mathrm{open}}&=0.67R(d)+0.33R(q).
+\end{align*}
+Open retrieval falls back to dense ranking without a lexical match. We sort the best 24 fragments by conversation position and add the weekday and number of days since January 1, 2000 to each report and to the question date. The reader receives instructions to compare event dates, respect prior states and exclude the start day when measuring elapsed time. The reader still has to interpret expressions such as \textit{last Friday}.
+
+\subsection{What each comparison estimates}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrl@{}}
+\toprule
+Open method & Eligible fragments & Search & Limit & Presentation\\\midrule
+Raw & All speakers & Dense & 10 & Ranked\\
+A & User sources & Dense & 10 & Ranked\\
+B & All speakers & Hybrid & 24 & Calendar\\
+A+B & User sources & Hybrid & 24 & Calendar\\\midrule
+A + calendar & User sources & Dense & 10 & Calendar\\
+A+B, shorter & User sources & Hybrid & 12 & Calendar\\\bottomrule
+\end{tabular*}
+\end{center}
+A and B each change a group of operations. The last two rows check whether calendar instructions improve reading on A's selected set and how much performance changes with the number of fragments. The two benchmarks use different implementations of each idea.
+
+\subsection{Question splits and scoring}
+We developed on 105 \href{https://arxiv.org/abs/2504.14225}{PersonaMem-32K} questions (Jiang et al., 2025) from four users and held out 484 questions from 16 others. For \href{https://arxiv.org/abs/2410.10813}{LongMemEval-S} (Wu et al., 2024), we developed on 20 questions and used 100 more to diagnose the first system. The remaining 79 non-abstention IDs in the two categories form our final check. The retriever receives no category, gold option, evidence tag or reference answer.
+
+DeepSeek-V4.1-Flash answered at temperature zero with thinking disabled. We score choices by exact option and use gpt-6.1-terra with the benchmark prompts for open answers. The temporal grader allows one-unit discrepancies in durations and can accept sufficient intermediate steps. Its scores can overstate exact arithmetic accuracy.
+
+We froze the revised method before scoring the 79 new questions. A pilot that asked a model to write a separate timeline completed only 17 of 20 joint runs. The single-pass system avoids this extra generation step. We count incomplete primary runs as errors.
+
+\newpage
+\section{Personalized choices}
+\lead{The combined system fixes 36 mistakes and introduces 11.} Across 484 questions this leaves 130 errors, down from 155. The improvement is 5.17 percentage points with a 95\% bootstrap interval of [1.78, 8.41]. We resample whole users 10,000 times with seed 1050 so that a user's questions stay together.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Correct & Accuracy & Fixed & Lost & Mean input tokens\\\midrule
+Raw &329&67.98\%&--&--&2,100\\
+A \quad Source links &341&70.45\%&19&7&2,213\\
+B \quad Hybrid ranking &347&71.69\%&31&13&2,156\\
+A+B &\textbf{354}&\textbf{73.14\%}&36&11&2,300\\\midrule
+A+B, character cap &343&70.87\%&34&20&2,117\\
+Cap without option search &341&70.45\%&29&17&2,111\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\plotpage{people}{Left, accuracy for each of the 16 users. Two users lie on the equality line. Right, the change within each category. Net counts measure the additional correct answers. An unchanged pair is shown as a circle.}
+
+\subsection{Why a high baseline still leaves useful work}
+Raw can search the conversation and choose among four visible responses. It already answers 71 of 78 questions about reasons behind an update. Searching related options may surface a similar but irrelevant explanation. The combined system loses two answers in that category. Its largest gain comes from tracking preference changes, where it goes from 77 to 87 correct out of 115.
+
+\subsection{How much is due to extra text?}
+We cap total evidence characters at Raw's length for each question, trimming all ten fragments proportionally when needed. The gain falls to 2.89 points [$-1.40$, 7.21]. Character matching approximates the token budget and can remove a critical clause. Searching without options under this same cap loses only two further answers in aggregate. The two capped runs disagree on correctness 44 times.
+
+Adding A to B gains 1.45 points [$-0.43$, 3.06]. Adding B to A gains 2.69 points [$-0.21$, 5.48]. The combined point estimate is highest, but both intervals include zero. These data establish the clearest improvement against Raw.
+
+\subsection{What happened to the original project?}
+On these same 484 questions, Fact RAG scores 308. Adding the original writing module scores 300, the original retrieval module 299, and both 297. These reconstructions use a common reader and structured extraction. The earlier classroom screenshots lack question IDs, so their percentages cannot be compared directly with this table.
+
+\newpage
+\section{Why the fact index won on open questions}
+The earlier Fact RAG rewrites conversations as short, self-contained statements, sometimes with a separate event date. Our first combined method promoted user turns and penalized repeated sessions. On 92 common questions Fact RAG led 79 to 69. The two methods tied on updates at 43 of 46. On time reasoning the fact index led 36 to 26.
+
+\plotpage{diagnosis}{Matched comparison on 92 questions. Six provider errors and two invalid outputs affected the earlier pipeline. All rows exclude the same eight questions. Input tokens exclude fact extraction and grading.}
+
+\lead{A retrieval miss explains only part of the gap.} Fact RAG retrieves every annotated session for 43 of the 46 time questions. The first combination does so for 42. A session hit can still omit the critical turn. The first system uses the word \textit{insufficient} in 12 temporal responses, compared with four for Fact RAG. This lexical diagnostic does not classify all refusals.
+
+\lead{Removing the date field leaves average accuracy unchanged.} The field is present in 41 of 46 temporal inputs. We suppress it while keeping the ranked facts and reader prompt identical. Two answers improve and two deteriorate, leaving 36 correct. Some sentences already contain dates. Concise event descriptions and less distracting context remain plausible explanations, but the field alone cannot explain the original difference.
+
+\plotpage{flows}{Paired outcomes after revision. Blue counts remain correct, gray counts remain incorrect, green bands show fixes and orange bands show losses. Panel a uses all 100 revisited questions. Panel b uses the 92 common IDs.}
+
+\lead{Where the revision helps.} On the diagnostic sample Raw, A, B and A+B score 72, 78, 81 and 86 out of 100. Versus the first combination, time reasoning rises from 29 to 41 and updates fall from 47 to 45. On the 92 common questions the revision and Fact RAG tie, yet 14 verdicts differ. Fact RAG uses about one quarter as many answer-input tokens. Its extraction cost is paid earlier.
+
+\lead{A counterexample.} Asked about a sports event two weeks earlier, the revision selects a triathlon with an explicit date. The expected event was a company charity soccer tournament. In this case a precise date makes the wrong event look convincing. The interval example on page 1 and this failure illustrate why date arithmetic and event selection need separate checks.
+
+\newpage
+\input{validation.tex}
+\newpage\input{extension.tex}
+\newpage\input{report-account.tex}
+
+\end{document}
