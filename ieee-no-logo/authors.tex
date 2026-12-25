@@ -1,0 +1,16 @@
+% Student IDs in ascending order, read left to right across each row.
+% Each call takes the author's name, student ID and email address.
+\newcommand{\field}[2]{\if\relax\detokenize{#2}\relax\rule{#1}{0.35pt}\else#2\fi}
+\newcommand{\member}[3]{\begin{minipage}[t]{0.43\textwidth}\centering
+{\large\field{28mm}{#1}}\par
+\textit{ZJU--UIUC Institute (ZJUI)}\\
+\textit{Zhejiang University}\\
+Haining, China\\
+Student ID: \texttt{\field{19mm}{#2}}\\
+Email: \texttt{\field{26mm}{#3}}
+\end{minipage}}
+\author{\begin{tabular}{@{}cc@{}}
+\member{}{}{} & \member{}{}{} \\
+\noalign{\vskip 15pt}
+\member{}{}{} & \member{}{}{}
+\end{tabular}}

@@ -1,0 +1,90 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\reporttitle}{Your Project Title}
+\hypersetup{pdftitle={\reporttitle}}
+\setlength{\textfloatsep}{10pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 1pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 1pt minus 1pt}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.75}
+
+\begin{document}
+\title{\reporttitle}
+\input{authors}
+\maketitle
+
+\begin{abstract}
+State the question, describe the method, and give the main result
+with its unit and comparison point. Explain what the result means
+for the original question.
+\end{abstract}
+\begin{IEEEkeywords}
+topic, method, application
+\end{IEEEkeywords}
+
+\section{Introduction}
+Describe the problem and the criterion for success. Cite prior
+work where it informs a design choice~\cite{example}.
+
+\section{Method}
+\subsection{Experimental setup}
+Describe the inputs, the baseline, and the variables held fixed.
+Figure~\ref{fig:workflow} summarizes the procedure.
+
+% Replace the box with \includegraphics[width=\columnwidth]{figure.pdf}.
+% For a two-column figure use figure* and width=\textwidth.
+\begin{figure}[!ht]
+\centering
+\fbox{\strut Input}\quad$\longrightarrow$\quad
+\fbox{\strut Method}\quad$\longrightarrow$\quad
+\fbox{\strut Output}
+\caption{Overview of the experimental procedure.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Evaluation}
+Define each metric and its units. For example, the mean of
+$n$ measurements $x_i$ is
+\begin{equation}
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i .
+\label{eq:mean}
+\end{equation}
+
+% Remove this sample column break when writing your report.
+\newpage
+\section{Results and Discussion}
+Report the measurements in Table~\ref{tab:results}. Explain which
+differences matter and how the observations compare with your
+expectations.
+
+\begin{table}[!ht]
+\caption{Comparison under the same test conditions}
+\label{tab:results}
+\centering
+\begin{tabular*}{.96\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Method & Metric A & Metric B\\
+\midrule
+Baseline & --- & ---\\
+Proposed method & --- & ---\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Conclusion}
+Answer the question posed in the introduction. Identify one
+follow-up experiment that could resolve a remaining uncertainty.
+
+% Optional for group assignments.
+\section*{Team Responsibilities}
+\noindent\textbf{Member 1} --- Describe the assigned task.\par
+\noindent\textbf{Member 2} --- Describe the assigned task.\par
+\noindent\textbf{Member 3} --- Describe the assigned task.\par
+\noindent\textbf{Member 4} --- Describe the assigned task.
+
+\begin{thebibliography}{1}
+\bibitem{example} A. Author, ``Article title,'' \emph{Journal Title},
+vol.~X, no.~Y, pp.~1--10, Year.
+\end{thebibliography}
+\end{document}
