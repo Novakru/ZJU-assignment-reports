@@ -1,0 +1,25 @@
+\widepic{readers}{Accuracy (\%) on matched questions. Shading runs from light to orange as accuracy increases. Underlines mark the best score in each row within a dataset. Dashes indicate readers evaluated only on open questions.}{1}
+\section{Results Across Readers}
+\subsection{Open answers}
+Figure~4 shows that linked hybrid retrieval leads for all nine readers. Even the smallest improvement, for Llama 4 Maverick, represents 13 additional accepted answers out of 79. The largest, for DeepSeek V4 Flash, represents 26. The direction is consistent, but the opportunity to recover missed answers varies with baseline performance.
+
+Across readers, the mean rises from 62.31\% for dense retrieval to 67.79\% for linked dense, 82.42\% for hybrid and 86.92\% for linked hybrid.
+
+\hd{Reading the two panels} Each row in the left panel uses 79 questions, so one additional hit moves the score by 1.27 points. In the right panel each hit is worth 0.83 points. The two absent readers contribute no choice observations. The means reported here use the unrounded counts.
+
+The category breakdown makes the aggregate interpretable. On 67 temporal questions the four methods collect 343, 379, 487 and 518 hits across 603 decisions. The joint method recovers a net 175 decisions, approximately 29.02 points. On the remaining twelve knowledge updates the totals are 100, 103, 99 and 100 out of 108.
+
+Dense already answers 92.59\% of update decisions correctly. Even perfect performance would yield only eight additional hits there. This ceiling partly explains why the total is dominated by temporal questions. The absence of an aggregate gain on updates is weak evidence about how well the method would handle a larger, harder set of revisions.
+
+The pattern also depends on the reference method. Relative to linked dense retrieval, the joint configuration gains 139 temporal decisions but loses three update decisions. Relative to hybrid retrieval, it gains 31 temporal decisions and one update decision. The same final score can therefore support very different descriptions of the incremental value of each change.
+
+\subsection{Personalized choices}
+Although each reader beats its own dense baseline with linked hybrid, only DeepSeek V4 Flash and GPT-6.2 Sol strictly outperform both individual modules with the joint configuration.
+
+Mean accuracy is 61.07\% for dense retrieval, 61.67\% for linked dense, 64.05\% for hybrid and 64.52\% for linked hybrid. The combined improvement is 29 correct decisions out of 840.
+
+\fig{\includegraphics[width=1\columnwidth]{figures/categories.pdf}}{Change in correct decisions from Dense to Linked hybrid. Each choice is answered by seven readers.}
+\lowpic{switches}{Adding source links to hybrid retrieval. (a) Corrections and regressions per reader, grouped by average linkage on the two open-question counts. Purple marks readers evaluated only on open questions. (b) For each initial number of correct readers on a choice question, the line gives the mean change in correct readers and the band spans the observed minimum and maximum.}{.98}
+The largest gains in Fig.~5 come from tracking preference evolution and making recommendations. Each contributes eight net hits. The category for recalling user-shared facts loses two. These counts are descriptive because the number of questions differs by category. The distinction is consistent with a system that benefits from relational context when a decision depends on several prior statements.
+
+Sol contributes four net gains when source links are added to hybrid retrieval. The other six readers together contribute zero. On the same questions those readers still change individual decisions, which motivates the paired analysis that follows.

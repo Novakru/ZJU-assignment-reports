@@ -1,0 +1,41 @@
+\section{Where the Gains Come From}
+\subsection{Corrections and regressions}
+For a change from method $s$ to $t$, define a correction as a transition from zero to one and a regression as the reverse. Let $G$ and $L$ count these transitions. Dividing the difference by the number of pairs gives the accuracy change. Dividing the sum by the same denominator gives the fraction whose correctness changed:
+\begin{align}
+\Delta_{st}&=(G-L)/(MN),\\
+T_{st}&=(G+L)/(MN).
+\end{align}
+A zero change in correctness need not mean identical text. Likewise, an incomplete attempt entering or leaving the scored set can produce a transition. Both equations follow the main missing-verdict rule.
+
+\tab{Paired transitions, with net change in points}{
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Panel & Change & $G$ & $L$ & $100\Delta$\\\midrule
+Open & Dense to Linked dense &66&27&5.49\\
+& Dense to Hybrid &172&29&20.11\\
+& Dense to Linked hybrid &189&14&24.61\\
+& Hybrid to Linked hybrid &49&17&4.50\\\midrule
+Choice & Dense to Linked dense &28&23&0.60\\
+& Dense to Hybrid &61&36&2.98\\
+& Dense to Linked hybrid &62&33&3.45\\
+& Hybrid to Linked hybrid &36&32&0.48\\\bottomrule
+\end{tabular*}}
+
+In Fig.~6, adding source links on choices changes 68 of 840 outcomes, or 8.10\%. The four net gains describe only a small part of that movement. For every nine corrections there are eight regressions. On the eight questions that two of seven readers initially answered correctly, the change ranges from two lost hits to four gained (Fig.~6b). On open questions the corresponding comparison yields 49 corrections and 17 regressions. The frequency of changes is similar at 9.28\%, but their direction is much more favorable.
+
+
+
+\subsection{Do readers agree on the beneficiaries?}
+I sum paired differences across readers for each question. A positive sum indicates more correct readers. A zero can mean unanimous stability or cancellation.
+
+Comparing linked hybrid with dense retrieval, the reader sum is positive on 48 open questions, zero on 25 and negative on six. For choices those counts are 30, 70 and 20.
+
+\widepic{cases}{Retrieved fragments in two LongMemEval cases. Each bar stacks fragments from 20 consecutive turns. Diamonds mark turns 51 and 284 in (a), 67 and 446 in (b). Dates refer to messages. Hits count correct answers across nine readers.}{.98}
+Eight open questions improve for all nine readers under linked hybrid relative to dense retrieval. These eight alone contribute 72 of the 175 net additional hits. On choices, no question improves for all seven readers. The largest positive sum is four. The joint method can therefore improve each reader's overall accuracy without delivering universal gains on any one choice item.
+
+\hd{Disagreement on the same question} For each question, I check whether adding source links to hybrid retrieval helps at least one reader and hurts at least one other reader. Six of the 79 open questions and seven of the 120 choices show both directions. These cases are especially useful for diagnosis because the question and its reference remain fixed while reader responses diverge.
+
+Among open questions, 24 register corrections without any regression and six register regressions without any correction. The remaining 43 show no change in correctness for any reader. For choices the corresponding counts are 20, 21 and 72. The small gain on choices therefore reflects nearly equal numbers of questions helped and harmed, even before considering the seven mixed cases.
+
+\hd{Interaction} The gain from source links drops from 39 to 32 net hits in the open panel under hybrid ranking. The difference of differences is $-7/711$, approximately $-0.98$ points. On choices it is $-1/840$. Neither panel shows positive aggregate complementarity on the additive accuracy scale. Linked hybrid can lead the table even when the two gains partly overlap.
+
+\hd{Sensitivity to question selection} Concentration offers another check. Removing the eight unanimous improvements from the open comparison leaves a net 103 gains over 639 remaining decisions, or 16.12 points. The advantage falls by 8.49 points. These eight questions account for roughly one tenth of the open panel and two fifths of its net gain.

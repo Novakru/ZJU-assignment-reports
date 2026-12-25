@@ -1,0 +1,32 @@
+\section{Two Evidence Traces}\label{cases}
+\subsection{A recovered interval}
+In Fig.~7, GPT-6.2 Sol answers a question about the time between a Museum of Modern Art tour and a Metropolitan Museum exhibition (item \texttt{gpt4\_59149c77}). The reference accepts seven days and also permits an inclusive count of eight.
+
+
+Dense retrieval identifies the later visit but declines to give an exact gap. Its stored selection lacks position 51. The linked and hybrid variants include that position. All three alternatives receive credit. In the joint response the two visits are associated with January 8 and January 15 and the reader returns seven days.
+
+Turns 51 and 284 put the visits on days 8408 and 8415. Both dates fall on a Sunday. The seven-day interval therefore follows either by subtraction or by matching weekdays. Across readers, the number of accepted answers rises from four with dense retrieval to nine with each alternative.
+
+\hd{Check against the alternative runs} Source linking alone recovers the date without a day index. Hybrid retrieval alone recovers it without restricting the speaker. Both routes can supply the same premise. Their overlap helps explain why adding the separate gains would exaggerate the joint benefit.
+
+
+
+
+\subsection{A competing family trip}
+The second case is item \texttt{9ea5eabc} with DeepSeek V4 Flash. It asks for the destination of the most recent family trip. The reference is Paris. Both dense variants return Paris. Both hybrid variants lose credit. The joint answer selects Hawaii and points to an explicit statement about a recent trip.
+
+\tab{Recorded verdicts for the two cases}{
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+Case & Dense & Linked dense & Hybrid & Linked hybrid\\\midrule
+Museum & Miss & Hit & Hit & Hit\\
+Travel & Hit & Hit & Miss & Miss\\\bottomrule
+\end{tabular*}}
+\widepic{control}{Reading cost and accepted answers on 79 LongMemEval questions with DeepSeek V4.1 Flash. The labels 12 and 24 denote fragment limits. Adding dates to the same ten user excerpts recovers 15 more answers.}{.97}
+Turn 67 describes snorkeling in Hawaii on a recent family trip. The May 28 reports in turns 446 and 450 mention Paris, including a family visit last month.
+
+The dense list omits turns 67 and 446 but includes turn 452, which calls Paris a recent family trip. All nine readers receive credit. Linked hybrid retrieval includes both marked turns, and six readers receive credit. The new evidence introduces a competing destination while retaining the reference city.
+
+The May reports admit either trip order. A dated itinerary or a direct comparison between the trips would resolve the ambiguity.
+
+\subsection{A diagnostic distinction}
+For the museum question a reviewer can identify a missing endpoint and search for it. For the trip question a reviewer needs a statement that orders the events. The same retrieval intervention could address the first problem while amplifying ambiguity in the second.

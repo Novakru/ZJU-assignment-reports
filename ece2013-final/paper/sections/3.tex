@@ -1,0 +1,25 @@
+\widepic{trace}{Yoga frequency (item \texttt{945e3d21}). Each mark is a retrieved fragment. Black rings locate the two statements of frequency. Hybrid retrieval reaches the November session at rank four but the new frequency at rank ten. Linked hybrid retrieves the update at rank two.}{.98}
+\section{Design Choices in Dialogue Memory}
+\subsection{How much should a system rewrite?}
+A memory system chooses its unit of storage before it knows the next question. A sentence is cheap to retrieve but can separate a decision from its reason. A session preserves that relation while bringing unrelated suggestions into view. Storing several granularities moves some uncertainty from indexing to retrieval.
+
+Tan et al.~\cite{rmm} make this trade-off explicit in Reflective Memory Management. Prospective reflection summarizes dialogue at several levels. Retrospective reflection uses evidence cited by the model to improve retrieval. Their ablation connects the value of feedback to the reranker. An influential passage can still be wrong, so training a retriever on citations raises a separate question about the reliability of the feedback.
+
+Source links offer a local alternative. A reply retains a pointer to the user message that elicited it. The link can restore a reason without generating a new description. It cannot reconstruct a decision spread across sessions or detect a later reversal by itself.
+
+
+In the yoga example (Fig.~1), the August report is true of an earlier period. Retrieving it repeatedly cannot substitute for the later update. A reviewer who checks only the number of relevant fragments would miss the distinction.
+
+One useful compromise would store a short summary as an additional search key but always expose the original passage alongside it. A reviewer could then distinguish a poor retrieval decision from a change of meaning introduced by compression. Turn adjacency provides a direct test of how much context a local link can recover.
+
+\subsection{When should a reader deliberate?}
+Bazaga et al.~\cite{tiser} study timeline construction and self-reflection during inference. Their component analysis separates explicit timelines from reasoning instructions. A reader can receive dates as ordinary text, build an event sequence and revise it if a constraint fails. Each step requires a different intervention and carries a different computational cost.
+
+A lighter alternative attaches time coordinates before the reader sees the evidence. It leaves the reader responsible for deciding which dates matter. Its appeal depends on the type of ambiguity. An explicit day index helps if both events have firm dates. When a message describes a plan for next month, deciding whether the user carried it out requires further evidence.
+
+Xiao et al.~\cite{dyn} examine the evolution of human states across connected scenarios in DynToM. Their setting is broader than a preference question, but it identifies a useful distinction. Remembering a past belief and inferring a current state are separate accomplishments. In a recommendation task, an old preference may explain the motivation for a change even after it stops being a good guide to action.
+
+\subsection{Predictions for a paired comparison}
+Two predictions follow. First, retrieving diverse evidence should particularly help questions with multiple dated endpoints. Interpretation must account for the accompanying changes in reading instructions. Second, restoring context should have mixed effects where different options fit different moments in the same history. A small mean effect could conceal substantial turnover in which questions are answered correctly.
+
+These predictions motivate counting changes in both directions. They also suggest a counterexample to seek: a case where the preferred answer remains visible, yet a competing passage changes the decision. Such a case would challenge an account based solely on missing evidence. A one-sided collection of successful examples could never reveal that limitation.

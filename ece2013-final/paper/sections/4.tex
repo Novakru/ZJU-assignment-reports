@@ -1,0 +1,29 @@
+\widepic{architecture}{Retrieval depth on LongMemEval. (a) Distinct turns in the book example. Rings mark the first appearance of turn 301. (b--d) Results for 100 diagnostic questions. Panels (b) and (c) give mean counts per question. Panel (d) gives the percentage of fragments from an annotated reference session.}{.98}
+\section{Source-Linked Hybrid Retrieval}
+\subsection{The common baseline}
+For every question the visible history ends at its original cutoff. Messages are split into nonoverlapping fragments of at most 1,200 characters. The index retains the speaker and position. When available, a report date accompanies the text.
+
+Dense retrieval uses the normalized classification-token embedding of BGE-small-en-v1.5. If $v_q$ and $v_i$ are unit vectors, their dense similarity is $d_i=v_q^\top v_i$. The ten highest scoring fragments form the baseline context. An embedding can match paraphrases, but its score need not reflect whether a speaker offers a suggestion, endorses it or rejects it.
+
+\subsection{Linking a reply to its source}
+A reply points to the latest user fragment in its session. On choices, linked dense retrieval keeps the top ten. If a selected reply lacks its source there, the reader receives up to two source sentences (340 characters).
+
+On open questions the link acts earlier. Let $P(u)$ collect the associated reply fragments for user source $u$. With lexical score $\ell$, the transferred scores are
+\begin{align}
+d'_u &= \max\{d_u,\max_{i\in P(u)}(d_i-0.018)\},\\
+\ell'_u &= \max\{\ell_u,\max_{i\in P(u)}0.78\ell_i\}.
+\end{align}
+An empty link set leaves the original score intact. Lexical transfer applies when hybrid retrieval is enabled. Only user fragments remain eligible. Thus a verbose answer can help locate a short question without occupying a place in the reader's context.
+
+
+\subsection{What the link preserves}
+Suppose a user asks for a cheaper alternative and a reply explicitly names an expensive product. A later query about that product might match the reply strongly. For an illustrative dense score of 0.80, the linked source can inherit 0.782. If its own score is 0.61 it moves up. If its score is 0.84 the transfer has no effect. A maximum protects a strong source from weak replies.
+
+
+A single confident but irrelevant suggestion can also give a high rank to a vague source. Consider a request consisting only of the words ``something cheaper.'' The source still leaves the object unnamed. Following the link is useful only if that turn carries the missing constraint or another selected fragment supplies it.
+
+The two implementations address different risks. Appending text preserves assistant information at a token cost. Restricting eligibility protects against attributing suggestions to the user but can discard facts introduced by the assistant. This matters when generalizing to technical support, where the assistant might have provided the very command the user later wants to recover.
+
+The reader finished a book on December 28 and attended a reading on January 15, 18 days later (Fig.~2a, item \texttt{0db4c65d}). Dense retrieval ranks the reading first and the earlier event tenth. Two fragments of turn 430 occupy ranks eight and nine. A nine-fragment cutoff would keep both and lose turn 301, the only explicit report of finishing the book. Linked dense retrieval places turn 301 sixth.
+
+The 100 diagnostic questions show a trade-off (Fig.~2b--d). At ten fragments, adding source links to hybrid retrieval reduces the mean number of repeated turns from 0.60 to 0.14. The mean number of dates rises from 3.25 to 3.66, while the share of fragments from reference sessions falls from 67.3\% to 60.7\%. A broader search can displace relevant detail.

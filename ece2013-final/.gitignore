@@ -1,0 +1,9 @@
+/build/*
+/submission/*
+/literature/core-pdfs/*
+!**/.gitkeep
+*.sqlite*
+*.aux
+*.log
+*.out
+*.synctex.gz

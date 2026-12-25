@@ -1,0 +1,34 @@
+\section{What a Memory Test Measures}
+\subsection{From length to evidence requirements}
+Conversation length is an incomplete description of a memory problem. A user may mention a pet's name once over several months. A unique name and an unambiguous question can make the relevant passage easy to find. Two short sessions about rescheduling a meeting can be harder. They contain nearly identical words, and the first proposal may never have taken effect. Distinguishing those settings requires a benchmark that preserves relations between events.
+
+Maharana et al.~\cite{loco} ground LoCoMo conversations in personas and temporal event graphs. Human annotators check their consistency. The evaluation spans questions, event summaries and multimodal conversation. Each output exposes a different failure. A correct answer can coexist with a summary that reverses a sequence. Conversely, an adequate summary can omit a detail that later becomes the answer. The event graph offers an organizing principle for analysis even when a deployed system stores plain text.
+
+Let $\mathcal{E}_q$ contain all minimal sets of statements sufficient to justify an accepted answer to question $q$. For the context $C_k$ a useful diagnostic is
+\begin{equation}
+ J(q,C_k)=\mathbf{1}\{\exists E\in\mathcal{E}_q:E\subseteq C_k\}.
+\end{equation}
+If two visits are necessary and only one appears, the diagnostic is zero even if every passage concerns museums. A later statement reporting the interval directly could supply an alternative justification. An audit should allow both possibilities.
+
+This criterion also explains why simply retrieving more material may fail. Even when one complete justification survives, a rival explanation can occupy much of the context. The reader still has to choose. Section~\ref{cases} applies this distinction to individual examples. The case analysis uses $J$ to locate missing premises. Aggregate comparisons use answer correctness.
+
+LoCoMo also makes a distinction between reasoning within a session and reasoning across sessions. This cuts across the number of facts needed. Two dates in one message can require arithmetic, while a single state change spread across months can require resolving a reference to a prior decision. Counting sessions gives a useful measure of search scope, but it does not measure the difficulty of the operation applied to the retrieved text.
+
+\subsection{Time has more than one role}
+TimeBench~\cite{time} separates temporal skills through a hierarchy of tasks. The distinction matters in conversation because finding two dates, interpreting a relative expression and subtracting calendar days require different operations. An arithmetic error can persist when retrieval is perfect. A missing endpoint can make even an exact date calculator useless.
+
+EvolveBench~\cite{evolve} examines factual knowledge whose validity changes over time. Its evaluation includes mismatches between the time specified in a query and external information. A conversation has a comparable failure mode. A message recalling an old address may be more recent than the message introducing a new one. Selecting the latest message can therefore return obsolete information despite observing every update.
+
+\tab{Three temporal relations in a dialogue history}{
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}\toprule
+Relation & Required evidence & Common mistake\\\midrule
+Report time & Message timestamp & Treating a report as an event\\
+Event time & Date or relative phrase with its anchor & Resolving ``yesterday'' against the query\\
+Validity & State and effective interval & Replacing a past state with a later one\\\bottomrule
+\end{tabular}}
+
+These distinctions suggest a conservative interpretation of calendar annotations. A weekday makes the anchor for a relative phrase easier to use. Converting a date to an integer makes subtraction easier. Neither transformation establishes when a vaguely described trip happened.
+
+A useful evaluation therefore includes interval questions and requests for the latest valid state. These contrast the need to recover complementary facts with the need to choose among competing ones. The stored open-answer panel contains both in unequal numbers. I retain their original categories and report the denominator of each so that the more frequent task cannot silently determine the interpretation of the whole panel.
+
+TimeBench includes symbolic problems that can be posed independently of a retrieval system. EvolveBench adds an issue that a symbolic calculation can bypass: whether the time assumed in the question is valid at all. Together these tests suggest an order for diagnosis. Establish the reference time first, verify the available facts against it, and only then examine computation.

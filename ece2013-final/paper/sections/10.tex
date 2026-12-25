@@ -1,0 +1,35 @@
+\section{Discussion}
+\subsection{A budget for usable evidence}
+In Fig.~8, adding calendar presentation to the same ten user excerpts increases correct answers from 45 to 60. The twelve-excerpt linked hybrid reaches 66. Raising its limit to 24 increases the mean input from 1,280 to 2,302 tokens for one more hit. Calendar formatting costs another 129 tokens per question over linked dense retrieval and coincides with 15 additional hits. The contrast favors date formatting over a larger context for this reader.
+
+On open questions, mean input lengths across readers are 1,519 tokens for dense retrieval, 963 for linked dense, 4,088 for hybrid and 2,296 for linked hybrid. Both hybrid methods allow 24 fragments, yet restricting retrieval to user sources reduces mean input by 44\% while increasing accepted answers.
+
+The comparison changes on choices. Mean input rises from approximately 2,153 tokens for hybrid retrieval to 2,290 for linked hybrid. Appending a user excerpt consumes space even when both methods return ten primary passages. The four additional correct decisions should be weighed against the 32 regressions and the higher input volume. These figures describe reader input, excluding the cost of indexing or grading.
+
+
+\subsection{An experiment that would separate causes}
+A controlled test could present the same passages in retrieval order, in conversation order, or in conversation order with dates. Holding the reader instruction fixed would isolate order and date formatting. A separate test could vary ranking at a fixed token budget and presentation order.
+
+For interval questions, both endpoints should be identifiable before the model answers. For state questions, the evidence may order events, permit a tie or leave their order unresolved. Only the first situation warrants a definite ordering.
+
+
+\hd{Sensitivity to missing judgments} Among the 694 open pairs with four verdicts, adding source links to hybrid retrieval corrects 45 answers and loses 16. The net improvement is 4.18 points, close to the 4.50 points on all 711 pairs.
+
+\balance
+\section{Conclusion}
+The most useful comparison is between tasks requiring different kinds of evidence. With nine readers, the joint configuration gains 175 correct temporal decisions on net and breaks even on knowledge updates. On personalized choices its advantage over hybrid ranking alone is four decisions in 840. A small difference in accuracy conceals changes in both directions.
+
+The museum and travel examples suggest a practical rule for debugging. First ask whether a sufficient set of statements reached the reader. Then ask whether those statements support a unique temporal interpretation. An additional retrieval pass is a plausible remedy for a missing event. It may produce more competing stories when the event order itself is unclear.
+
+\section*{Data sources}
+The analysis uses PersonaMem-32K and LongMemEval-S responses collected by Z. Xu, J. Jiang, X. Xue and L. Wang. The case analysis aligns reconstructed retrieval traces with the recorded answers and verdicts.
+
+\begin{thebibliography}{6}
+\raggedright
+\bibitem{loco} A. Maharana et al., ``Evaluating very long-term conversational memory of LLM agents,'' in \emph{Proc. ACL}, 2024, pp. 13851--13870. \href{https://aclanthology.org/2024.acl-long.747/}{doi:10.18653/v1/2024.acl-long.747}.
+\bibitem{time} Z. Chu et al., ``TimeBench: A comprehensive evaluation of temporal reasoning abilities in large language models,'' in \emph{Proc. ACL}, 2024, pp. 1204--1228. \href{https://aclanthology.org/2024.acl-long.66/}{doi:10.18653/v1/2024.acl-long.66}.
+\bibitem{evolve} Z. Zhu et al., ``EvolveBench: A comprehensive benchmark for assessing temporal awareness in LLMs on evolving knowledge,'' in \emph{Proc. ACL}, 2025, pp. 16173--16188. \href{https://aclanthology.org/2025.acl-long.788/}{doi:10.18653/v1/2025.acl-long.788}.
+\bibitem{rmm} Z. Tan et al., ``In prospect and retrospect: Reflective memory management for long-term personalized dialogue agents,'' in \emph{Proc. ACL}, 2025, pp. 8416--8439. \href{https://aclanthology.org/2025.acl-long.413/}{doi:10.18653/v1/2025.acl-long.413}.
+\bibitem{tiser} A. Bazaga et al., ``Learning to reason over time: Timeline self-reflection for improved temporal reasoning in language models,'' in \emph{Proc. ACL}, 2025, pp. 28014--28033. \href{https://aclanthology.org/2025.acl-long.1358/}{doi:10.18653/v1/2025.acl-long.1358}.
+\bibitem{dyn} Y. Xiao et al., ``Towards dynamic theory of mind: Evaluating LLM adaptation to temporal evolution of human states,'' in \emph{Proc. ACL}, 2025, pp. 24036--24057. \href{https://aclanthology.org/2025.acl-long.1171/}{doi:10.18653/v1/2025.acl-long.1171}.
+\end{thebibliography}

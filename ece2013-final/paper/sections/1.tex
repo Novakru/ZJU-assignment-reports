@@ -1,0 +1,29 @@
+\begin{abstract}
+A conversational assistant can recover a discussion of a trip without knowing when the trip occurred. This paper asks when preserving the user's words and combining lexical and dense retrieval helps resolve such questions. A paired analysis compares 6,204 response records across four retrieval policies for the same readers and questions. On 79 open questions across nine readers, accuracy rises from 62.31\% to 86.92\%. All 175 additional correct decisions on net come from temporal reasoning. On 120 multiple-choice questions across seven readers, the increase is 3.45 percentage points. Adding source links to hybrid retrieval changes 68 choice outcomes but yields just four net gains. An analysis of paired transitions and two evidence traces distinguishes missing context from ambiguous event order. The results motivate separate tests of evidence coverage, temporal interpretation and answer stability.
+\end{abstract}
+\begin{IEEEkeywords}
+conversational memory, hybrid retrieval, temporal reasoning, personalization, error analysis
+\end{IEEEkeywords}
+\section{Introduction}
+Suppose an assistant is asked how many days separated two museum visits. It may retrieve a vivid description of one exhibition, a list of recommended museums and a discussion of the artist. None supplies the missing endpoint. An additional sentence reporting the other visit could make the difference. Now ask which family trip was most recent. Two relevant passages may describe both trips as recent. Sorting the passages by message date gives a precise order to the reports while leaving the order of the trips uncertain.
+
+These questions expose two different requirements for long-term memory. A system must recover sufficient evidence and preserve the relations that make it interpretable. The distinction matters whenever a user speaks about a past event, revises a preference or responds to a suggestion. A semantic match tells us little about who endorsed a statement or when it was true.
+
+The design problem is especially sharp for replies. An assistant often repeats the object of a request in full. A user may refer to it only as ``that one.'' The reply is easy to find, yet the original request contains the condition that matters. A link between the two turns lets the system search with the richer vocabulary and answer from the user's words.
+
+\subsection{Research questions}
+\hd{Evidence selection} When an assistant's answer matches a query better than the user's original request, can a link back to that request help recover the user's own account?
+
+\hd{Temporal interpretation} How much of the observed gain occurs on questions that require ordering events or computing intervals, and how much carries over to changes in user knowledge?
+
+\hd{Consistency} Do small average gains mean that a method rarely changes decisions, or that gains and losses frequently cancel? This distinction affects whether to use the same memory policy for all questions.
+
+\subsection{Retrieval policies}
+\emph{Dense} ranks original passages by embedding similarity. \emph{Linked dense} uses a reply to recover the user statement that prompted it. \emph{Hybrid} combines semantic and lexical matches, with calendar cues for open questions. \emph{Linked hybrid} lets replies influence which sources are found while retaining the user's account as evidence.
+
+\subsection{Scope and contribution}
+The analysis compares outcomes at three resolutions. Reader averages describe performance across models. Within-question changes reveal whether readers benefit on the same examples. Individual records show what evidence a reader could use.
+
+The central question is whether the system recovers complementary evidence or simply repeats the same fact. To distinguish the two, I count gains and regressions separately, then aggregate the paired changes by question. This reveals whether a gain shared across models comes from a small set of unusually tractable questions.
+
+The most informative comparison holds hybrid ranking in place and varies source linking. On open questions, 49 corrections outweigh 17 regressions. On personal choices, 36 corrections barely offset 32 regressions. The two tasks differ most in the direction of the changes.

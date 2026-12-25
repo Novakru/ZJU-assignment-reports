@@ -1,0 +1,39 @@
+\lowpic{people}{Linked hybrid versus dense retrieval on 484 PersonaMem questions. Each mark is one user, ordered by the change in accuracy for DeepSeek V4.1 Flash. Changes are in percentage points. Eleven users improve, two tie and three decline.}{.95}
+\section{Evaluation Protocol}
+\subsection{Separating the experimental rounds}
+In the PersonaMem-32K comparison, one reader answered 329 of 484 held-out questions correctly using raw retrieval. Extracted facts yielded 308 correct and an earlier conflict-managed variant yielded 297. Linked hybrid retrieval scored 354 (Fig.~3).
+
+The cross-reader comparison uses a matched subset. Each method faces the same questions within a reader. The choice panel contains 120 PersonaMem questions per reader. The open panel contains 79 fresh LongMemEval-S questions in two categories. The 79 open questions comprise 67 time questions and 12 updates. The development stage used a separate set of 100 diagnostic questions.
+
+\tab{Observations in the matched panels}{
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Panel & Questions & Readers & Four runs combined\\\midrule
+Open & 79 & 9 & 2,844\\
+Choice & 120 & 7 & 3,360\\\midrule
+Total & 199 & & 6,204\\\bottomrule
+\end{tabular*}}
+
+The case database separately contains 663 questions and 8,060 answer records. Its historical batches and the matched panel overlap. I use it to inspect individual answers and evidence, without pooling its records into the denominator.
+
+\hd{Unit of comparison} I match four methods by dataset, reader and question ID. The 1,551 matched groups share questions across readers, so their outcomes are dependent.
+
+
+\subsection{Scoring and missing verdicts}
+Choice answers are compared with the keyed option. Open answers use GPT-6.1 Terra judgments. The temporal grading instructions allow some variation in durations and credit for sufficient intermediate reasoning. A recorded hit therefore means acceptance by the evaluator. Exact calendar arithmetic is a narrower criterion.
+
+For reader $m$, question $i$ and method $s$, define $h_{mis}=1$ for an accepted answer and zero otherwise. The main score includes attempts without a usable verdict in the denominator. Let $M$ be the reader count and $N$ the number of questions per reader. The balanced design gives
+\begin{equation}
+ p_s=\frac{1}{M}\sum_{m=1}^M\frac{1}{N}\sum_{i=1}^N h_{mis}.
+\end{equation}
+This equals pooled accuracy within each panel. Combining both panels would give the larger set of reader--question pairs disproportionate influence and mix two scoring rules.
+
+\tab{Open questions under two denominator choices}{
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Method & Missing & All 711 & Complete 694\\\midrule
+Dense & 5 & 443 & 441\\
+Linked dense & 6 & 482 & 479\\
+Hybrid & 10 & 586 & 583\\
+Linked hybrid & 11 & 618 & 612\\\bottomrule
+\end{tabular*}}
+
+Both score columns count hits. Excluding 17 groups with 32 missing verdicts changes the joint gain from $175/711$ to $171/694$ (24.61 to 24.64 points). All choice groups are complete.

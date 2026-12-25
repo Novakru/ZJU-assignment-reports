@@ -1,0 +1,37 @@
+\subsection{Combining semantic and lexical ranks}
+The lexical branch uses BM25 to favor matching query terms with attention to their rarity and document length. Its numerical scale differs from that of a unit-vector dot product. The implementation first converts each score list to ranks. With one-based rank $r$, the scaled reciprocal rank is
+\begin{equation}
+ R(r)=\frac{21}{20+r}.
+\end{equation}
+The best fragment receives one, rank 10 receives 0.70, and rank 22 receives 0.50. This compresses differences near the top. It also discards information about the separation of neighbors. A slight change in similarity can alter their order even where the encoder has little basis for choosing between them.
+
+Write $D$, $Q$ and $O$ for the transformed dense, query lexical and option lexical ranks. The two scores are
+\begin{align}
+ S_{\rm open}&=0.67D+0.33Q,\\
+ S_{\rm choice}&=0.48D+0.22Q+0.30O.
+\end{align}
+The option query takes the union of terms across all four candidates, excluding option letters. Reordering those candidates leaves that set unchanged. No correct-answer indicator enters the search. A distinctive term in a distractor can nevertheless attract a passage that supports an outdated preference.
+
+\hd{Worked comparison} A fragment ranked first by the dense encoder and twentieth by lexical search receives about 0.843 under open fusion. A fragment ranked fifth by both receives 0.840. Their near tie illustrates how moderate agreement can compete with a single strong match. On open questions with no positive lexical match the code falls back to dense order. This prevents an arbitrary ranking of zero scores from deciding the result.
+
+Moving from first to second costs 0.045, compared with 0.013 from twentieth to twenty-first. Yet a small change near the cutoff can matter more. Promoting a missing endpoint from eleventh to tenth place can make an interval computable.
+
+\subsection{What reaches the reader}
+On open questions hybrid retrieval selects up to 24 fragments, sorts them by conversation position and supplies weekdays and integer day offsets relative to January 1, 2000. Instructions ask the reader to compare event times, respect earlier states where relevant and exclude the starting day when calculating elapsed time.
+
+\tab{Open-answer configurations by source and ranking rule}{
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llllr@{}}\toprule
+Run & Eligible text & Rank & Presentation & Limit\\\midrule
+Dense & Both roles & Dense & Ranked & 10\\
+Linked dense & User & Dense & Ranked & 10\\
+Hybrid & Both roles & Hybrid & Calendar & 24\\
+Linked hybrid & User & Hybrid & Calendar & 24\\\bottomrule
+\end{tabular*}}
+
+The larger budget changes the probability of recovering both endpoints. Chronological order changes where they appear in the prompt. Day offsets change the arithmetic required after selection. The measured difference between hybrid and dense retrieval includes all three changes as well as rank fusion.
+
+\hd{Selection versus presentation} Sorting the dense list in Fig.~2a by date would put the tenth fragment before the first. Rank determines admission to the context, while date determines where the selected evidence appears.
+
+\hd{Source eligibility} With 24 slots reserved for user statements, a reader may see more personal events but lose clarifications in assistant replies. The two hybrid policies have equal fragment limits, yet their word counts and evidence order can differ.
+
+\hd{What to log} For an error involving a date, a compact record should contain the source turn, original time phrase, explicit report date and resolved event interval. This lets a reviewer reproduce the calculation even if the original wording was relative. A single date column cannot distinguish those stages.
