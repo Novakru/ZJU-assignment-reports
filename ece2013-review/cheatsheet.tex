@@ -1,0 +1,237 @@
+% !TeX program = xelatex
+% ECE2013, Fall 2026. Build with XeLaTeX. Print at actual size, flip on the long edge.
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=9mm,bottom=9mm,left=9.5mm,right=9.5mm,noheadfoot]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,unicode-math,xcolor,array,booktabs}
+\setmainfont{TeX Gyre Heros}[Numbers=Lining]
+\IfFontExistsTF{Microsoft YaHei}
+  {\setCJKmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]}
+  {\setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Libertinus Math}[Scale=1.095]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\tracinglostchars=3
+\definecolor{ink}{HTML}{142735}
+\definecolor{accent}{HTML}{08665F}
+\definecolor{slate}{HTML}{435A66}
+\definecolor{line}{HTML}{A7BEBF}
+\definecolor{tint}{HTML}{EAF3F1}
+\newcommand{\bodyfont}{\fontsize{9.4pt}{13.05pt}\selectfont}
+\newcommand{\smalltype}{\fontsize{8.15pt}{10.7pt}\selectfont}
+\newcommand{\key}[1]{{\color{accent}\bfseries #1}\hspace{.4em}}
+\newcommand{\row}[2]{\par\noindent\key{#1}#2\par}
+\newcommand{\eqn}[1]{\par\begingroup\centering\vspace{1pt}$\displaystyle #1$\par\endgroup\vspace{1pt}}
+\newcommand{\band}[1]{\par\vspace{2.1pt}\begingroup
+  \setlength{\fboxsep}{3pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{ink}#1}}\par\endgroup\vspace{1.4pt}}
+\newcommand{\unit}[3]{\par\noindent
+  {\fontsize{12pt}{14pt}\selectfont\bfseries\color{accent}#1\hspace{.6em}\color{ink}#2}%
+  \hfill{\smalltype\color{slate}#3}\par
+  \vspace{1pt}{\color{accent}\hrule height .78pt}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{4.4pt}{\bfseries\color{ink}\fontsize{10pt}{12.5pt}\selectfont #1}\par\vspace{.7pt}}
+\newcommand{\spc}{\par\vspace{10pt}}
+\newenvironment{gridtab}[1]{\par\vspace{1.5pt}\begingroup
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.09}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}%
+}{\end{tabular*}\par\endgroup\vspace{1.7pt}}
+\newsavebox{\colA}\newsavebox{\colB}
+\newlength{\cw}\setlength{\cw}{\dimexpr(\textwidth-7.2mm)/2\relax}
+\newenvironment{sheetcol}[1]{\global\setbox#1=\hbox\bgroup\begin{minipage}[t]{\cw}
+\bodyfont\color{ink}\setlength\emergencystretch{.8em}\setlength{\parskip}{1.65pt}
+}{\end{minipage}\egroup}
+\newcommand{\sheet}[5]{%
+\typeout{PAGE #1: LEFT \the\dimexpr\ht\colA+\dp\colA\relax, RIGHT \the\dimexpr\ht\colB+\dp\colB\relax, TARGET \the\dimexpr\textheight-56pt\relax}
+\noindent\vbox to \textheight{\hsize=\textwidth\offinterlineskip
+  \hbox to \textwidth{\color{ink}
+  {\fontsize{16.6pt}{18pt}\selectfont\bfseries #2}%
+  \hfill{\fontsize{8.4pt}{10pt}\selectfont\color{slate}ECE2013\hspace{.55em}/\hspace{.55em}人工智能\hspace{1.4em}#3}%
+  \hspace{9pt}{\fontsize{16.6pt}{18pt}\selectfont\color{accent}\bfseries #1}}
+  \vskip 6pt
+  {\color{ink}\hrule height 1.15pt}
+  \vskip 8pt
+  \hbox to \textwidth{\usebox{\colA}\hfill{\color{line}\vrule width .42pt}\hfill\usebox{\colB}}%
+  \vfil
+  {\color{line}\hrule height .55pt}
+  \vskip 4.3pt
+  \hbox to \textwidth{\smalltype\color{slate}#4\hfill #5}
+  \vskip .8pt
+}\par}
+\newcommand{\am}{\operatorname*{arg\,max}}
+\newcommand{\Pa}{\mathrm{Pa}}
+
+\begin{document}
+\color{ink}\bodyfont
+
+
+% Face A, left
+\begin{sheetcol}{\colA}
+\unit{01}{搜索与约束}{Search / CSP}
+\row{先分清}{$g$ 已付，$h$ 估计剩余，$f=g+h$。frontier 存已发现未展开的节点。先取出，再验目标，最后展开。}
+\begin{gridtab}{llll}
+\textbf{算法} & \textbf{先取谁} & \textbf{完备 / 最优} & \textbf{时间 / 空间}\\
+\midrule
+BFS & FIFO 最浅 & 是 / 等步价 & $b^d\,/\,b^d$\\
+DFS & LIFO 最深 & 否 / 否 & $b^m\,/\,bm$\\
+IDS & 限深递增 & 是 / 等步价 & $b^d\,/\,bd$\\
+UCS & 最小 $g$ & 是 / 是 & 按 $g\le C^*$ 计\\
+Greedy & 最小 $h$ & 否 / 否 & 最坏 $b^m\,/\,b^m$\\
+A* & 最小 $f$ & 是 / 是（有条件） & 按 $f\le C^*$ 计\\
+\bottomrule
+\end{gridtab}
+{\smalltype $b$ 分支数，$d$ 最浅解深度，$m$ 最大深度，$C^*$ 最优代价。表列大 O 量级，设分支有限，UCS、A* 步价有正下界。有限图去重后 DFS 完备。后三种用优先队列。\par}
+\row{可采纳}{$h(n)\le h^*(n)$，$h(G)=0$。树搜索 A* 完备且最优。两个可采纳估计取 $\max$ 仍可采纳，求和未必。}
+\row{一致性}{$h(u)\le c(u,v)+h(v)$，故沿路 $f$ 不降。图搜索可放心关闭已弹出状态。若只可采纳，发现更小 $g$ 要允许重开。$h=0$ 退化为 UCS，等步价 UCS 同 BFS。UCS 也称 Dijkstra 搜索。}
+\band{弹出顺序看队列，返回路径沿父指针倒读。\\
+$S\to G$ 花 12，$S\to A\to C\to G$ 花 $1+1+2$。\\
+BFS 取最少步数，走直达。UCS 取最低总代价 4。}
+\subt{约束满足 \quad 变量、取值域、约束}
+\row{建模} {地图相邻异色，排课看容量与时段。N 皇后每列一行号，$q_i\ne q_j$ 且 $|q_i-q_j|\ne|i-j|$。字母竖式逐列带进位，字母互异，首位非零。}
+\row{回溯} {空赋值开始，每层定一个变量，递归试值，失败要恢复域。$N!D^N\to D^N$，解需完整且一致。}
+\row{选变量} {LRV / MRV 先选合法值最少者，平手用 MCV 选约束未赋值邻居最多者。}
+\row{选值} {LCA / LCV 先试删去邻居选项最少的值。}
+\row{前向检查} {给 X 赋值，直接删去邻居不相容的值。}
+\row{AC-3} {全弧入队。查 $X\to Y$，对每个 $x$ 寻找允许的 $y$，无支持就删 \textbf{X 域}的 $x$。X 缩小则重查其他 $Z\to X$。空域必失败，队空未必有解，如三角形仅两色。}
+\row{例} {$X<Y$，$D_X=\{1,2,3\}$，$D_Y=\{2,3\}$。检查 $X\to Y$ 只删 $x=3$，因为 Y 中没有更大的值。}
+\row{局部搜索} {填满后随机挑冲突变量，改为冲突最少的值（min-conflicts），局部最小可重启。}
+
+\spc
+\unit{02}{博弈树}{Minimax / Chance}
+\row{零和} {双方效用 $v,-v$。按 MAX 收益自底向上回填。}
+\band{MAX 取最大 \quad MIN 取最小 \quad Chance 取 $\sum_i p_iV_i$}
+\row{剪枝} {深度优先，根 $(\alpha,\beta)=(-\infty,+\infty)$，逐层传界。\\
+MAX 提高保底 $\alpha\gets\max(\alpha,v)$，MIN 降低上界 $\beta\gets\min(\beta,v)$。\textbf{$\alpha\ge\beta$ 时剪当前节点剩余孩子。}}
+\row{例} {根 MAX，下层 MIN。左支 $(3,12,8)$ 返回 3。中支 $(2,4,6)$ 看到 2 即剪 4、6。根值不受排序影响。}
+\row{提醒} {剪掉的子树无须求精确值，截断分支返回的可能只是界限。遇到等号，若只求根值就能剪。}
+\row{排序} {MAX 先看大值，MIN 先看小值。理想 $O(b^{m/2})$，最坏 $O(b^m)$。机会节点要加权，无界时勿照搬普通剪枝。}
+\end{sheetcol}
+
+
+% Face A, right
+\begin{sheetcol}{\colB}
+\unit{02}{随机搜索与均衡}{Games / Nash}
+\row{Expectiminimax} {按树的实际层次在 $\max,\min,\mathbb E$ 之间切换。先看结果再选可按结果调整动作。}
+\row{MCTS} {选择、扩展、随机模拟、沿路回传均值。即使规则确定也可采样。离线用对局学习 $\widehat V(s)=w^\top f(s)$，截断时估值。局面未稳继续搜，缓解地平线效应。}
+\row{收益矩阵} {每格（行，列）。逐列圈第一数最大，逐行圈第二数最大，并列全圈。双圈即纯策略 Nash，单方改变不能获利。严格占优在对方每种选择下都更好。}
+\row{混合} {有限博弈必有均衡，可能无纯均衡。设列选左概率 $q$，令行的两个期望相等求 $q$。反向求 $p$，检查均在 $[0,1]$。均衡未必总收益最高。}
+
+\row{例} {Chicken 中行玩家直行得 $1-11q$，转向得 $-q$。令 $1-11q=-q$ 得 $q=0.1$，即对手直行概率。}
+
+\spc
+\unit{03}{概率与分类}{Bayes / Learning}
+\row{基础} {$P(A,B)=P(A\mid B)P(B)$，$P(A)=\sum_b P(A,b)$。\\
+$P(A\cup B)=P(A)+P(B)-P(A,B)$，$\mathbb E[X]=\sum_x xp(x)$。\\
+独立要求 $P(A,B)=P(A)P(B)$，互斥要求 $P(A,B)=0$。}
+\band{$\displaystyle P(c\mid e)=\frac{P(e\mid c)P(c)}{\sum_k P(e\mid k)P(k)}$
+\quad 后验 $\propto$ 似然 $\times$ 先验}
+\row{ML / MAP} {ML 选似然最大类。MAP 选似然乘先验最大类。先验相等时相同。只判类可省分母，问概率须归一。}
+\row{例} {先验 $(0.05,0.95)$，似然 $(0.8,0.1)$。ML 选第一类，后验权重 $(0.04,0.095)$，MAP 选第二类。}
+\subt{朴素贝叶斯 \quad 给定类别，特征条件独立}
+\eqn{P(e_1,\dots,e_n\mid c)\approx\prod_i P(e_i\mid c),\qquad \pi_c=N_c/N}
+\row{多项式词袋} {数词次。$n_{cw}$ 为 c 类中 w 次数，$T_c$ 为该类总词次，$V$ 为词表大小。$x_w$ 为新文档中 w 次数。}
+\eqn{\lambda_{cw}=\frac{n_{cw}+1}{T_c+V},\qquad s_c=\pi_c\prod_w\lambda_{cw}^{x_w}}
+\row{伯努利词袋} {数文档。$N_c$ 篇中 $d_{cw}$ 篇含 w，$\theta_{cw}=(d_{cw}+1)/(N_c+2)$。出现乘 $\theta$，缺席乘 $1-\theta$，不计重复。均用 Laplace 加一。}
+\row{词次例} {若三种词出现 $(3,1,0)$ 次，加一得 $(4,2,1)/7$。新文档第一个词出现两次、第三个词一次，类分数为 $\pi_c(4/7)^2(1/7)$。}
+\row{线性化} {$\log s_c=\log\pi_c+\sum_w x_w\log\lambda_{cw}$。取对数防下溢，偏置为对数先验。原始 XOR 线性不可分。}
+\subt{感知机 \quad 先打分，再纠错}
+\row{二分类} {$z=w^\top x+b$，预测 $\operatorname{sign}(z)$，$y=\pm1$。判对不动，判错 $w\gets w+\eta yx,\ b\gets b+\eta y$。}
+\row{多分类} {偏置可并入常数特征 1。$\hat y=\am_c w_c^\top x$。}
+\band{错判时真类 $w_y\gets w_y+\eta x$，误判类 $w_{\hat y}\gets w_{\hat y}-\eta x$}
+\row{纠错例} {$x=(2,1)$，$\eta=0.5$，把 B 错认成 A。给 B 加 $(1,0.5)$，从 A 减去同一向量，其他类不动。}
+\row{可微输出} {二类 $\tanh z$。多类 softmax 为 $p_c=e^{z_c}/\sum_k e^{z_k}$，分数 $(0,\ln2)$ 对应 $(1/3,2/3)$。}
+\row{泛化} {train 拟合，dev 调参选轮次，test 最后评估。训练变好、开发变差提示过拟合。}
+\row{监督类型} {监督靠标签，无监督找结构，自监督用原数据造目标，强化学习靠行动后的奖励。}
+\end{sheetcol}
+\sheet{A}{搜索、博弈与分类}{01\,--\,03}{Final Review \quad 03--16 \enspace 搜索与约束 \qquad 18--29 \enspace 博弈 \qquad 31--36 \enspace 概率与分类}{背面 \quad 概率图、决策与语言模型}
+\newpage
+
+
+% Face B, left
+\begin{sheetcol}{\colA}
+\unit{04}{贝叶斯网络}{Bayesian Networks}
+\row{读图} {有向无环图 + 条件概率表 CPT。给定父节点后，节点与其余非后代条件独立。每个节点贡献一项。}
+\band{$\displaystyle P(x_1,\ldots,x_n)=\prod_iP(x_i\mid\Pa_i)$}
+\row{参数} {$k$ 个二值父节点，$2^k$ 行。孩子取 $r$ 值，每行存 $r-1$ 个独立数。根也计入。全二值联合表需 $2^n-1$ 个。}
+\begin{gridtab}{lll}
+\textbf{唯一路径} & \textbf{未观测 Y} & \textbf{给定 Y}\\
+\midrule
+$X\to Y\to Z$ 链 & 可能相关 & 独立\\
+$X\leftarrow Y\to Z$ 共同原因 & 可能相关 & 独立\\
+$X\to Y\leftarrow Z$ 共同结果 & 独立 & 可能相关\\
+\bottomrule
+\end{gridtab}
+观测碰撞点或其后代可打开路径。多条路径要全部检查。
+\subt{求后验 \quad 固定证据、枚举查询、消去隐藏量}
+\row{Sum-product} {树上先将涉及同一隐藏量的因子相乘，再对它求和。各分支消息相乘，最后归一。}
+\eqn{w_x=\sum_z P(x,e,z),\qquad P(x\mid e)=\frac{w_x}{\sum_u w_u}}
+\row{链式例} {$A\to B\to C$，已知 C，求 A。逐个 $a$ 算权重。}
+\eqn{w_a=P(a)\sum_b P(b\mid a)P(C\mid b)}
+\band{\textbf{复习第 41 页 (b)} \quad 固定 B、C、D 全真\\
+$w_A=0.3(0.5)(0.6)(0.9)=0.081$\\
+$w_{\neg A}=0.7(0.5)(0.1)(0.6)=0.021$\\
+$P(A\mid B,C,D)=0.081/0.102\approx\mathbf{0.7941}$\\
+(a) 的 0.189 对应 C 假，不能代入 (b)。}
+\row{查表} {变量为假取补，父节点变值则孩子的 CPT 换行。}
+\row{难度} {课件三变量表 $O(NK^3)$。近树用 Junction / Join Tree，最大团含 $M$ 个变量时约 $O(NK^M)$。一般精确推断 \#P-hard。公平布尔根接逻辑门，$P(Y{=}1)=\#\text{解}/2^n$，大于零即 SAT 有解。}
+\row{学习} {固定父配置 $u$，计算 $\widehat P(x\mid u)=N(x,u)/N(u)$。缺失用 EM，E 算期望计数，M 重估参数。}
+
+\spc
+\unit{04}{隐马尔可夫模型}{HMM}
+\row{结构} {状态转移 $X_{t-1}\to X_t$，观测发射 $X_t\to E_t$。隐藏状态只依赖上一步，观测只依赖当前状态。}
+\row{预测} {设 $p_{t-1}$ 为上次后验，先混合所有来路。}
+\eqn{q_t(x)=\sum_z P(X_t=x\mid X_{t-1}=z)\,p_{t-1}(z)}
+\row{滤波} {乘观测似然 $w_t(x)=P(e_t\mid x)q_t(x)$，再归一 $p_t(x)=w_t(x)/Z_t$，其中 $Z_t=\sum_x w_t(x)$。}
+\band{昨天雨概率 $p$，今天预测 $q=0.7p+0.3(1-p)$。\\
+见伞后雨概率 $\dfrac{0.9q}{0.9q+0.1(1-q)}$。无伞则交换似然。}
+\row{例} {初始雨概率 0.5，首日见伞得 0.9。次日预测 0.66，再见伞得 $0.594/0.628\approx0.9459$。两天都有伞的概率是 $0.5\times0.628=0.314$。}
+\begin{gridtab}{ll}
+\textbf{任务} & \textbf{交出的量}\\
+\midrule
+Filtering & 当前后验，前向算法\\
+Smoothing & 以全部证据推过去，前向后向\\
+Evaluation & 观测序列概率 $\prod_t Z_t$\\
+Decoding & 整条最优轨迹，Viterbi 取最大并回溯\\
+\bottomrule
+\end{gridtab}
+\end{sheetcol}
+
+
+% Face B, right
+\begin{sheetcol}{\colB}
+\unit{05}{决策与强化学习}{MDP / RL}
+\row{MDP} {状态 $S$、起点 $s_0$、动作 $A$、转移 $P(s'\mid s,a)$、奖励 $R$、折扣 $\gamma$。给定当前状态和动作，下一状态与更早历史独立。策略 $\pi(s)$ 指定各状态采取的动作。}
+\row{回报} {$G_t=r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\cdots$。$\gamma$ 越小越重眼前。$U$ 是状态价值，$Q$ 是先指定动作的价值。}
+\band{$\displaystyle Q^*(s,a)=R(s)+\gamma\sum_{s'}P(s'\mid s,a)U^*(s')$\\
+$U^*(s)=\max_a Q^*(s,a)$ \quad $\pi^*(s)=\am_a Q^*(s,a)$}
+\row{Bellman} {每个动作先算各结果的期望，再跨动作取最大。若奖励依赖落点，将 $R(s,a,s')+\gamma U(s')$ 整体按转移概率加权。$\max$ 返回值，$\arg\max$ 返回动作。}
+\row{例} {$R(s)=-1$，$\gamma=0.9$。近路后继期望为 $0.8(10)+0.2(-4)=7.2$，绕路为 5。取近路，新值为 $-1+0.9(7.2)=5.48$。}
+\row{迭代} {值迭代用旧表 $U_k$ 更新整张 $U_{k+1}$。策略迭代先固定 $\pi$ 评估，不取最大，再按估值改进策略。}
+\row{Model-based} {学 $\widehat P(s'\mid s,a)=N(s,a,s')/N(s,a)$ 和平均奖励，再解 MDP。Model-free 可直接学 Q。}
+\row{探索} {利用选当前最佳，探索尝试未知。对每个候选动作，设 $u=Q(s,a)$，$n=N(s,a)$。按下式得分最高者行动，乐观分只用来选动作。}
+\eqn{f(u,n)=\begin{cases}R^+ & n<N_e\\ u & n\ge N_e\end{cases}}
+\subt{样本更新 \quad 先写目标，再改旧值}
+\band{$v_{\rm new}=v+\alpha(T-v)=(1-\alpha)v+\alpha T$}
+\begin{gridtab}{ll}
+\textbf{方法} & \textbf{目标 $T$}\\
+\midrule
+TD(0) 更新 $U(s)$ & $r+\gamma U(s')$\\
+Q-learning 异策略 & $r+\gamma\max_b Q(s',b)$\\
+SARSA 同策略 & $r+\gamma Q(s',a')$，实际 $a'$\\
+\bottomrule
+\end{gridtab}
+\row{读表} {后两者都改 $Q(s,a)$，到 $s'$ 那行读值。若终奖已计入 $r$，终止时 $T=r$。$\alpha$ 是学习率，取值在 0 与 1 之间时，新值应介于旧值与目标之间。}
+\row{例} {旧值 4，$r=1,\gamma=0.9,\alpha=0.5$。后继最大 6，实选 2。\\Q-learning 用 $T=6.4$ 得 5.2，SARSA 用 $T=2.8$ 得 3.4。}
+\row{大状态空间} {机器人控制可用 $\widehat Q=w^\top\phi(s,a)$ 泛化到新状态。策略学习直接调 $\pi_\theta$ 以提高期望回报。}
+
+\spc
+\unit{06}{语言模型与对齐}{NLP / Alignment}
+\row{BERT} {Encoder，双向。MLM 用左右文恢复被遮的 token。}
+\row{GPT} {Decoder-only，自回归。因果掩码只允许读前缀，以 $x_{1:t}$ 预测 $x_{t+1}$。两者预训练都可自监督。}
+\row{RLHF} {Reinforcement Learning from Human Feedback。下一词预测不能保证有帮助、诚实、无害。}
+\band{收集人类偏好对 $\to$ 训练奖励模型 RM $\to$ 用 PPO 优化策略}
+\row{InstructGPT} {先用示范做 SFT，再比较回复训练 RM，最后用 RM 的评分指导 PPO 更新生成模型。}
+\row{3H} {Helpful 能解决需求，Honest 真实可信，Harmless 避免伤害。RM 学到的是偏好，不能保证事实正确。}
+\row{伦理} {隐私、欺骗与操纵、偏见、透明度与正当程序、人权与尊严、武器化、意外后果。作答写影响对象和措施。}
+\end{sheetcol}
+\sheet{B}{概率图、决策与语言模型}{04\,--\,06}{Final Review \quad 38--47 \enspace BN 与 HMM \qquad 49--60 \enspace MDP 与 RL \qquad 62--64 \enspace NLP 与伦理}{正面 \quad 搜索、博弈与分类}
+
+\end{document}
