@@ -1,47 +1,43 @@
-% Original section views. Dimensions are schematic, in pt.
-\begin{tikzpicture}[x=1pt,y=1pt,font=\small,line join=round,>=Stealth]
-\tikzset{part/.style={draw=deep!75!black,fill=deep!9,line width=.8pt},
-motion/.style={->,rust,line width=1.2pt}}
-\newcommand{\cellbody}[2]{\begin{scope}[shift={(#1)},rotate=#2]
-\draw[part,fill=deep!22] (0,0) rectangle (86,22);
-\fill[deep] (70,.5) rectangle (78,21.5);
-\draw[part] (86,7) rectangle (89,15);
-\node at (10,11) {$-$}; \node at (63,11) {$+$};
-\end{scope}}
-\foreach \x/\k/\title in {0/a/对准槽口,171/b/支撑与压入,342/c/卸载后复检}{
- \begin{scope}[xshift=\x pt]
- \node at (80,103) {(\k)\quad\heiti\title};
- \draw[part,fill=black!9] (13,45)--(26,45)--(26,22)--(133,22)--(133,45)--(146,45)--(146,12)--(13,12)--cycle;
- \draw[deep] (13,9)--(146,9);
- \foreach \s in {15,22,...,145}{\draw[gray!75] (\s,9)--++(-4,-4);}
- \draw[deep,decorate,decoration={zigzag,segment length=3.3pt,amplitude=3pt}] (26,33)--(42,33);
- \draw[deep,line width=1.5pt] (42,25)--(42,41);
+% Original section views. Vertical offsets exaggerated for legibility.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,inner sep=0pt,>=Stealth]
+\tikzset{edge/.style={draw=deep!80!black,line width=.6pt,line join=round},
+ dim/.style={{Stealth[length=2.7pt,width=2pt]}-{Stealth[length=2.7pt,width=2pt]},line width=.5pt}}
+\newcommand{\drawcell}[1]{\begin{scope}[shift={(20,19)},rotate=#1]
+ \draw[edge,top color=deep!28,bottom color=deep!15,middle color=white,rounded corners=1pt] (0,0) rectangle (74,20);
+ \fill[deep] (62,.2) rectangle (68,19.8);
+ \draw[edge,fill=deep!25] (74,6) rectangle (77,14);
+ \node at (8,10){$-$}; \node at (55,10){$+$};
  \end{scope}}
-\cellbody{42,54}{0}
-\draw[part,fill=black!15] (71,92)--(71,65)--(99,65)--(99,92);
-\draw[motion] (113,88)--(113,64);
-\draw[deep,densely dashed] (42,52)--(42,44) (131,52)--(131,44);
-\node[anchor=west] at (1,78){右夹爪};\draw (36,78)--(70,78);
-\begin{scope}[xshift=171pt]
-\cellbody{42,22}{10}
-\draw[part,fill=black!15] (4,84)--(4,45)--(24,45)--(24,84);
-\draw[part,fill=black!15] (94,89)--(94,54)--(118,58)--(118,89);
-\draw[motion] (14,75)--(14,51);
-\draw[motion] (106,80)--(106,61);
-\node at (49,69){左手固定};
-\draw[motion] (78,36)--(53,36);
-\node at (139,74){压入};
-\end{scope}
-\begin{scope}[xshift=342pt]
-\cellbody{42,22}{0}
-\draw[rust,dashed,line width=1pt,rotate around={8:(42,22)}] (42,44)--(128,44)--(128,22);
-\draw[deep,densely dashed] (29,44)--(156,44);
-\draw[rust,densely dashed] (126,56)--(156,56);
-\draw[rust,<->] (150,44)--(150,56);
-\node[rust] at (145,67){$\Delta h$};
-\node[rust] at (82,79){回弹位置};
-\draw[->,rust] (82,71)--(99,53);
-\node at (42,62){基准面};
-\draw[->] (38,56)--(38,45);
+\foreach \dx in {0,127}{
+ \begin{scope}[xshift=\dx pt]
+ \draw[edge,fill=black!10] (1,45)--(8,45)--(8,19)--(98,19)--(98,45)--(105,45)--(105,11)--(1,11)--cycle;
+ \draw[edge,decorate,decoration={zigzag,segment length=3pt,amplitude=2pt}] (8,29)--(19,29);
+ \draw[edge,line width=1pt] (19,22)--(19,36);
+ \end{scope}}
+\drawcell{0}
+\draw[edge,fill=black!12] (45,72)--(45,39)--(61,39)--(61,72);
+\draw[->,rust,line width=1pt] (53,69)--(53,44);
+\node at (30,64){压头};
+\draw[thin] (40,64)--(45,64);
+\draw[deep,densely dashed] (9,46)--(121,46);
+\node[deep,anchor=west] at (67,54){标称高度};
+\draw[thin] (94,39)--(120,39);
+\draw[dim] (111,39)--(111,46);
+\node at (112,56){$e_i^-$};
+\draw[thin] (111,49)--(111,46);
+\node at (57,0){(a)\enspace 卸载前 $t_0^-$};
+\begin{scope}[xshift=127pt]
+\drawcell{15}
+\draw[edge,fill=black!9] (45,80)--(45,65)--(61,65)--(61,80);
+\draw[->,deep,line width=.9pt] (53,68)--(53,82);
+\draw[deep,densely dashed] (9,46)--(121,46);
+\draw[densely dotted] (65,39)--(120,39);
+\draw[rust,line width=.6pt] (86.3,57.48)--(120,57.48);
+\fill[rust] (86.3,57.48) circle (1.25);
+\draw[dim,rust] (98,46)--(98,57.48);
+\draw[dim] (116,39)--(116,57.48);
+\node[rust] at (94,67){$e_i^+$};
+\node at (117,67){$r_i$};
+\node at (58,0){(b)\enspace 卸载后 $t_0+\tau$};
 \end{scope}
 \end{tikzpicture}

@@ -1,31 +1,46 @@
-% Ahn et al., Table 2. Row, family, n, mock P/E, real P/E.
-\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize]
-\foreach \x/\name in {56/规划成功率,157/执行成功率}{
-  \node at (\x+51,117) {\heiti \name（\%）};
-  \foreach \tick in {40,60,80,100}{
-    \draw[gray!30] (\x-25+1.10*\tick,4) -- ++(0,106);
-    \node at (\x-25+1.10*\tick,-3) {\tick};
-  }
+% PMLR 205, Table 2. Each row gives n, lab plan, lab execute, office plan, office execute.
+% Rows ordered by absolute execution-rate decline. All marks use the reported integers.
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,font=\footnotesize]
+\colorlet{ruleink}{deep!28!white}
+\draw[deep!75!black,line width=.65pt] (0,0)--(250,0);
+\node[anchor=west,font=\heiti\footnotesize] at (1,-16){指令类别};
+\node at (44,-16){$n$};
+\foreach \xx/\name/\ink in {79/规划/deep,134/执行/rust}{
+ \fill[\ink] (\xx-21,-11) rectangle ++(7,4);
+ \node[anchor=west,\ink,font=\heiti\footnotesize] at (\xx-11,-9){\name（\%）};
+ \node[font=\fontsize{7.5}{8}\selectfont] at (\xx-13,-22){实验室};
+ \node[font=\fontsize{7.5}{8}\selectfont] at (\xx+13,-22){现场};
 }
-\foreach \i/\name/\n/\a/\b/\c/\d in {
-0/单技能/15/100/100/93/87,
-1/名词替换/15/67/47/60/40,
-2/动词替换/15/100/93/93/73,
-3/结构化/15/93/87/93/47,
-4/具身约束/11/64/55/64/55,
-5/众包/15/87/87/73/60,
-6/长序列/15/73/47/73/47}{
- \pgfmathsetmacro{\yy}{102-15*\i}
- \node[anchor=west,inner sep=0pt] at (-6,\yy){\name};
- \node at (37,\yy){\n};
- \foreach \x/\m/\r in {56/\a/\c,157/\b/\d}{
-   \draw[gray!66,line width=1.1pt] (\x-25+1.10*\m,\yy+1.8)--(\x-25+1.10*\r,\yy-1.8);
-   \draw[deep,fill=white,line width=.95pt] (\x-25+1.10*\m,\yy+1.8) circle (2.1pt);
-   \fill[rust] (\x-25+1.10*\r,\yy-1.8) ++(-2,-2) rectangle ++(4,4);
- }}
-\node at (37,117) {$n$};
-\draw[deep,fill=white,line width=.95pt] (48,-17) circle (2.1pt);
-\node[anchor=west] at (52,-17) {实验室厨房};
-\fill[rust] (122,-19) rectangle ++(4,4);
-\node[anchor=west] at (128,-17) {真实厨房};
+\node[font=\heiti\footnotesize] at (207,-9){降幅（百分点）};
+\foreach \t in {0,10,20,30,40}{
+ \node[text=black!80] at (169+1.71*\t,-22){\t};
+}
+\draw[ruleink] (0,-29)--(250,-29);
+\foreach \idx/\family/\countn/\planlab/\execlab/\planreal/\execreal in {
+ 0/结构化/15/93/87/93/47,
+ 1/众包/15/87/87/73/60,
+ 2/动词替换/15/100/93/93/73,
+ 3/单技能/15/100/100/93/87,
+ 4/名词替换/15/67/47/60/40,
+ 5/具身约束/11/64/55/64/55,
+ 6/长序列/15/73/47/73/47}{
+ \begin{scope}[yshift={(-39-20*\idx)*1pt}]
+ \ifodd\idx\fill[deep!4] (0,-10) rectangle (250,10);\fi
+ \node[anchor=west] at (1,0){\family};
+ \node[text=black!75] at (44,0){\countn};
+ \foreach \xx/\lab/\real/\offset/\ink in {79/\planlab/\planreal/4/deep,134/\execlab/\execreal/-4/rust}{
+  \node at (\xx-13,0){\lab};
+  \node at (\xx+13,0){\real};
+  \pgfmathtruncatemacro{\loss}{\lab-\real}
+  \fill[\ink] (169,\offset-2.45) rectangle (169+1.71*\loss,\offset+2.45);
+  \node[text=\ink!92!black,anchor=west,font=\bfseries\fontsize{7.6}{8}\selectfont]
+    at (171+1.71*\loss,\offset){\loss};
+ }
+ \end{scope}
+}
+\foreach \t in {0,10,20,30,40}{
+ \draw[gray!40,line width=.28pt] (169+1.71*\t,-26.5)--++(0,-2.5);
+}
+\draw[deep!50!black,line width=.35pt] (169,-29)--(169,-169);
+\draw[deep!75!black,line width=.65pt] (0,-169)--(250,-169);
 \end{tikzpicture}
