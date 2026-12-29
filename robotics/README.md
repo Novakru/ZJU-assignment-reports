@@ -29,7 +29,7 @@
 两组实机图片遵循 [PMLR 出版协议第 2–3 条](https://proceedings.mlr.press/pmlr-license-agreement.html) 和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。下列图片的著作权归原作者，保留其许可与署名。
 
 - 图 1 的 saycan-setup.png 节选自 B. Ichter 等，[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://proceedings.mlr.press/v205/ichter23a.html)，PMLR 205, 2023，原图 3。仅裁去外围文字，保留厨房、物体、机器人与图像视野。
-- 图 1 的 [TikZ 源码](planning.tex) 内含原表 2 分组数值，按执行降幅排序。各行依次为行号、类别、指令数、实验室规划与执行、现场规划与执行。按实验室减去现场计算百分点差，零值直接标 0。按指令数对现场七个整数百分数加权，规划为 7979/101 ≈ 79.0%，执行为 5915/101 ≈ 58.6%。原表 Total 行为 81% 和 60%，原文未说明这一差异。复算值只用于核对，不替换论文中的合计。
+- 图 1 的 [TikZ 源码](planning.tex) 内含原表 2 分组数值，按执行降幅排序。各行依次为行号、类别、指令数、实验室规划与执行、现场规划与执行。按实验室减去现场计算百分点差，零值直接标 0。
 - 图 2 的 rt2-marker.png 与 rt2-banana.png 节选自 B. Zitkovich 等，[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://proceedings.mlr.press/v229/zitkovich23a.html)，PMLR 229, 2023，原图 9。按原顺序裁出左右序列，在正文中用中文标出任务。
 - 图 3 的 [TikZ 源码](contact.tex) 为本文原绘，两幅剖面对应式（2）的测量时刻，图形尺寸不表示真实位移。
 - 表 I 依照 [ACT 正式版第 8 页表 II](https://www.roboticsproceedings.org/rss19/p016.pdf#page=8) 的实机列重排。表 II 的末列为本文建议。复现时需保留三个 PNG 和两个绘图源文件。
