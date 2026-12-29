@@ -1,0 +1,47 @@
+% Original section views. Dimensions are schematic, in pt.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,line join=round,>=Stealth]
+\tikzset{part/.style={draw=deep!75!black,fill=deep!9,line width=.8pt},
+motion/.style={->,rust,line width=1.2pt}}
+\newcommand{\cellbody}[2]{\begin{scope}[shift={(#1)},rotate=#2]
+\draw[part,fill=deep!22] (0,0) rectangle (86,22);
+\fill[deep] (70,.5) rectangle (78,21.5);
+\draw[part] (86,7) rectangle (89,15);
+\node at (10,11) {$-$}; \node at (63,11) {$+$};
+\end{scope}}
+\foreach \x/\k/\title in {0/a/对准槽口,171/b/支撑与压入,342/c/卸载后复检}{
+ \begin{scope}[xshift=\x pt]
+ \node at (80,103) {(\k)\quad\heiti\title};
+ \draw[part,fill=black!9] (13,45)--(26,45)--(26,22)--(133,22)--(133,45)--(146,45)--(146,12)--(13,12)--cycle;
+ \draw[deep] (13,9)--(146,9);
+ \foreach \s in {15,22,...,145}{\draw[gray!75] (\s,9)--++(-4,-4);}
+ \draw[deep,decorate,decoration={zigzag,segment length=3.3pt,amplitude=3pt}] (26,33)--(42,33);
+ \draw[deep,line width=1.5pt] (42,25)--(42,41);
+ \end{scope}}
+\cellbody{42,54}{0}
+\draw[part,fill=black!15] (71,92)--(71,65)--(99,65)--(99,92);
+\draw[motion] (113,88)--(113,64);
+\draw[deep,densely dashed] (42,52)--(42,44) (131,52)--(131,44);
+\node[anchor=west] at (1,78){右夹爪};\draw (36,78)--(70,78);
+\begin{scope}[xshift=171pt]
+\cellbody{42,22}{10}
+\draw[part,fill=black!15] (4,84)--(4,45)--(24,45)--(24,84);
+\draw[part,fill=black!15] (94,89)--(94,54)--(118,58)--(118,89);
+\draw[motion] (14,75)--(14,51);
+\draw[motion] (106,80)--(106,61);
+\node at (49,69){左手固定};
+\draw[motion] (78,36)--(53,36);
+\node at (139,74){压入};
+\end{scope}
+\begin{scope}[xshift=342pt]
+\cellbody{42,22}{0}
+\draw[rust,dashed,line width=1pt,rotate around={8:(42,22)}] (42,44)--(128,44)--(128,22);
+\draw[deep,densely dashed] (29,44)--(156,44);
+\draw[rust,densely dashed] (126,56)--(156,56);
+\draw[rust,<->] (150,44)--(150,56);
+\node[rust] at (145,67){$\Delta h$};
+\node[rust] at (82,79){回弹位置};
+\draw[->,rust] (82,71)--(99,53);
+\node at (42,62){基准面};
+\draw[->] (38,56)--(38,45);
+\end{scope}
+\end{tikzpicture}
